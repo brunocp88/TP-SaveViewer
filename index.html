@@ -14034,7 +14034,11 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
 
     // Chassis package effects are step gains, so completed packages accumulate.
     const dm = designMap(t);
+    // The package history keeps every season; only this season's packages count here.
+    const pkgYear = currentSeasonYear(t);
     for (const h of t?.development?.current_package_history || []) {
+      const hy = finiteNumber(h?.season_year);
+      if (Number.isFinite(hy) && Number.isFinite(pkgYear) && Number(hy) !== pkgYear) continue;
       const d = dm[h?.design_name];
       mergeDevelopmentEffects(out.chassis, developmentEffectValues(d?.effect || {}));
     }
@@ -14086,15 +14090,19 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     return all.filter(p => devProjectPartFilters.has(p));
   }
 
+  // The Summary is about the current car: next-year chassis and engine projects are left out of its gains, counts and budget.
+  function summaryDevProjectParts() {
+    return selectedDevProjectParts().filter(p => p !== 'future_chassis' && p !== 'engine');
+  }
   function cumulativeEffectsForSelectedParts(teamName) {
     const byPart = cumulativeDevelopmentByPart(teamName);
     const out = {};
-    for (const part of selectedDevProjectParts()) mergeDevelopmentEffects(out, byPart?.[part] || {});
+    for (const part of summaryDevProjectParts()) mergeDevelopmentEffects(out, byPart?.[part] || {});
     return out;
   }
 
   function ongoingBudgetTotals(teamName) {
-    const selected = new Set(selectedDevProjectParts());
+    const selected = new Set(summaryDevProjectParts());
     const rows = developmentProjectRows(teamName).filter(r => r.status === 'Ongoing' && selected.has(r.part));
     let chosen = 0,
       spent = 0,
@@ -14116,7 +14124,7 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
   }
 
   function completedOngoingCounts(teamName) {
-    const parts = new Set(selectedDevProjectParts());
+    const parts = new Set(summaryDevProjectParts());
     const rows = developmentProjectRows(teamName).filter(r => parts.has(r.part));
     return {completed: rows.filter(r => r.status === 'Completed').length, ongoing: rows.filter(r => r.status === 'Ongoing').length};
   }
@@ -14129,12 +14137,15 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     // apply only the selected completed development effects to the season baseline,
     // then compare that Overall with the baseline Overall.
     const base = {...baseline(t)};
+    // Mass counts in Overall, so the lighter car shows in the gain as in the project rows.
+    const mass0 = baselineMass(t);
+    if (Number.isFinite(mass0)) base.car_mass_kg = mass0;
     const developed = {...base};
     const gains = cumulativeEffectsForSelectedParts(teamName);
 
     for (const [k, v] of Object.entries(gains || {})) {
       const x = finiteNumber(v);
-      if (Number.isFinite(x) && k !== 'car_mass_kg') {
+      if (Number.isFinite(x) && (k !== 'car_mass_kg' || Number.isFinite(Number(developed.car_mass_kg)))) {
         developed[k] = n(developed[k]) + x;
       }
     }
@@ -14146,8 +14157,8 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
 
   function renderAllTeamsDevelopmentSummary() {
     if (!devProjectsTable || !state) return;
-    const selectedParts = selectedDevProjectParts();
-    const partLabel = selectedParts.length === 7 ? 'All parts' : selectedParts.map(p => partTypeLabel(p)).join(', ');
+    const selectedParts = summaryDevProjectParts();
+    const partLabel = selectedParts.length === 6 ? 'Chassis and aero parts' : selectedParts.map(p => partTypeLabel(p)).join(', ');
     if (devProjectsTitle) devProjectsTitle.textContent = 'Projects — Summary';
     if (devProjectsMeta) devProjectsMeta.textContent = `Summary only · ${partLabel} · Week ${state.currentWeek}`;
 
