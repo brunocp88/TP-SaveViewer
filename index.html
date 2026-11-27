@@ -5873,6 +5873,8 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
 :root:not(#_a):not(#_b):not(#_c):not(#_d) #juniorcontracts .junior-series-selector{max-width:100%!important;min-width:0!important;flex:0 1 auto!important}
 :root:not(#_a):not(#_b):not(#_c):not(#_d) #juniorcontracts .junior-series-actions{position:static!important;top:auto!important;right:auto!important;margin-left:auto;display:flex;gap:6px;align-self:center}
 :root:not(#_a):not(#_b):not(#_c):not(#_d) #juniorcontracts .junior-series-actions .junior-edit-series,:root:not(#_a):not(#_b):not(#_c):not(#_d) #juniorcontracts .junior-series-actions .junior-release-all{margin:0!important}
+
+.sp-slots .ed-chip:disabled{opacity:.35;cursor:not-allowed}
 </style>
 
 </head>
@@ -30993,7 +30995,20 @@ ${dealHtml}</div>`;
     const curSeason = Number(raw.season_no) || 1,
       startDef = next ? curSeason + 1 : curSeason;
     const st = {name: cur0?.name || null, remove: false, pick: false, vals: null, slot};
-    const isT = () => st.slot === 'primary';
+    // A deal is a title deal because the sponsor is a title sponsor (pool type), not because of its slot.
+    // Title sponsors only go in primary; a standard sponsor can also sit in primary and stays a plain deal.
+    const isTitleSp = n => {
+      const p = spPool().find(x => x.name === n);
+      return p ? p.type === 'title' : false;
+    };
+    const isT = () =>
+      st.slot === 'primary' && isTitleSp(st.name) && (st.name !== cur0?.name || st.slot !== slot || cur0?.type === 'title');
+    const slotBlocked = k => {
+      if (k !== 'primary' && isTitleSp(st.name)) return 'A title sponsor can only be in the primary slot';
+      const occ = (raw.teams[team]?.[box] || {})[k];
+      if (k !== slot && occ && slot !== 'primary' && isTitleSp(occ.name)) return `${occ.name} is a title sponsor and can only be in the primary slot`;
+      return '';
+    };
     const others = () =>
       Object.entries(raw.teams[team]?.[box] || {})
         .filter(([k]) => k !== slot)
@@ -31001,7 +31016,11 @@ ${dealHtml}</div>`;
     const cands = () =>
       spPool()
         .filter(
-          p => p.active !== false && !others().includes(p.name) && ((next ? p.pending_team : p.team) == null || p.name === cur0?.name)
+          p =>
+            p.active !== false &&
+            !others().includes(p.name) &&
+            (st.slot === 'primary' || p.type !== 'title') &&
+            ((next ? p.pending_team : p.team) == null || p.name === cur0?.name)
         )
         .sort((a, b) => b.rating - a.rating || String(a.name).localeCompare(b.name));
     const read = body => ({
@@ -31032,7 +31051,10 @@ ${dealHtml}</div>`;
           }</tbody></table></div>`
         : '';
       return `<div class="sp-top"><div class="sp-name">${st.name ? `<strong>${esc(st.name)}</strong><span class="mut"> ${pe ? `${esc(pe.industry || '')} · rating ${pe.rating} · price range ${spRangeText(pe)}` : ''}</span>` : '<span class="mut">No sponsor chosen</span>'}</div><button type="button" class="supplier-edit-btn" data-sp-change>${st.pick ? 'Hide list' : cur0 ? 'Change sponsor' : 'Choose sponsor'}</button></div>${list}
-    <div class="sp-slots"><span class="mut">Slot</span>${FIN_SLOTS.map(([k, l]) => `<button type="button" class="ed-chip ${k === st.slot ? 'on' : ''}" data-sp-slot="${k}">${l}</button>`).join('')}${st.slot !== slot && (raw.teams[team]?.[box] || {})[st.slot] ? `<span class="mut">swaps with ${esc(raw.teams[team][box][st.slot].name)}</span>` : ''}</div>
+    <div class="sp-slots"><span class="mut">Slot</span>${FIN_SLOTS.map(([k, l]) => {
+      const why = slotBlocked(k);
+      return `<button type="button" class="ed-chip ${k === st.slot ? 'on' : ''}" data-sp-slot="${k}"${why ? ` disabled title="${esc(why)}"` : ''}>${l}</button>`;
+    }).join('')}${st.slot !== slot && (raw.teams[team]?.[box] || {})[st.slot] ? `<span class="mut">swaps with ${esc(raw.teams[team][box][st.slot].name)}</span>` : ''}</div>
     <div class="sp-fields">${edField('Amount per season ($M)', edStepper('amount', v.amount, {min: 0, step: 1, dp: 1, label: 'Amount'}) + '<div class="sp-wk mut" data-sp-wk></div>')}${edField('From season', edStepper('from', v.from, {min: 1, step: 1, label: 'From season'}))}${edField('To season', edStepper('to', v.to, {min: 1, step: 1, label: 'To season'}))}${edField('Payout ×', edStepper('mult', v.mult, {min: 0.5, max: 3, step: 0.05, dp: 2, label: 'Payout multiplier'}))}${isT() ? edField('Stake (%)', edStepper('stake', v.stake, {min: 0, max: 100, step: 0.5, dp: 1, label: 'Stake'})) : ''}</div>
     ${cur0 ? `<div class="sp-rm"><button type="button" class="supplier-edit-btn ${st.remove ? 'on' : ''}" data-sp-remove>${st.remove ? 'Deal will be removed (click to keep)' : 'Remove deal'}</button></div>` : ''}`;
     };
@@ -31069,7 +31091,7 @@ ${dealHtml}</div>`;
               st.vals = {
                 ...keep,
                 amount: changed ? +p.amount_m : keep.amount,
-                stake: changed && isT() ? (+p.stake_pct || 0.05) * 100 : keep.stake
+                stake: changed && p.type === 'title' ? (+p.stake_pct || 0.05) * 100 : keep.stake
               };
               draw();
             })
@@ -31131,13 +31153,16 @@ ${dealHtml}</div>`;
             tgt = st.slot,
             moved = tgt !== slot;
           const poolOf = n => spPool().find(x => x.name === n);
-          const norm = (d, sl) => {
-            if (sl === 'primary') {
-              const pe = poolOf(d.name);
-              d.type = 'title';
-              d.title_stake_key = 'title_sponsor';
-              d.title_sponsor_name = d.name;
-              if (!(+d.stake_pct > 0)) d.stake_pct = +pe?.stake_pct || 0.05;
+          const norm = (d, sl, fresh) => {
+            const pe = poolOf(d.name);
+            if (sl === 'primary' && pe?.type === 'title') {
+              // Only a newly placed title sponsor (or a deal that already is one) gets the title fields.
+              if (fresh || d.type === 'title') {
+                d.type = 'title';
+                d.title_stake_key = 'title_sponsor';
+                d.title_sponsor_name = d.name;
+                if (!(+d.stake_pct > 0)) d.stake_pct = +pe?.stake_pct || 0.05;
+              }
             } else {
               delete d.type;
               delete d.stake_pct;
@@ -31152,7 +31177,6 @@ ${dealHtml}</div>`;
           d.expires_season = v.to;
           d.amount_m = Math.round(v.amount * 100) / 100;
           if (Math.abs(v.mult - 1) > 1e-9 || 'payout_multiplier' in d) d.payout_multiplier = Math.round(v.mult * 100) / 100;
-          if (tgt === 'primary' && Number.isFinite(v.stake)) d.stake_pct = Math.round(v.stake * 100) / 10000;
           if (swap) {
             const po = poolOf(old.name);
             if (po) {
@@ -31166,11 +31190,12 @@ ${dealHtml}</div>`;
           if (moved) {
             delete tt[box][slot];
             if (occ) {
-              norm(occ, slot);
+              norm(occ, slot, true);
               tt[box][slot] = occ;
             }
           }
-          norm(d, tgt);
+          norm(d, tgt, swap || moved || !old);
+          if (tgt === 'primary' && d.type === 'title' && Number.isFinite(v.stake) && isT()) d.stake_pct = Math.round(v.stake * 100) / 10000;
           tt[box][tgt] = d;
           {
             const o = {};
@@ -31377,7 +31402,7 @@ ${dealHtml}</div>`;
     const p = spPool().find(x => x.name === name);
     if (!p) return;
     const r = Array.isArray(p.amount_range_m) ? p.amount_range_m : [0, 0];
-    const st = {active: p.active !== false};
+    const st = {active: p.active !== false, type: [p.type === 'title' ? 'title' : 'standard']};
     openFormEditor({
       eyebrow: 'Sponsor pool',
       onClose,
@@ -31385,7 +31410,7 @@ ${dealHtml}</div>`;
       sub: `${p.industry || ''} · ${p.type === 'title' ? 'title' : 'standard'} · rating ${p.rating} · holder ${spHolderText(p, 'team')}`,
       cls: 'ed-mid',
       render: () =>
-        `<table class="grid-edit-table ed-team-top"><tbody><tr><th scope="row">Rating</th><td>${edStepper('rating', +p.rating || 1, {min: 1, max: 10, step: 1, label: 'Rating'})}</td><td class="ed-maxcol">sets the range and prestige</td></tr><tr><th scope="row">Price</th><td>${edStepper('amount', +p.amount_m || 0, {min: 0, step: 1, dp: 1, label: 'Price'})}</td><td class="ed-maxcol">$M</td></tr><tr><th scope="row">Lowest price</th><td>${edStepper('lo', +r[0] || 0, {min: 0, step: 1, label: 'Lowest price'})}</td><td class="ed-maxcol">$M</td></tr><tr><th scope="row">Highest price</th><td>${edStepper('hi', +r[1] || 0, {min: 0, step: 1, label: 'Highest price'})}</td><td class="ed-maxcol">$M</td></tr><tr><th scope="row">Prestige needed</th><td>${edStepper('pm', +p.prestige_min || 0, {min: 0, max: 100, step: 1, label: 'Prestige needed'})}</td><td class="ed-maxcol"></td></tr><tr><th scope="row">Active</th><td>${edYesNo('active', st.active)}</td><td class="ed-maxcol">${p.team ? 'A holder keeps its deal' : ''}</td></tr></tbody></table>`,
+        `<table class="grid-edit-table ed-team-top"><tbody><tr><th scope="row">Rating</th><td>${edStepper('rating', +p.rating || 1, {min: 1, max: 10, step: 1, label: 'Rating'})}</td><td class="ed-maxcol">sets the range and prestige</td></tr><tr><th scope="row">Type</th><td>${edChips('type', ['standard', 'title'], st.type)}</td><td class="ed-maxcol">title: primary slot only</td></tr><tr data-sp-stakerow${st.type[0] === 'title' ? '' : ' hidden'}><th scope="row">Stake</th><td>${edStepper('stake', Math.round((+p.stake_pct || 0.05) * 1000) / 10, {min: 0, max: 100, step: 0.5, dp: 1, label: 'Stake'})}</td><td class="ed-maxcol">% for a new title deal</td></tr><tr><th scope="row">Price</th><td>${edStepper('amount', +p.amount_m || 0, {min: 0, step: 1, dp: 1, label: 'Price'})}</td><td class="ed-maxcol">$M</td></tr><tr><th scope="row">Lowest price</th><td>${edStepper('lo', +r[0] || 0, {min: 0, step: 1, label: 'Lowest price'})}</td><td class="ed-maxcol">$M</td></tr><tr><th scope="row">Highest price</th><td>${edStepper('hi', +r[1] || 0, {min: 0, step: 1, label: 'Highest price'})}</td><td class="ed-maxcol">$M</td></tr><tr><th scope="row">Prestige needed</th><td>${edStepper('pm', +p.prestige_min || 0, {min: 0, max: 100, step: 1, label: 'Prestige needed'})}</td><td class="ed-maxcol"></td></tr><tr><th scope="row">Active</th><td>${edYesNo('active', st.active)}</td><td class="ed-maxcol">${p.team ? 'A holder keeps its deal' : ''}</td></tr></tbody></table>`,
       wire: body => {
         // Changing the rating refills the range, prestige and price from the tier of other sponsors with that rating.
         let lastRating = +p.rating || 1,
@@ -31402,7 +31427,7 @@ ${dealHtml}</div>`;
           if (busy || r === lastRating) return;
           lastRating = r;
           busy = true;
-          const t = spTierFor(r, p.type === 'title' ? 'title' : 'standard', p);
+          const t = spTierFor(r, st.type[0], p);
           setStep('lo', t.lo);
           setStep('hi', t.hi);
           setStep('pm', t.pm);
@@ -31410,6 +31435,15 @@ ${dealHtml}</div>`;
           busy = false;
         };
         edWireSteppers(body, refill);
+        edWireChips(body, 'type', st.type, {
+          onChange: () => {
+            const row = body.querySelector('[data-sp-stakerow]');
+            if (row) row.hidden = st.type[0] !== 'title';
+            // A new type refills the range, prestige and price from that type's tier.
+            lastRating = -1;
+            refill();
+          }
+        });
         const paint = () =>
           body.querySelectorAll('[data-ed-yn="active"]').forEach(b => {
             b.classList.remove('sel', 'good', 'bad');
@@ -31423,8 +31457,23 @@ ${dealHtml}</div>`;
         );
       },
       onApply: async body => {
-        const ch = ['rating', 'amount', 'lo', 'hi', 'pm'].some(k => edStepChanged(body, k)) || st.active !== (p.active !== false);
+        const ch =
+          ['rating', 'amount', 'lo', 'hi', 'pm', 'stake'].some(k => edStepChanged(body, k)) ||
+          st.active !== (p.active !== false) ||
+          st.type[0] !== (p.type === 'title' ? 'title' : 'standard');
         if (!ch) return null;
+        const toTitle = st.type[0] === 'title' && p.type !== 'title';
+        if (toTitle) {
+          // A title sponsor can only be in primary: refuse while a deal holds it elsewhere.
+          for (const [team, box] of [[p.team, 'sponsors'], [p.pending_team, 'pending_sponsors']]) {
+            const deals = (team && state.raw.teams[team]?.[box]) || {};
+            const slot = Object.keys(deals).find(k => deals[k]?.name === p.name);
+            if (slot && slot !== 'primary') {
+              statusEl.textContent = `${p.name} holds the ${spSlotLabel(slot).toLowerCase()} slot of ${teamLabel(team)}. Move or remove that deal first: a title sponsor can only be in primary.`;
+              return false;
+            }
+          }
+        }
         const lo = edStepValue(body, 'lo'),
           hi = edStepValue(body, 'hi');
         if (hi < lo) {
@@ -31437,7 +31486,27 @@ ${dealHtml}</div>`;
           p.amount_range_m = [lo, hi];
           p.prestige_min = edStepValue(body, 'pm');
           p.active = st.active;
-          return `Sponsor pool: ${p.name} rating ${p.rating}, price ${p.amount_m.toFixed(1)} $M (range ${lo}–${hi}), prestige ${p.prestige_min}, ${p.active ? 'active' : 'inactive'}`;
+          const newType = st.type[0];
+          if (newType !== (p.type === 'title' ? 'title' : 'standard')) {
+            p.type = newType;
+            p.stake_pct = newType === 'title' ? Math.round(edStepValue(body, 'stake') * 100) / 10000 : 0;
+            // The holders' deals follow: title fields added in primary, removed otherwise.
+            for (const [team, box] of [[p.team, 'sponsors'], [p.pending_team, 'pending_sponsors']]) {
+              const deals = (team && state.raw.teams[team]?.[box]) || {};
+              for (const [slot, d] of Object.entries(deals)) {
+                if (!d || d.name !== p.name) continue;
+                if (newType === 'title' && slot === 'primary') {
+                  d.type = 'title';
+                  d.stake_pct = p.stake_pct;
+                  d.title_stake_key = 'title_sponsor';
+                  d.title_sponsor_name = d.name;
+                } else {
+                  for (const k of ['type', 'stake_pct', 'title_stake_key', 'title_stake_shares', 'title_sponsor_name']) delete d[k];
+                }
+              }
+            }
+          } else if (newType === 'title') p.stake_pct = Math.round(edStepValue(body, 'stake') * 100) / 10000;
+          return `Sponsor pool: ${p.name} ${newType}, rating ${p.rating}, price ${p.amount_m.toFixed(1)} $M (range ${lo}–${hi}), prestige ${p.prestige_min}, ${p.active ? 'active' : 'inactive'}`;
         };
       }
     });
