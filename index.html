@@ -14244,7 +14244,11 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
       <td class="dev-summary-team"><span class="swatch swatch-color swatch-gap swatch-raised" style="--swatch-color:${teamColor(r.t)}"></span><strong>${esc(teamLabel(r.teamName))}</strong></td>
       <td class="num">${r.counts.completed}</td><td class="num">${r.counts.ongoing}</td>
       <td class="dev-allteams-gains">${hasGain ? devEffectsHtml(r.gains) : '<span class="dev-effect-none">No completed gain</span>'}</td>
-      <td class="num"><strong>${Number.isFinite(r.overallGain) ? formatSigned(r.overallGain, 2) : '—'}</strong></td>
+      <td class="num dp-overall-gain">${
+        Number.isFinite(r.overallGain)
+          ? `<span class="dev-overall-gain ${r.overallGain > 1e-9 ? 'positive' : r.overallGain < -1e-9 ? 'negative' : ''}">${r.overallGain > 0 ? '+' : ''}${r.overallGain.toFixed(2)}</span>`
+          : '<span class="dev-effect-none">—</span>'
+      }</td>
       <td>${money(r.finance.chassis)}</td><td>${money(r.finance.aero)}</td><td class="dev-summary-spend"><strong>${money(r.finance.total)}</strong></td>
       <td class="dev-summary-budget">${Number.isFinite(r.budget.chosen) ? money(r.budget.chosen) : '—'}</td><td>${Number.isFinite(r.budget.spent) ? money(r.budget.spent) : '—'}</td>
     </tr>`;
