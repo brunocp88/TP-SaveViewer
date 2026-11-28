@@ -13343,12 +13343,12 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     if (!cur) return null;
     return {cur, up, def: up && st.announcement_sent ? 'upcoming' : 'current'};
   }
-  function recalcEraProfile(raw, choice) {
+  function recalcEraProfile(raw, choice, storedEra) {
     const st = raw.regulations.technical_regulation_era,
       spec = raw.formula_regulation_governance.definition_snapshot.technical_regulation_era;
     const o = spec.options.find(x => x.key === choice.key),
       sev = spec.severities[choice.sev];
-    return {
+    const out = {
       key: choice.key,
       name: o.name,
       severity: choice.sev,
@@ -13358,6 +13358,15 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
       concept_attribute_multipliers: JSON.parse(JSON.stringify(o.concept_attribute_multipliers || {})),
       upcoming: choice.key === st.upcoming
     };
+    // An upcoming era that has not been announced yet carries no retention loss in the game (retention 1).
+    if (choice.which === 'upcoming' && !st.announcement_sent) out.retention = 1;
+    // The same era the project was calculated with: use the retention and concept strength the game stored.
+    // (An era that is not announced yet is stored with retention 1, not the severity's retention.)
+    if (storedEra && storedEra.key === choice.key && storedEra.severity === choice.sev) {
+      if (Number.isFinite(Number(storedEra.retention))) out.retention = Number(storedEra.retention);
+      if (Number.isFinite(Number(storedEra.concept_strength))) out.concept_strength = Number(storedEra.concept_strength);
+    }
+    return out;
   }
   const recalcEraMult = (profile, concept, k) => {
     const f = Number(profile?.concept_attribute_multipliers?.[concept]?.[k] ?? 1);
@@ -13375,7 +13384,7 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
       conceptChanged = !!newConcept && newConcept !== conceptOld && !!ctab[newConcept];
     const concept = conceptChanged ? newConcept : conceptOld,
       focus = RECALC_FOCUS.includes(newFocus) ? newFocus : focusOld;
-    const era = recalcEraProfile(raw, choice),
+    const era = recalcEraProfile(raw, choice, p.technical_regulation),
       keep = era.retention,
       pot = tm.chassis_profile.potential;
     // An announced government reset replaces the era's retention and scales staff skill, rolls and wind tunnel for the stats it affects (the profile is stored on the projection).
@@ -14244,7 +14253,11 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
       <td class="dev-summary-team"><span class="swatch swatch-color swatch-gap swatch-raised" style="--swatch-color:${teamColor(r.t)}"></span><strong>${esc(teamLabel(r.teamName))}</strong></td>
       <td class="num">${r.counts.completed}</td><td class="num">${r.counts.ongoing}</td>
       <td class="dev-allteams-gains">${hasGain ? devEffectsHtml(r.gains) : '<span class="dev-effect-none">No completed gain</span>'}</td>
-      <td class="num"><strong>${Number.isFinite(r.overallGain) ? formatSigned(r.overallGain, 2) : '—'}</strong></td>
+      <td class="num dp-overall-gain">${
+        Number.isFinite(r.overallGain)
+          ? `<span class="dev-overall-gain ${r.overallGain > 1e-9 ? 'positive' : r.overallGain < -1e-9 ? 'negative' : ''}">${r.overallGain > 0 ? '+' : ''}${r.overallGain.toFixed(2)}</span>`
+          : '<span class="dev-effect-none">—</span>'
+      }</td>
       <td>${money(r.finance.chassis)}</td><td>${money(r.finance.aero)}</td><td class="dev-summary-spend"><strong>${money(r.finance.total)}</strong></td>
       <td class="dev-summary-budget">${Number.isFinite(r.budget.chosen) ? money(r.budget.chosen) : '—'}</td><td>${Number.isFinite(r.budget.spent) ? money(r.budget.spent) : '—'}</td>
     </tr>`;
