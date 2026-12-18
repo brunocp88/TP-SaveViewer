@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TP Save Lab — Team Principal v0.7</title>
+<title>TP Save Lab — Team Principal v0.8</title>
 
 <style>
 :root{
@@ -5875,6 +5875,54 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
 :root:not(#_a):not(#_b):not(#_c):not(#_d) #juniorcontracts .junior-series-actions .junior-edit-series,:root:not(#_a):not(#_b):not(#_c):not(#_d) #juniorcontracts .junior-series-actions .junior-release-all{margin:0!important}
 
 .sp-slots .ed-chip:disabled{opacity:.35;cursor:not-allowed}
+.engines-table td,.engines-table th{white-space:nowrap}
+.engines-table tr.engine-row{cursor:pointer}
+.engines-table tr.engine-row.selected td{background:rgba(255,255,255,.07)}
+#engines .engines-table td,#engines .engines-table th{text-align:center!important}
+.engines-table td.num{font-variant-numeric:tabular-nums}
+#engines .engines-table tbody td{font-size:12px}
+.engines-table .mut{color:var(--muted,#8a93a6)}
+.engines-detail{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.engines-detail h4{text-align:center;margin:0 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.engines-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+.engines-kv span:nth-child(odd){color:var(--muted,#8a93a6);text-align:center}
+.engines-kv span:nth-child(even){text-align:center;font-variant-numeric:tabular-nums}
+.engines-actions{grid-column:1/-1;display:flex;justify-content:center;gap:10px;margin-bottom:2px}
+.engines-table .engine-redesign-cell{width:1%;padding-left:4px;padding-right:4px}
+.rd-form{display:flex;flex-direction:column;gap:12px;margin:0 auto 14px}
+.rd-line{display:flex;justify-content:center;align-items:flex-start;gap:12px 32px;flex-wrap:wrap}
+.rd-form .rd-row{display:flex;flex-direction:column;align-items:center;gap:5px}
+.rd-hint{font-size:11px;color:var(--muted)}
+.rd-form .rd-row>span.rd-lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rd-preview{border-top:1px solid var(--border);padding-top:10px}
+.rd-preview h5{margin:10px 0 4px;text-align:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rd-preview table{width:100%;border-collapse:collapse;font-size:12px}
+.rd-preview th,.rd-preview td{padding:3px 8px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}
+.rd-preview td.rd-name{text-align:left}
+.rd-preview h5+table td.rd-name{text-align:center}
+.rd-preview td.rd-name small{display:block;color:var(--muted);font-size:10.5px}
+.rd-preview .up{color:var(--good)}.rd-preview .down{color:var(--bad)}.rd-preview .same{color:var(--muted)}
+.rd-error{color:var(--bad);text-align:center;padding:8px 0;font-weight:600}
+.rd-rules{color:var(--muted);text-align:center;padding:4px 0;font-size:12px}
+.rd-rules b{color:var(--text,#ddd);font-weight:600}
+.ed-chip.rd-illegal{opacity:.45;text-decoration:line-through}
+.rd-warn{color:var(--warn,#e0b341);text-align:center;padding:4px 0;font-size:12px}
+.rd-warn{color:var(--mid);text-align:center;padding:6px 0;font-weight:600}
+.rd-note{color:var(--muted);text-align:center;padding:6px 0;font-size:12px}
+.rd-dialog{max-width:min(1100px,calc(100vw - 32px))!important}
+/* fixed size: the window no longer grows or shrinks as values change; the preview scrolls, the buttons stay put */
+#gridEditDialog.rd-dialog{width:920px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;height:min(880px,calc(100vh - 32px))!important;max-height:none!important}
+#gridEditDialog.rd-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+#gridEditDialog.rd-dialog>.grid-edit-form{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#gridEditDialog.rd-dialog>.grid-edit-form>.ed-body{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-gutter:stable both-edges}
+#gridEditDialog.rd-dialog>.grid-edit-form>.grid-edit-actions{flex:0 0 auto}
+.engines-units{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.engines-units td,.engines-units th{padding:3px 8px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.engines-next{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.engines-next>h4{grid-column:1/-1;margin:0}
+@media (max-width:900px){.engines-next{grid-template-columns:1fr}}
+.engines-note{padding:14px;color:var(--muted,#8a93a6);font-size:13px}
+@media (max-width:900px){.engines-detail{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -5889,7 +5937,7 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     </div>
   </div>
   <div class="top-meta">
-    <span class="version-pill">v0.7</span>
+    <span class="version-pill">v0.8</span>
   </div>
 </header>
 <div class="app-accent-line"></div>
@@ -5978,6 +6026,7 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     <button class="tab" data-tab="regulations" title="Regulations" aria-label="Regulations"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7zM17 7l-3 7a3 3 0 0 0 6 0l-3-7zM8 21h8"/></svg></span><span class="tab-label">Regulations</span></button>
     <button class="tab" data-tab="schedule" title="Schedule" aria-label="Schedule"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="tab-label">Schedule</span></button>
     <button class="tab" data-tab="electronics" title="TECHNOLOGY" aria-label="TECHNOLOGY"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M12.5 8.5 10 12.2h3L11.5 15.5" stroke-linejoin="round"/></svg></span><span class="tab-label">TECHNOLOGY</span></button>
+    <button class="tab" data-tab="engines" title="Engines" aria-label="Engines"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="9" rx="1.5"/><path d="M5 6h14M9.5 11.5 11 16M14.5 11.5 13 16"/><circle cx="12" cy="18.5" r="3"/></svg></span><span class="tab-label">ENGINES</span></button>
     <button class="tab" data-tab="drivers" title="Drivers" aria-label="Drivers"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.8-4.2 3.1-6 7-6s6.2 1.8 7 6"/></svg></span><span class="tab-label">Drivers</span></button>
     <button class="tab" data-tab="juniorcontracts" title="Juniors" aria-label="Juniors"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5 10 5-10 5L2 10Z"/><path d="M6 12.5V17c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.5"/><path d="M22 10v6"/></svg></span><span class="tab-label">Juniors</span></button>
     <button class="tab" data-tab="staffcontracts" title="Staff" aria-label="Staff"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2M4 11h16M10 14h4"/></svg></span><span class="tab-label">Staff</span></button>
@@ -6192,6 +6241,25 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
       </div>
       <div id="electronicsDetail" class="electronics-detail"></div>
     </div>
+  </section>
+
+  <section id="engines" class="tabpane">
+    <div class="panel">
+      <div class="chart-head">
+        <div>
+          <div class="chart-title">Engines — grid comparison</div>
+          <div id="enginesMeta" class="chart-meta"></div>
+        </div>
+        <div class="perf-control-row" id="enginesViewToggle">
+          <button class="perf-mode-btn tp-control-btn tp-control-action active" type="button" data-engines-view="this">This year</button>
+          <button class="perf-mode-btn tp-control-btn tp-control-action" type="button" data-engines-view="next">Next year</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table id="enginesTable" class="warehouse-table engines-table"></table>
+      </div>
+    </div>
+    <div id="enginesDetail" class="panel engines-detail"></div>
   </section>
 
 
@@ -6690,6 +6758,1215 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
 </dialog>
 <div id="tip" class="tip"></div>
 
+<script>
+/* Engine designer port (game 0.99.7): derives engine/gearbox specs and rebuilds a maker's designs. */
+/* Team Principal 0.99.7 engine/gearbox designer: JS port of the game's designer (reference by Bruno),
+   plus the "redesign engine maker" save edit. Plain JS, no dependencies. */
+const EngineDesigner = (() => {
+  // ------------------------------------------------------------ constants
+  const ENGINE_LAYOUTS = ['Inline', 'V', 'W'];
+  const ENGINE_CYLINDER_COUNTS = [2, 4, 6, 8, 10, 12, 14, 16];
+  const ENGINE_ASPIRATIONS = ['naturally_aspirated', 'turbo'];
+  const ENGINE_DELIVERIES = ['broad_torque', 'balanced', 'high_revs'];
+  const ENGINE_PRIORITIES = ['balanced', 'output', 'efficiency', 'lightweight', 'durability'];
+  const GEARBOX_SPACINGS = ['close', 'balanced', 'wide'];
+  const GEARBOX_GEARINGS = ['short', 'balanced', 'long'];
+  const GEARBOX_PRIORITIES = ['fast_shifting', 'balanced', 'lightweight', 'durable'];
+  const SUPPORTED_GEAR_COUNTS = [3, 10];
+  const AUTHORED_GEAR_COUNTS = [4, 8];
+  const LEGACY_GEARBOX_MASS_KG = 45.0;
+  const DEFAULT_ENGINE_INPUTS = {layout: 'V', cylinders: 6, aspiration: 'turbo', displacement_l: 1.6, delivery: 'balanced', priority: 'balanced'};
+  const DEFAULT_GEARBOX_INPUTS = {target_engine_revision_id: null, gear_count: 8, spacing: 'balanced', overall_gearing: 'balanced', priority: 'balanced', final_drive: null, ratios: null};
+  const TORQUE_TO_HP = 0.00014043150483244576;
+  const LEGACY_ENGINE_LAYOUTS = {I4: ['Inline', 4], V6: ['V', 6], V8: ['V', 8], V10: ['V', 10], V12: ['V', 12]};
+  const RPM_LIMIT_BOUNDS = [5000, 24000];
+  const ENGINE_FUNDED_QUALITY_MAX = 1.15;
+  const RATIO_BOUNDS = [0.4, 6.5];
+  const FINAL_DRIVE_BOUNDS = [1.5, 6.0];
+  const MIN_RATIO_STEP = 1.02;
+  const ENGINE_SPEC_FIELDS = [
+    ['idle_rpm', 500, 4500], ['rpm_limit', 5000, 24000], ['torque_curve', null, null], ['peak_power_hp', 1, 3000],
+    ['peak_power_rpm', 500, 24000], ['peak_torque_nm', 1, 3000], ['peak_torque_rpm', 500, 24000], ['fuel_efficiency', 0, 100],
+    ['mass_kg', 30, 400], ['reliability_rating', 0, 100], ['cooling_rating', 1.0, 100.0], ['cost_m', 0, 250], ['staff_hours', 0, 100000]
+  ];
+  const ENGINE_SPEC_BOUNDS = Object.fromEntries(ENGINE_SPEC_FIELDS.filter(f => f[1] !== null).map(f => [f[0], [f[1], f[2]]]));
+  const GEARBOX_SPEC_FIELDS = [
+    ['gear_count', null, null], ['ratios', null, null], ['final_drive', 1.5, 6.0], ['shift_time_ms', 5, 300],
+    ['torque_capacity_nm', 30, 4000], ['mass_kg', 5, 175], ['reliability_rating', 0, 100], ['cost_m', 0, 250], ['staff_hours', 0, 100000]
+  ];
+  const RELATIVE_ENGINE_FIELDS = ['peak_power_hp', 'cost_m', 'staff_hours'];
+  const REVISION_FIELDS = ['kind', 'revision_id', 'owner_id', 'inputs', 'spec', 'parent_revision_id', 'season', 'rules', 'quality', 'fingerprint'];
+
+  const M = (power = 1.0, rpm = 0.0, mass = 0.0, efficiency = 0.0, reliability = 0.0, cost = 1.0, work = 1.0) => ({power, rpm, mass, efficiency, reliability, cost, work});
+  const NEUTRAL = M();
+  const CYLINDER_MODIFIERS = {
+    2: M(0.72, -3500, -22, 3, -8, 0.75, 0.75), 4: M(0.93, -1200, -10, 2, -2, 0.88, 0.88), 6: M(),
+    8: M(1.03, 600, 8, -2, -1, 1.12, 1.12), 10: M(1.05, 1100, 16, -4, -3, 1.26, 1.26),
+    12: M(1.06, 1400, 24, -7, -5, 1.42, 1.42), 14: M(1.065, 1500, 34, -10, -8, 1.62, 1.62),
+    16: M(1.07, 1600, 44, -13, -11, 1.85, 1.85)
+  };
+  const COMPACT_INLINE = M(1.0, 0.0, -5, 1, 0.0, 0.9, 0.9);
+  const LONG_INLINE = M(0.92, -2000, 14, -2, -10, 1.2, 1.25);
+  const COMPACT_W = M(0.98, -350, -2, -2, -6, 1.35, 1.45);
+  const LAYOUT_MODIFIERS = {
+    Inline: {2: COMPACT_INLINE, 4: COMPACT_INLINE, 6: M(1.0, -500, 3, 1, 2, 0.92, 0.92), 8: M(0.97, -800, 5, 0, -4, 1.05, 1.1),
+      10: LONG_INLINE, 12: LONG_INLINE, 14: LONG_INLINE, 16: LONG_INLINE},
+    W: {8: M(1.0, -500, 8, -2, -4, 1.3, 1.35), 12: COMPACT_W, 16: COMPACT_W}
+  };
+  const NATURALLY_ASPIRATED = M(0.8, 1000, -12, 3, 5, 0.85, 0.85);
+  const DELIVERY_MODIFIERS = {broad_torque: M(0.97, -800, 0.0, 2, 2), balanced: M(), high_revs: M(1.02, 600, 0.0, -2, -3)};
+  const PRIORITY_MODIFIERS = {
+    balanced: M(), output: M(1.03, 0.0, 1, -4, -5, 1.12, 1.1), efficiency: M(0.98, 0.0, 0.0, 7, 1, 1.1, 1.1),
+    lightweight: M(1.0, 0.0, -7, 0.0, -3, 1.12, 1.12), durability: M(0.99, 0.0, 3, 0.0, 8, 1.08, 1.08)
+  };
+
+  // ------------------------------------------------------------ helpers
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const number = (v, name, lo, hi) => {
+    if (typeof v !== 'number' || !(lo <= v && v <= hi)) throw new Error(`${name} must be a finite number between ${lo} and ${hi}.`);
+    return v;
+  };
+  const integer = (v, name, lo, hi) => {
+    if (typeof v !== 'number' || !Number.isInteger(v) || !(lo <= v && v <= hi)) throw new Error(`${name} must be an integer between ${lo} and ${hi}.`);
+    return v;
+  };
+  const choice = (v, name, choices) => {
+    if (typeof v !== 'string' || !choices.includes(v)) throw new Error(`${name} must be one of ${choices.join(', ')}.`);
+    return v;
+  };
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const sameCurve = (a, b) => a.length === b.length && a.every((k, i) => k[0] === b[i][0] && k[1] === b[i][1]);
+
+  function curvePeaks(curve) {
+    let torqueRpm = curve[0][0],
+      peakTorque = curve[0][1];
+    for (const k of curve) if (k[1] > peakTorque) [torqueRpm, peakTorque] = k;
+    let peakRpm = curve[0][0],
+      product = curve[0][0] * curve[0][1];
+    for (const k of curve) if (k[0] * k[1] > product) [peakRpm, product] = [k[0], k[0] * k[1]];
+    for (let i = 0; i + 1 < curve.length; i++) {
+      const [lr, lt] = curve[i],
+        [rr, rt] = curve[i + 1];
+      const slope = (rt - lt) / (rr - lr);
+      if (slope >= 0) continue;
+      const stationary = (lr - lt / slope) / 2;
+      if (!(lr < stationary && stationary < rr)) continue;
+      const p = stationary * (lt + slope * (stationary - lr));
+      if (p > product) {
+        peakRpm = stationary;
+        product = p;
+      }
+    }
+    return {peak_power_hp: product * TORQUE_TO_HP, peak_power_rpm: peakRpm, peak_torque_nm: peakTorque, peak_torque_rpm: torqueRpm};
+  }
+
+  function torqueCurve(value, idleRpm, rpmLimit = null, minimumKnots = 6) {
+    if (!Array.isArray(value) || !(minimumKnots <= value.length && value.length <= 64))
+      throw new Error(`Torque curve requires ${minimumKnots} to 64 RPM and torque pairs.`);
+    const upper = rpmLimit === null ? RPM_LIMIT_BOUNDS[1] : rpmLimit;
+    const curve = [];
+    for (const knot of value) {
+      if (!Array.isArray(knot) || knot.length !== 2) throw new Error('Each torque curve knot requires an RPM and a torque value.');
+      const rpm = number(knot[0], 'Torque curve RPM', idleRpm, upper);
+      const torque = number(knot[1], 'Torque in Nm', 0, 3000);
+      if (curve.length && curve[curve.length - 1][0] >= rpm) throw new Error('Torque curve RPM must be strictly ascending.');
+      curve.push([rpm, torque]);
+    }
+    if (curve[0][0] !== idleRpm || (rpmLimit !== null && curve[curve.length - 1][0] !== rpmLimit))
+      throw new Error('Torque curve must span idle RPM to the RPM limit.');
+    return curve;
+  }
+
+  function clipTorqueCurve(curve, rpmLimit) {
+    for (let i = 0; i < curve.length; i++) {
+      const [rpm, torque] = curve[i];
+      if (rpm === rpmLimit) return curve.slice(0, i + 1);
+      if (rpm > rpmLimit) {
+        const [prpm, ptorque] = curve[i - 1];
+        const share = (rpmLimit - prpm) / (rpm - prpm);
+        return [...curve.slice(0, i), [rpmLimit, ptorque + share * (torque - ptorque)]];
+      }
+    }
+    return curve;
+  }
+
+  function scaleCurve(curve, scale) {
+    const peaks = curvePeaks(curve);
+    const [hpLo, hpHi] = ENGINE_SPEC_BOUNDS.peak_power_hp,
+      [tLo, tHi] = ENGINE_SPEC_BOUNDS.peak_torque_nm;
+    const minimum = Math.max(hpLo / peaks.peak_power_hp, tLo / peaks.peak_torque_nm);
+    const maximum = Math.min(hpHi / peaks.peak_power_hp, tHi / peaks.peak_torque_nm);
+    if (scale <= minimum) scale = minimum * 1.000000000001;
+    if (scale >= maximum) scale = maximum * 0.999999999999;
+    return curve.map(([rpm, torque]) => [rpm, torque * scale]);
+  }
+
+  const naturalCurve = spec => (spec.natural_torque_curve || spec.torque_curve).map(k => [k[0], k[1]]);
+  const engineRpmCeiling = (naturalLimit, rpmLimit) =>
+    rpmLimit === null || rpmLimit === undefined ? naturalLimit : Math.min(naturalLimit, number(rpmLimit, 'RPM limit', ...RPM_LIMIT_BOUNDS));
+
+  // ------------------------------------------------------------ inputs
+  function normalizeEngineInputs(raw = null, defaults = null) {
+    const overlay = r => {
+      if (r === null || r === undefined) return {};
+      if (Object.keys(r).some(k => !has(DEFAULT_ENGINE_INPUTS, k))) throw new Error('Engine inputs contains invalid fields.');
+      const v = {...r};
+      const lay = v.layout;
+      if (typeof lay === 'string' && has(LEGACY_ENGINE_LAYOUTS, lay)) {
+        const [family, count] = LEGACY_ENGINE_LAYOUTS[lay];
+        if (has(v, 'cylinders') && v.cylinders !== count) throw new Error(`The legacy layout ${lay} requires ${count} cylinders.`);
+        v.layout = family;
+        if (!has(v, 'cylinders')) v.cylinders = count;
+      }
+      return v;
+    };
+    const v = {...DEFAULT_ENGINE_INPUTS, ...overlay(defaults), ...overlay(raw)};
+    const layout = choice(v.layout, 'Engine layout', ENGINE_LAYOUTS);
+    const cyl = integer(v.cylinders, 'Engine cylinder count', 2, 16);
+    const allowed = layout === 'W' ? [8, 12, 16] : ENGINE_CYLINDER_COUNTS;
+    if (!allowed.includes(cyl)) throw new Error(`${layout} engines require one of these cylinder counts: ${allowed.join(', ')}.`);
+    return {
+      layout,
+      cylinders: cyl,
+      aspiration: choice(v.aspiration, 'Engine aspiration', ENGINE_ASPIRATIONS),
+      displacement_l: number(v.displacement_l, 'Engine displacement', 0.6, 6.0),
+      delivery: choice(v.delivery, 'Engine delivery', ENGINE_DELIVERIES),
+      priority: choice(v.priority, 'Engine development priority', ENGINE_PRIORITIES)
+    };
+  }
+
+  function checkRatios(value, count) {
+    const r = value.map(x => number(x, 'Gear ratio', ...RATIO_BOUNDS));
+    if (r.length !== count || r.some((a, i) => i + 1 < r.length && a <= r[i + 1])) throw new Error('Gear ratios must match the gear count and be strictly descending.');
+    return r;
+  }
+  const isClose = (a, b, rel = 1e-9, abs = 0) => Math.abs(a - b) <= Math.max(rel * Math.max(Math.abs(a), Math.abs(b)), abs);
+  function validateNewRatioSpacing(ratios) {
+    if (ratios && ratios.some((a, i) => i + 1 < ratios.length && a < ratios[i + 1] * MIN_RATIO_STEP && !isClose(a, ratios[i + 1] * MIN_RATIO_STEP)))
+      throw new Error('Adjacent gear ratios must step by at least 2%.');
+  }
+
+  function normalizeGearboxInputs(raw = null, defaults = null, authored = false) {
+    const v = {...DEFAULT_GEARBOX_INPUTS};
+    for (const src of [defaults, raw]) {
+      if (src !== null && src !== undefined) {
+        if (Object.keys(src).some(k => !has(DEFAULT_GEARBOX_INPUTS, k))) throw new Error('Gearbox inputs contains invalid fields.');
+        Object.assign(v, src);
+      }
+    }
+    const [lo, hi] = authored ? AUTHORED_GEAR_COUNTS : SUPPORTED_GEAR_COUNTS;
+    const count = integer(v.gear_count, 'Gear count', lo, hi);
+    const ratios = v.ratios === null ? null : checkRatios(v.ratios, count);
+    if (authored) validateNewRatioSpacing(ratios);
+    const tid = v.target_engine_revision_id;
+    if (tid !== null && (typeof tid !== 'string' || !tid.trim() || tid.trim() !== tid)) throw new Error('Target engine revision must be a nonempty identifier.');
+    const fd = v.final_drive;
+    return {
+      target_engine_revision_id: tid,
+      gear_count: count,
+      spacing: choice(v.spacing, 'Gear spacing', GEARBOX_SPACINGS),
+      overall_gearing: choice(v.overall_gearing, 'Overall gearing', GEARBOX_GEARINGS),
+      priority: choice(v.priority, 'Gearbox development priority', GEARBOX_PRIORITIES),
+      final_drive: fd === null ? null : number(fd, 'Final drive', ...FINAL_DRIVE_BOUNDS),
+      ratios
+    };
+  }
+
+  // ------------------------------------------------------------ spec validation
+  function validateEngineSpec(record) {
+    const names = ENGINE_SPEC_FIELDS.map(f => f[0]);
+    const keys = Object.keys(record);
+    if (keys.some(k => !names.includes(k) && k !== 'natural_torque_curve') || names.some(n => n !== 'cooling_rating' && !has(record, n)))
+      throw new Error('Engine spec contains invalid fields.');
+    const clipped = has(record, 'natural_torque_curve');
+    const clippedPeaks = clipped ? ['peak_power_hp', 'peak_torque_nm'] : [];
+    const result = {};
+    for (const [name, lo, hi] of ENGINE_SPEC_FIELDS) {
+      if (lo === null || !has(record, name)) continue;
+      result[name] = number(record[name], name, clippedPeaks.includes(name) ? 0 : lo, hi);
+    }
+    const curve = torqueCurve(record.torque_curve, result.idle_rpm, result.rpm_limit, clipped ? 2 : 6);
+    if (clipped) {
+      const natural = torqueCurve(record.natural_torque_curve, result.idle_rpm);
+      if (natural[natural.length - 1][0] <= result.rpm_limit || !sameCurve(curve, clipTorqueCurve(natural, result.rpm_limit)))
+        throw new Error('Engine torque curve must match the natural curve up to its RPM limit.');
+      for (const [n, peak] of Object.entries(curvePeaks(natural))) number(peak, 'Natural engine ' + n, ...ENGINE_SPEC_BOUNDS[n]);
+      if (!clippedPeaks.every(n => result[n] > 0)) throw new Error('Engine torque and power must be positive below its RPM limit.');
+      result.natural_torque_curve = natural;
+    }
+    for (const [n, expected] of Object.entries(curvePeaks(curve)))
+      if (!isClose(result[n], expected, 1e-9, 1e-8)) throw new Error(`Engine spec ${n} does not match the interpolated torque curve.`);
+    result.torque_curve = curve;
+    return result;
+  }
+
+  function validateGearboxSpec(record) {
+    const names = GEARBOX_SPEC_FIELDS.map(f => f[0]);
+    const keys = Object.keys(record);
+    if (keys.length !== names.length || keys.some(k => !names.includes(k))) throw new Error('Gearbox spec contains invalid fields.');
+    const count = integer(record.gear_count, 'Gear count', ...SUPPORTED_GEAR_COUNTS);
+    const result = {};
+    for (const [n, lo, hi] of GEARBOX_SPEC_FIELDS) if (lo !== null) result[n] = number(record[n], n, lo, hi);
+    result.gear_count = count;
+    result.ratios = checkRatios(record.ratios, count);
+    return result;
+  }
+
+  // ------------------------------------------------------------ engine model
+  function designCoolingRating(inputs) {
+    const layout = {Inline: 2, V: 0, W: -3}[inputs.layout];
+    const aspiration = inputs.aspiration === 'naturally_aspirated' ? 3 : 0;
+    const cylinders = Math.min(4, Math.max(0, Math.floor((inputs.cylinders - 6) / 2)));
+    const delivery = {broad_torque: 2, balanced: 0, high_revs: -2}[inputs.delivery];
+    const priority = {durability: 3, output: -3}[inputs.priority] || 0;
+    return 50 + layout + aspiration - cylinders + delivery + priority;
+  }
+  function engineCoolingRating(spec, inputs = null) {
+    const v = spec && spec.cooling_rating;
+    if (typeof v === 'number' && Number.isFinite(v)) return Math.min(100.0, Math.max(1.0, v));
+    return designCoolingRating(normalizeEngineInputs(inputs));
+  }
+
+  function engineModel(inputs) {
+    const count = inputs.cylinders;
+    const na = inputs.aspiration === 'naturally_aspirated';
+    const volume = inputs.displacement_l;
+    const steps = (volume - 1.6) / 0.1;
+    const extra = Math.max(0.0, steps);
+    let dispPower = Math.pow(Math.min(volume, 3.0) / 1.6, 0.65);
+    if (volume > 3.0) dispPower *= Math.pow(volume / 3.0, na ? 0.5 : 0.4);
+    let load = clamp((volume / count - 0.65) / 0.1, 0.0, 12.0);
+    if (na) load *= 0.6;
+    const mods = [
+      CYLINDER_MODIFIERS[count],
+      inputs.layout !== 'V' ? LAYOUT_MODIFIERS[inputs.layout][count] : NEUTRAL,
+      na ? NATURALLY_ASPIRATED : NEUTRAL,
+      M(dispPower, -60 * extra, 1.5 * steps, -0.4 * extra, -0.2 * extra, 1.0 + 0.01 * extra, 1.0 + 0.01 * extra),
+      M(1.0 / (1.0 + 0.055 * load), -200 * load, 3 * load, -0.75 * load, -1.25 * load, 1.0 + 0.05 * load, 1.0 + 0.05 * load),
+      DELIVERY_MODIFIERS[inputs.delivery],
+      PRIORITY_MODIFIERS[inputs.priority]
+    ];
+    const sum = k => mods.reduce((a, r) => a + r[k], 0);
+    const prod = k => mods.reduce((a, r) => a * r[k], 1);
+    return {
+      idle_rpm: 2800 + 140 * (na ? 1 : 0) + 45 * (count - 6),
+      rpm_limit: 15000 + sum('rpm'),
+      peak_power_hp: 750 * prod('power'),
+      fuel_efficiency: 50 + sum('efficiency'),
+      mass_kg: 150 + sum('mass'),
+      reliability_rating: 50 + sum('reliability'),
+      cooling_rating: designCoolingRating(inputs),
+      cost_m: 0.5 * prod('cost'),
+      staff_hours: 50 * prod('work')
+    };
+  }
+
+  const CURVE_FRACTIONS = [0.0, 0.16, 0.34, 0.52, 0.7, 0.83, 0.93, 1.0];
+  const CURVE_LOADS = {
+    broad_torque: [0.33, 0.79, 0.96, 1.0, 0.98, 0.93, 0.82, 0.68],
+    balanced: [0.29, 0.63, 0.87, 0.98, 1.0, 0.96, 0.9, 0.77],
+    high_revs: [0.25, 0.48, 0.67, 0.81, 0.94, 1.0, 0.97, 0.9]
+  };
+  function engineCurve(inputs, idleRpm, rpmLimit, horsepower) {
+    const load = CURVE_LOADS[inputs.delivery];
+    let bias = (inputs.aspiration === 'turbo' ? 0.13 : -0.13) - 0.015 * (inputs.cylinders - 6);
+    bias += 0.022 * (inputs.displacement_l - 1.6);
+    const span = rpmLimit - idleRpm;
+    const speeds = [idleRpm, ...CURVE_FRACTIONS.slice(1, -1).map(f => idleRpm + f * span), rpmLimit];
+    const curve = speeds.map((rpm, i) => [rpm, load[i] * (1 + bias * (1 - CURVE_FRACTIONS[i]))]);
+    const scale = horsepower / curvePeaks(curve).peak_power_hp;
+    return curve.map(([rpm, t]) => [rpm, t * scale]);
+  }
+
+  function specWithEngineCurve(spec, natural, rpmLimit) {
+    const curve = clipTorqueCurve(natural, rpmLimit);
+    const result = {...spec, rpm_limit: rpmLimit, torque_curve: curve, ...curvePeaks(curve)};
+    delete result.natural_torque_curve;
+    if (rpmLimit < natural[natural.length - 1][0]) result.natural_torque_curve = natural;
+    return validateEngineSpec(result);
+  }
+  function applyEngineRpmLimit(spec, rpmLimit) {
+    const natural = naturalCurve(spec);
+    const limit = engineRpmCeiling(natural[natural.length - 1][0], rpmLimit);
+    if (limit === spec.rpm_limit) return validateEngineSpec(spec);
+    return specWithEngineCurve(spec, natural, limit);
+  }
+  const engineNaturalPowerHp = spec => curvePeaks(naturalCurve(spec)).peak_power_hp;
+
+  function engineSpec(inputs, values, rpmLimit) {
+    const naturalLimit = clamp(values.rpm_limit, ...RPM_LIMIT_BOUNDS);
+    const limit = engineRpmCeiling(naturalLimit, rpmLimit);
+    const natural = engineCurve(inputs, values.idle_rpm, naturalLimit, values.peak_power_hp);
+    return specWithEngineCurve(values, scaleCurve(natural, 1.0), limit);
+  }
+
+  function qualityFactors(value, kind) {
+    if (value === null || value === undefined) return {};
+    const maximum = kind === 'engine' ? ENGINE_FUNDED_QUALITY_MAX : 1.0;
+    if (typeof value !== 'object') return {default: number(value, 'Design quality', 0.6, maximum)};
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, number(v, 'Design quality', 0.6, maximum)]));
+  }
+
+  function designChange(field, baseline, oldModel, newModel, quality, lowerIsBetter = false, relative = false) {
+    let diff = newModel[field] - oldModel[field];
+    if (relative) diff *= baseline[field] / oldModel[field];
+    const improvement = lowerIsBetter ? -diff : diff;
+    if (improvement > 0) diff *= has(quality, field) ? quality[field] : has(quality, 'default') ? quality.default : 1.0;
+    return baseline[field] + diff;
+  }
+
+  function deriveEngineSpec(inputs, baseline = null, quality = null, rpmLimit = null, baselineInputs = null) {
+    const oldInputs = normalizeEngineInputs(baselineInputs);
+    const design = normalizeEngineInputs(inputs, oldInputs);
+    const oldModel = engineModel(oldInputs),
+      newModel = engineModel(design);
+    const factors = qualityFactors(quality, 'engine');
+    let reference = baseline === null ? oldModel : validateEngineSpec(baseline);
+    const sameShape = ['layout', 'cylinders', 'aspiration', 'displacement_l', 'delivery'].every(k => design[k] === oldInputs[k]);
+    let natural = null;
+    if (baseline !== null) {
+      reference = {...reference, cooling_rating: engineCoolingRating(reference, oldInputs)};
+      natural = sameShape ? naturalCurve(reference) : null;
+      if (sameShape && (rpmLimit === null || rpmLimit === undefined)) rpmLimit = reference.rpm_limit;
+      if (natural !== null && Object.keys(design).every(k => design[k] === oldInputs[k])) return applyEngineRpmLimit(reference, rpmLimit);
+      reference = {...reference, peak_power_hp: engineNaturalPowerHp(reference)};
+    }
+    const values = {};
+    for (const name of Object.keys(newModel)) {
+      if (name === 'rpm_limit') continue;
+      values[name] = clamp(
+        designChange(name, reference, oldModel, newModel, factors, ['mass_kg', 'cost_m', 'staff_hours'].includes(name), RELATIVE_ENGINE_FIELDS.includes(name)),
+        ...ENGINE_SPEC_BOUNDS[name]
+      );
+    }
+    if (natural !== null) {
+      const limit = engineRpmCeiling(natural[natural.length - 1][0], rpmLimit);
+      const scale = values.peak_power_hp / reference.peak_power_hp;
+      return specWithEngineCurve(values, scaleCurve(natural, scale), limit);
+    }
+    values.rpm_limit = newModel.rpm_limit;
+    return engineSpec(design, values, rpmLimit);
+  }
+
+  function usablePowerHp(curve, idleRpm, rpmLimit, peakPowerHp) {
+    const lower = Math.max(idleRpm, 0.62 * rpmLimit),
+      upper = 0.96 * rpmLimit;
+    let integral = 0.0;
+    for (let i = 0; i + 1 < curve.length; i++) {
+      const [first, torque] = curve[i],
+        [last, endTorque] = curve[i + 1];
+      const start = Math.max(first, lower),
+        stop = Math.min(last, upper);
+      if (stop <= start) continue;
+      const slope = (endTorque - torque) / (last - first);
+      const t0 = torque + slope * (start - first);
+      const w = stop - start;
+      integral += start * t0 * w + 0.5 * (t0 + start * slope) * w ** 2 + (slope * w ** 3) / 3.0;
+    }
+    const meanPower = (integral * TORQUE_TO_HP) / (upper - lower);
+    return 0.8 * meanPower + 0.2 * peakPowerHp;
+  }
+  const enginePaceHp = spec => usablePowerHp(spec.torque_curve.map(p => [p[0], p[1]]), spec.idle_rpm, spec.rpm_limit, spec.peak_power_hp);
+
+  // ------------------------------------------------------------ gearbox model
+  function gearboxModel(inputs, engine) {
+    const count = inputs.gear_count,
+      pr = inputs.priority,
+      torque = engine.peak_torque_nm;
+    const levels = count - 8;
+    const fast = pr === 'fast_shifting' ? 1 : 0,
+      dur = pr === 'durable' ? 1 : 0,
+      light = pr === 'lightweight' ? 1 : 0,
+      bal = pr === 'balanced' ? 1 : 0;
+    const notBal = bal ? 0 : 1;
+    return {
+      shift_time_ms: 68 + 1.5 * levels - 17 * fast + 6 * dur,
+      torque_capacity_nm: torque * (1.16 + 0.15 * dur - 0.09 * light) + 8 * fast,
+      mass_kg: LEGACY_GEARBOX_MASS_KG + 2.4 * levels + 0.019 * (torque - 433) - 5 * light + 4 * dur,
+      reliability_rating: 65 - 1.7 * levels - 6 * fast - 4 * light + 10 * dur,
+      cost_m: 0.35 + 0.022 * levels + 0.00025 * (torque - 500) + 0.05 * notBal,
+      staff_hours: 35 + 2.5 * levels + 0.023 * (torque - 500) + 6 * notBal
+    };
+  }
+  const pyRound = (x, nd) => Number(x.toFixed(nd));
+  function gearboxSpec(inputs, engine, values) {
+    const count = inputs.gear_count;
+    const top = clamp((1.15 * engine.peak_power_rpm) / 13900, 0.62, 1.7);
+    const spread = {close: 2.75, balanced: 3.18, wide: 3.65}[inputs.spacing];
+    const exponent = {close: 1.15, balanced: 1.27, wide: 1.38}[inputs.spacing];
+    const ratios = inputs.ratios || Array.from({length: count}, (_, i) => pyRound(top * Math.pow(spread, Math.pow(1 - i / (count - 1), exponent)), 5));
+    let finalDrive = inputs.final_drive;
+    if (finalDrive === null) finalDrive = {short: 4.48, balanced: 4.16, long: 3.84}[inputs.overall_gearing];
+    return validateGearboxSpec({...values, gear_count: count, ratios, final_drive: finalDrive});
+  }
+  function deriveGearboxSpec(inputs, engineSpecIn, baseline = null, quality = null, baselineInputs = null, baselineEngineSpec = null) {
+    const engine = validateEngineSpec(engineSpecIn);
+    const oldEngine = baselineEngineSpec === null ? engine : validateEngineSpec(baselineEngineSpec);
+    const oldInputs = normalizeGearboxInputs(baselineInputs);
+    const design = normalizeGearboxInputs(inputs, oldInputs);
+    const oldModel = gearboxModel(oldInputs, oldEngine),
+      newModel = gearboxModel(design, engine);
+    const factors = qualityFactors(quality, 'gearbox');
+    const reference = baseline === null ? oldModel : validateGearboxSpec(baseline);
+    if (baseline !== null && JSON.stringify(design) === JSON.stringify(oldInputs) && JSON.stringify(engine) === JSON.stringify(oldEngine)) return reference;
+    const bounds = Object.fromEntries(GEARBOX_SPEC_FIELDS.filter(f => f[1] !== null).map(f => [f[0], [f[1], f[2]]]));
+    const values = {};
+    for (const n of Object.keys(newModel))
+      values[n] = clamp(designChange(n, reference, oldModel, newModel, factors, ['mass_kg', 'shift_time_ms', 'cost_m', 'staff_hours'].includes(n)), ...bounds[n]);
+    return gearboxSpec(design, engine, values);
+  }
+
+  // ------------------------------------------------------------ revisions + fingerprint
+  function toPrimitive(v) {
+    if (Array.isArray(v)) return v.map(toPrimitive);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, c]) => [k, toPrimitive(c)]));
+    if (typeof v === 'number') {
+      if (!Number.isFinite(v)) throw new Error('Design data must contain finite JSON values.');
+      return v === 0 ? 0 : v;
+    }
+    return v;
+  }
+
+  // Python json.dumps text: floats always carry a decimal point; keys sorted; ASCII only.
+  const INT_KEYS = ['cylinders', 'gear_count', 'season'];
+  function pyFloat(n) {
+    if (n === 0) return '0.0';
+    const [mant, expStr] = n.toExponential().split('e');
+    const e = Number(expStr);
+    const neg = mant[0] === '-';
+    const digits = mant.replace('-', '').replace('.', '');
+    let out;
+    if (e >= -4 && e < 16) {
+      if (e >= 0) {
+        const intPart = digits.length > e + 1 ? digits.slice(0, e + 1) : digits.padEnd(e + 1, '0');
+        const frac = digits.length > e + 1 ? digits.slice(e + 1) : '0';
+        out = intPart + '.' + frac;
+      } else {
+        out = '0.' + '0'.repeat(-e - 1) + digits;
+      }
+    } else {
+      const m = digits.length > 1 ? digits[0] + '.' + digits.slice(1) : digits;
+      out = m + 'e' + (e < 0 ? '-' : '+') + String(Math.abs(e)).padStart(2, '0');
+    }
+    return neg ? '-' + out : out;
+  }
+  function pyString(s) {
+    let out = '"';
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      const ch = s[i];
+      if (ch === '"') out += '\\"';
+      else if (ch === '\\') out += '\\\\';
+      else if (ch === '\n') out += '\\n';
+      else if (ch === '\r') out += '\\r';
+      else if (ch === '\t') out += '\\t';
+      else if (ch === '\b') out += '\\b';
+      else if (ch === '\f') out += '\\f';
+      else if (c < 0x20 || c > 0x7e) out += '\\u' + c.toString(16).padStart(4, '0');
+      else out += ch;
+    }
+    return out + '"';
+  }
+  function canonicalJson(v, key = null) {
+    if (v === null || v === undefined) return 'null';
+    if (typeof v === 'boolean') return v ? 'true' : 'false';
+    if (typeof v === 'number') return INT_KEYS.includes(key) ? String(v) : pyFloat(v);
+    if (typeof v === 'string') return pyString(v);
+    if (Array.isArray(v)) return '[' + v.map(c => canonicalJson(c, key === 'ratios' || key === 'torque_curve' || key === 'natural_torque_curve' ? null : key)).join(',') + ']';
+    const keys = Object.keys(v).sort();
+    return '{' + keys.map(k => pyString(k) + ':' + canonicalJson(v[k], k)).join(',') + '}';
+  }
+
+  // Synchronous SHA-256 (the fingerprint is computed while a save edit runs).
+  function sha256(str) {
+    const K = new Uint32Array([
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+      0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+      0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+      0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ]);
+    const bytes = [];
+    for (let i = 0; i < str.length; i++) bytes.push(str.charCodeAt(i) & 0xff); // the payload is pure ASCII
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    const hi = Math.floor(bitLen / 0x100000000),
+      lo = bitLen >>> 0;
+    for (const w of [hi, lo]) bytes.push((w >>> 24) & 255, (w >>> 16) & 255, (w >>> 8) & 255, w & 255);
+    const h = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    const w = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < bytes.length; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = (bytes[off + 4 * i] << 24) | (bytes[off + 4 * i + 1] << 16) | (bytes[off + 4 * i + 2] << 8) | bytes[off + 4 * i + 3];
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, hh] = h;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (hh + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const mj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + mj) >>> 0;
+        hh = g;
+        g = f;
+        f = e;
+        e = (d + t1) >>> 0;
+        d = c;
+        c = b;
+        b = a;
+        a = (t1 + t2) >>> 0;
+      }
+      h[0] += a; h[1] += b; h[2] += c; h[3] += d; h[4] += e; h[5] += f; h[6] += g; h[7] += hh;
+    }
+    return Array.from(h, x => x.toString(16).padStart(8, '0')).join('');
+  }
+  const contentFingerprint = value => sha256(canonicalJson(toPrimitive(value)));
+
+  const engineTorqueBand = f => (f < 0.65 ? 'low' : f < 0.85 ? 'mid' : 'high');
+  function checkEngineCurveMatchesInputs(design, spec) {
+    const actual = naturalCurve(spec);
+    const low = spec.idle_rpm,
+      high = actual[actual.length - 1][0];
+    const expected = engineCurve(design, low, high, 1.0);
+    if (expected.length !== actual.length) throw new Error('Engine specification does not match its design inputs.');
+    const scales = {};
+    for (let i = 0; i < expected.length; i++) {
+      const [erpm, base] = expected[i],
+        [rpm, torque] = actual[i];
+      if (!isClose(rpm, erpm, 1e-6) || torque <= 0) throw new Error('Engine specification does not match its design inputs.');
+      const band = engineTorqueBand((erpm - low) / (high - low));
+      if (!has(scales, band)) scales[band] = torque / base;
+      if (!isClose(scales[band], torque / base, 1e-6)) throw new Error('Engine specification does not match its design inputs.');
+    }
+  }
+
+  function makeRevision(kind, revisionId, ownerId, inputs, spec, parentRevisionId = null, season = null, rules = null, quality = null) {
+    choice(kind, 'Component kind', ['engine', 'gearbox']);
+    if (parentRevisionId === revisionId) throw new Error('A design revision cannot be its own parent.');
+    let design, result;
+    if (kind === 'engine') {
+      design = normalizeEngineInputs(inputs);
+      result = validateEngineSpec(spec);
+      checkEngineCurveMatchesInputs(design, result);
+      if (inputs && has(inputs, 'cylinders') && has(LEGACY_ENGINE_LAYOUTS, inputs.layout)) {
+        const {cylinders, ...rest} = design;
+        design = {...rest, layout: inputs.layout};
+      }
+    } else {
+      design = normalizeGearboxInputs(inputs);
+      result = validateGearboxSpec(spec);
+      if (design.gear_count !== result.gear_count || (design.ratios !== null && JSON.stringify(design.ratios) !== JSON.stringify(result.ratios)) ||
+        (design.final_drive !== null && design.final_drive !== result.final_drive))
+        throw new Error('Gearbox revision inputs must match its gear count, custom ratios and final drive.');
+    }
+    const record = {
+      kind, revision_id: revisionId, owner_id: ownerId, parent_revision_id: parentRevisionId,
+      season: season === null || season === undefined ? null : integer(season, 'Design season', 1, 9999),
+      inputs: design, spec: result, rules: rules === null || rules === undefined ? {} : toPrimitive(rules), quality: qualityFactors(quality, kind)
+    };
+    record.fingerprint = contentFingerprint(record);
+    return toPrimitive(record);
+  }
+  function validateRevision(record, kind = null) {
+    const keys = Object.keys(record);
+    if (keys.length !== REVISION_FIELDS.length || keys.some(k => !REVISION_FIELDS.includes(k))) throw new Error('Design revision contains invalid fields.');
+    if (kind !== null && record.kind !== kind) throw new Error(`Expected a ${kind} revision.`);
+    const v = makeRevision(record.kind, record.revision_id, record.owner_id, record.inputs, record.spec, record.parent_revision_id, record.season, record.rules, record.quality);
+    if (record.fingerprint !== v.fingerprint) throw new Error('Design revision fingerprint does not match its content.');
+    return v;
+  }
+
+  // ------------------------------------------------------------ pairing
+  const gearboxMismatchSeverity = (change, mild, severe) =>
+    change <= severe ? Math.max(0.0, (change - mild) / (severe - mild)) : Math.min(2.0, 1.0 + (change - severe) / (0.35 - severe));
+  function mechanicallyEquivalent(engine, target, revisions) {
+    const family = rec => {
+      const ids = new Set([rec.revision_id]);
+      let parent = rec.parent_revision_id;
+      while (parent !== null && parent !== undefined && !ids.has(parent)) {
+        ids.add(parent);
+        parent = (revisions[parent] || {}).parent_revision_id;
+      }
+      return ids;
+    };
+    const a = normalizeEngineInputs(engine.inputs),
+      r = normalizeEngineInputs(target.inputs);
+    if (['layout', 'cylinders', 'aspiration', 'displacement_l'].some(k => a[k] !== r[k])) return false;
+    const ac = engine.spec.torque_curve,
+      tc = target.spec.torque_curve;
+    if (ac.length !== tc.length || ac.some((x, i) => !isClose(x[0], tc[i][0], 0.01) || !isClose(x[1], tc[i][1], 0.02))) return false;
+    if (!isClose(engine.spec.peak_power_rpm, target.spec.peak_power_rpm, 0.01)) return false;
+    const fa = family(engine),
+      ft = family(target);
+    return [...fa].some(x => ft.has(x));
+  }
+  function evaluateCompatibility(engineRevision, gearboxRevision, compatible = true, adapted = false, targetEngineRevision = null, revisions = null) {
+    const engine = validateRevision(engineRevision, 'engine');
+    const gearbox = validateRevision(gearboxRevision, 'gearbox');
+    const demand = engine.spec.peak_torque_nm,
+      capacity = gearbox.spec.torque_capacity_nm;
+    const targetId = gearbox.inputs.target_engine_revision_id;
+    let rpmChange = 0.0,
+      target = null;
+    if (targetEngineRevision !== null) {
+      target = validateRevision(targetEngineRevision, 'engine');
+      rpmChange = Math.abs(engine.spec.peak_power_rpm / target.spec.peak_power_rpm - 1);
+    }
+    let status;
+    if (!compatible || demand > capacity * 1.35 || rpmChange > 0.35) status = 'incompatible';
+    else if (demand > capacity || rpmChange > 0.14) status = 'needs_work';
+    else if (targetId === engine.revision_id || (targetEngineRevision !== null && mechanicallyEquivalent(engine, target, revisions || {}))) status = 'matched';
+    else if (adapted || targetId === null || (targetEngineRevision !== null && rpmChange <= 0.06)) status = 'adapted';
+    else status = 'needs_work';
+    let shiftMs = 0.0,
+      efficiencyLoss = 0.0;
+    if (status === 'incompatible') {
+      shiftMs = 45.0;
+      efficiencyLoss = 0.065;
+    } else if (status !== 'matched') {
+      const severity = Math.max(gearboxMismatchSeverity(demand / capacity - 1.0, 0.0, 0.12), gearboxMismatchSeverity(rpmChange, 0.06, 0.14));
+      if (severity <= 1.0) {
+        shiftMs = 4.0 + 14.0 * severity;
+        efficiencyLoss = 0.008 + 0.017 * severity;
+      } else {
+        shiftMs = 18.0 + 27.0 * (severity - 1.0);
+        efficiencyLoss = 0.025 + 0.04 * (severity - 1.0);
+      }
+    }
+    return {
+      engine_revision_id: engine.revision_id, gearbox_revision_id: gearbox.revision_id, status,
+      added_shift_ms: shiftMs, efficiency_loss_frac: efficiencyLoss, torque_limit_nm: capacity
+    };
+  }
+  function integrationForRecords(engine, gearbox, revisions) {
+    const strip = r => Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'name'));
+    const target = revisions[gearbox.inputs.target_engine_revision_id];
+    return evaluateCompatibility(strip(engine), strip(gearbox), true, false, target ? strip(target) : null, revisions);
+  }
+
+  // ------------------------------------------------------------ save edit: redesign one engine maker
+  const STATS = ['peak_power_hp', 'mass_kg', 'reliability_rating', 'fuel_efficiency', 'cooling_rating'];
+  function pyRoundInt(x) {
+    const f = Math.floor(x),
+      d = x - f;
+    if (d < 0.5) return f;
+    if (d > 0.5) return f + 1;
+    return f % 2 === 0 ? f : f + 1;
+  }
+  const orNull = o => (o && Object.keys(o).length ? o : null);
+
+  /* Edits S (a save object) in place. changes: a subset of the engine input keys.
+     Returns a report for the preview dialog. Throws on any validation error (the caller discards S). */
+  /* Moves a maker's engine_project ratings. Normally current, target and projected all move. With thisOnly only the
+     current ratings move: next year's target stays and the projection (current + progress x (target - current)) follows. */
+  function bumpProject(ep, bump, thisOnly) {
+    if (!ep) return;
+    if (!thisOnly) {
+      for (const k of ['current_ratings', 'target_ratings', 'projected_ratings']) if (has(ep, k)) bump(ep[k]);
+      return;
+    }
+    if (has(ep, 'current_ratings')) bump(ep.current_ratings);
+    const cur = ep.current_ratings,
+      tg = ep.target_ratings,
+      pr = ep.projected_ratings,
+      g = Number(ep.progress);
+    if (!pr || !cur || !tg || !Number.isFinite(g)) return;
+    for (const k of Object.keys(pr))
+      if (has(cur, k) && has(tg, k) && Number.isFinite(cur[k]) && Number.isFinite(tg[k])) pr[k] = cur[k] + g * (tg[k] - cur[k]);
+  }
+  function redesignMaker(S, owner, changes, opts = {}) {
+    const NEXT = !!opts.nextOnly;
+    const THIS = !!opts.thisOnly && !NEXT; // this season only: this season's designs, units and ratings; next year untouched // next season only: designs/projects from next season on, plus next-year rating targets
+    const fp = S.formula_powertrain,
+      D = fp.designs,
+      SEASON = S.season_no,
+      T = S.teams;
+    const CH = {...changes};
+    // opts.naturalRpm: the new design gets its natural rev limit (the season's formula limit is checked separately);
+    // without it the old limit is kept as a cap, as in redesign_reference.py.
+    const newSpec = (sp, oldInp, newInp) => toPrimitive(deriveEngineSpec(newInp, sp, null, opts.naturalRpm || sp.rpm_limit === undefined ? null : sp.rpm_limit, oldInp));
+    const rebuild = (rid, inputs, spec) => {
+      const d = D[rid];
+      const rec = makeRevision(d.kind, rid, d.owner_id, inputs, spec, d.parent_revision_id === undefined ? null : d.parent_revision_id, d.season === undefined ? null : d.season, orNull(d.rules), orNull(d.quality));
+      const p = toPrimitive(rec);
+      p.name = d.name;
+      const {name, ...bare} = p;
+      validateRevision(bare);
+      return p;
+    };
+    const report = {owner, changes: CH, engines: [], gearboxes: [], projects: [], notes: [], ratings: null};
+    const old = {},
+      delta = {};
+    for (const [rid, d] of Object.entries(D)) {
+      if (!(d.kind === 'engine' && d.owner_id === owner && (NEXT ? (d.season || 0) > SEASON : THIS ? (d.season || 0) === SEASON : (d.season || 0) >= SEASON))) continue;
+      const inp = toPrimitive(normalizeEngineInputs({...d.inputs, ...CH}));
+      const sp = d.spec;
+      let ns;
+      try {
+        ns = newSpec(sp, d.inputs, inp);
+      } catch (e) {
+        report.notes.push(`${rid.slice(-6)}: the old rev limit does not fit, rebuilt without it (${e.message})`);
+        ns = toPrimitive(deriveEngineSpec(inp, sp, null, null, d.inputs));
+      }
+      old[rid] = sp;
+      D[rid] = rebuild(rid, inp, ns);
+      delta[rid] = Object.fromEntries(STATS.map(k => [k, ns[k] - sp[k]]));
+      const users = [...new Set(Object.entries(fp.bindings).filter(([k, v]) => v === rid && /^(engine:|published:|supplier:)/.test(k)).map(([k]) => (/^(published:|supplier:)/.test(k) ? k.split(':').pop() : k.split(':')[1])))].sort();
+      report.engines.push({rid, name: d.name, users, before: sp, after: ns, beforeInputs: d.inputs, afterInputs: inp});
+    }
+    if (!NEXT && !Object.keys(old).length) throw new Error('No engine designs for ' + owner + ' in this or a later season.');
+    for (const [gid, g] of Object.entries(D)) {
+      if (!(g.kind === 'gearbox' && has(old, g.inputs.target_engine_revision_id))) continue;
+      const er = g.inputs.target_engine_revision_id;
+      const gi = normalizeGearboxInputs(g.inputs);
+      const gs = toPrimitive(deriveGearboxSpec(gi, D[er].spec, g.spec, null, g.inputs, old[er]));
+      const o = g.spec;
+      D[gid] = rebuild(gid, toPrimitive(gi), gs);
+      report.gearboxes.push({gid, name: g.name, owner: g.owner_id, before: o, after: gs});
+    }
+    for (const [k, v] of Object.entries(fp.integration_packages || {})) {
+      if (has(old, v.engine_revision_id) && has(D, v.gearbox_revision_id)) {
+        const nw = toPrimitive(integrationForRecords(D[v.engine_revision_id], D[v.gearbox_revision_id], D));
+        const nv = {...v};
+        for (const a of Object.keys(nw)) if (has(v, a)) nv[a] = nw[a];
+        fp.integration_packages[k] = nv;
+      }
+    }
+    for (const [pid, p] of Object.entries(fp.projects || {})) {
+      if (p.team === owner && p.kind === 'engine' && p.status === 'running' && !THIS && (!NEXT || (p.target_season || 0) > SEASON)) {
+        const oi = p.inputs;
+        const ni = toPrimitive(normalizeEngineInputs({...oi, ...CH}));
+        if (p.derived && typeof p.derived === 'object' && p.derived.torque_curve) {
+          const o = p.derived;
+          p.derived = newSpec(o, oi, ni);
+          report.projects.push({pid, name: p.name, beforeHp: o.peak_power_hp, afterHp: p.derived.peak_power_hp, before: o, after: p.derived});
+        }
+        p.inputs = ni;
+      }
+    }
+    for (const t of Object.values(T)) {
+      for (const q of (t.factory_state && t.factory_state.queue) || []) {
+        const pf = q.powertrain_factory_design || {};
+        if (has(old, pf.powertrain_revision_id)) pf.powertrain_design = clone(D[pf.powertrain_revision_id]);
+      }
+    }
+    if (!THIS && fp.program_inputs && has(fp.program_inputs, owner)) fp.program_inputs[owner] = toPrimitive(normalizeEngineInputs({...fp.program_inputs[owner], ...CH}));
+    if (NEXT) {
+      // Next-year rating targets move by the designer delta measured on this season's published engine (computed, not written).
+      const pubRid = fp.bindings['published:engine:' + owner] || fp.bindings['supplier:' + owner];
+      const pd = D[pubRid];
+      const z = {power: 0, reliability: 0, efficiency: 0, mass: 0, records: 0, targetsOnly: true};
+      report.ratings = z;
+      if (pd && pd.kind === 'engine') {
+        const inp = toPrimitive(normalizeEngineInputs({...pd.inputs, ...CH}));
+        let ns;
+        try {
+          ns = newSpec(pd.spec, pd.inputs, inp);
+        } catch (e) {
+          report.notes.push('This season\'s published engine: the old rev limit does not fit, measured without it (' + e.message + ')');
+          ns = toPrimitive(deriveEngineSpec(inp, pd.spec, null, null, pd.inputs));
+        }
+        const dd = Object.fromEntries(STATS.map(k => [k, ns[k] - pd.spec[k]]));
+        const ep = [S.engine_manager && S.engine_manager.external && S.engine_manager.external[owner] && S.engine_manager.external[owner].engine_project, T[owner] && T[owner].engine_project];
+        for (const e of ep) {
+          const r = e && e.target_ratings;
+          if (!r) continue;
+          if (has(r, 'power')) r.power += dd.peak_power_hp / 4.0;
+          if (has(r, 'reliability')) r.reliability += dd.reliability_rating;
+          if (has(r, 'efficiency')) r.efficiency += dd.fuel_efficiency;
+          if (has(r, 'mass_kg')) r.mass_kg += dd.mass_kg;
+          z.records++;
+        }
+        Object.assign(z, {power: dd.peak_power_hp / 4.0, reliability: dd.reliability_rating, efficiency: dd.fuel_efficiency, mass: dd.mass_kg});
+        report.pub = {rid: pubRid, before: pd.spec, after: ns};
+      }
+      for (const d of Object.values(D)) {
+        const {name, ...bare} = d;
+        validateRevision(bare);
+      }
+      report.designs = Object.keys(D).length;
+      return report;
+    }
+    // ratings
+    const pub = fp.bindings['published:engine:' + owner] || fp.bindings['supplier:' + owner];
+    const dp = delta[pub] || Object.values(delta)[0];
+    if (old[pub]) report.pub = {rid: pub, before: old[pub], after: D[pub].spec};
+    const P = d => d.peak_power_hp / 4.0;
+    let nu = 0;
+    for (const t of Object.values(T)) {
+      const it = (t.engine_parts && t.engine_parts.items) || {};
+      for (const u of Array.isArray(it) ? it : Object.values(it)) {
+        const r = u.powertrain_revision_id;
+        if (!has(delta, r)) continue;
+        const d = delta[r],
+          ns = D[r].spec;
+        const bonus = u.preseason_engine_mapping_bonus;
+        const targets = [u];
+        if (bonus && typeof bonus === 'object' && has(bonus, 'baseline')) targets.push(bonus.baseline);
+        for (const tgt of targets) {
+          if (has(tgt, 'power_rating')) tgt.power_rating = pyRound(tgt.power_rating + P(d), 1);
+          if (has(tgt, 'reliability_rating')) tgt.reliability_rating = pyRound(tgt.reliability_rating + d.reliability_rating, 1);
+          if (has(tgt, 'fuel_efficiency')) tgt.fuel_efficiency = tgt.fuel_efficiency + d.fuel_efficiency;
+        }
+        if (has(u, 'efficiency_rating')) u.efficiency_rating = pyRoundInt(u.fuel_efficiency);
+        if (has(u, 'mass_kg')) u.mass_kg = u.mass_kg + d.mass_kg;
+        if (has(u, 'cooling_rating')) u.cooling_rating = pyRoundInt(ns.cooling_rating);
+        nu++;
+      }
+      const c = t.engine_contract || {};
+      if (c.supplier === owner) {
+        c.base_power_rating = (c.base_power_rating || 0) + P(dp);
+        c.base_reliability_rating = (c.base_reliability_rating || 0) + dp.reliability_rating;
+        c.fuel_efficiency = (c.fuel_efficiency || 0) + dp.fuel_efficiency;
+        c.mass_kg = (c.mass_kg || 0) + dp.mass_kg;
+        nu++;
+      }
+    }
+    const bump = r => {
+      if (has(r, 'power')) r.power += P(dp);
+      if (has(r, 'reliability')) r.reliability += dp.reliability_rating;
+      if (has(r, 'efficiency')) r.efficiency += dp.fuel_efficiency;
+      if (has(r, 'mass_kg')) r.mass_kg += dp.mass_kg;
+    };
+    const ext = S.engine_manager && S.engine_manager.external && S.engine_manager.external[owner];
+    if (ext) {
+      ext.base_power_rating += P(dp);
+      ext.base_reliability_rating += dp.reliability_rating;
+      ext.fuel_efficiency += dp.fuel_efficiency;
+      ext.mass_kg += dp.mass_kg;
+      bumpProject(ext.engine_project, bump, THIS);
+    }
+    const wt = T[owner];
+    if (wt && wt.engine_designs && wt.engine_designs.length) {
+      const ed = wt.engine_designs[wt.engine_designs.length - 1];
+      ed.power_rating += P(dp);
+      ed.reliability_rating += dp.reliability_rating;
+      ed.fuel_efficiency += dp.fuel_efficiency;
+      ed.mass_kg += dp.mass_kg;
+      const snap = ed.project_snapshot || {};
+      if (has(snap, 'target_power_rating')) snap.target_power_rating += P(dp);
+      const eh = (wt.engine_history || [null])[0];
+      if (eh) {
+        eh.power_rating += P(dp);
+        eh.horsepower = has(D, pub) ? pyRoundInt(D[pub].spec.peak_power_hp) : eh.horsepower;
+        eh.reliability += dp.reliability_rating;
+        eh.efficiency += dp.fuel_efficiency;
+        eh.mass_kg += dp.mass_kg;
+      }
+      bumpProject(wt.engine_project, bump, THIS);
+    }
+    report.ratings = {power: P(dp), reliability: dp.reliability_rating, efficiency: dp.fuel_efficiency, mass: dp.mass_kg, records: nu};
+    for (const d of Object.values(D)) {
+      const {name, ...bare} = d;
+      validateRevision(bare);
+    }
+    report.designs = Object.keys(D).length;
+    return report;
+  }
+
+  /* Changes only the mass of one maker's engines for the current season, like the in-game editor does for a customer's
+     engines, but for the whole supplier: every engine design of the maker for this season (same revision ids, re-fingerprinted),
+     the units built from them, the supplier's contracts and its supplier / works records. Next season is not touched.
+     Returns a report; throws on any validation error (the caller discards S). */
+  function editMakerMass(S, owner, deltaKg) {
+    const fp = S.formula_powertrain,
+      D = fp.designs,
+      SEASON = S.season_no,
+      T = S.teams;
+    const dm = Number(deltaKg);
+    if (!Number.isFinite(dm) || dm === 0) throw new Error('No mass change.');
+    const changed = {};
+    for (const [rid, d] of Object.entries(D)) {
+      if (!(d.kind === 'engine' && d.owner_id === owner && (d.season || 0) === SEASON)) continue;
+      const spec = {...d.spec, mass_kg: d.spec.mass_kg + dm};
+      const rec = makeRevision(d.kind, rid, d.owner_id, d.inputs, spec, d.parent_revision_id === undefined ? null : d.parent_revision_id, d.season === undefined ? null : d.season, orNull(d.rules), orNull(d.quality));
+      const p = toPrimitive(rec);
+      p.name = d.name;
+      const {name, ...bare} = p;
+      validateRevision(bare);
+      changed[rid] = {before: d.spec.mass_kg, after: p.spec.mass_kg};
+      D[rid] = p;
+    }
+    if (!Object.keys(changed).length) throw new Error('No engine designs for ' + owner + ' in this season.');
+    for (const [k, v] of Object.entries(fp.integration_packages || {})) {
+      if (has(changed, v.engine_revision_id) && has(D, v.gearbox_revision_id)) {
+        const nw = toPrimitive(integrationForRecords(D[v.engine_revision_id], D[v.gearbox_revision_id], D));
+        const nv = {...v};
+        for (const a of Object.keys(nw)) if (has(v, a)) nv[a] = nw[a];
+        fp.integration_packages[k] = nv;
+      }
+    }
+    for (const t of Object.values(T)) {
+      for (const q of (t.factory_state && t.factory_state.queue) || []) {
+        const pf = q.powertrain_factory_design || {};
+        if (has(changed, pf.powertrain_revision_id)) pf.powertrain_design = clone(D[pf.powertrain_revision_id]);
+      }
+    }
+    let units = 0,
+      contracts = 0;
+    for (const t of Object.values(T)) {
+      const it = (t.engine_parts && t.engine_parts.items) || {};
+      for (const u of Array.isArray(it) ? it : Object.values(it)) {
+        if (!has(changed, u.powertrain_revision_id) || !has(u, 'mass_kg')) continue;
+        u.mass_kg += dm;
+        units++;
+      }
+      const c = t.engine_contract || {};
+      if (c.supplier === owner && has(c, 'mass_kg')) {
+        c.mass_kg += dm;
+        contracts++;
+      }
+    }
+    // Current-season ratings of the supplier (external maker) or works team. Next year's target stays; the projection
+    // (current + progress x (target - current)) is moved to match.
+    const shiftProject = ep => {
+      if (!ep) return;
+      const cur = ep.current_ratings;
+      if (cur && has(cur, 'mass_kg')) cur.mass_kg += dm;
+      const pr = ep.projected_ratings,
+        tg = ep.target_ratings,
+        g = Number(ep.progress);
+      if (pr && has(pr, 'mass_kg') && cur && tg && has(tg, 'mass_kg') && Number.isFinite(g)) pr.mass_kg = cur.mass_kg + g * (tg.mass_kg - cur.mass_kg);
+      else if (pr && has(pr, 'mass_kg')) pr.mass_kg += dm;
+    };
+    const ext = S.engine_manager && S.engine_manager.external && S.engine_manager.external[owner];
+    if (ext) {
+      if (has(ext, 'mass_kg')) ext.mass_kg += dm;
+      shiftProject(ext.engine_project);
+    }
+    const wt = T[owner];
+    if (wt) {
+      const eds = wt.engine_designs || [];
+      if (eds.length && has(eds[eds.length - 1], 'mass_kg')) eds[eds.length - 1].mass_kg += dm;
+      const eh = (wt.engine_history || [])[0];
+      if (eh && has(eh, 'mass_kg')) eh.mass_kg += dm;
+      shiftProject(wt.engine_project);
+    }
+    for (const d of Object.values(D)) {
+      const {name, ...bare} = d;
+      validateRevision(bare);
+    }
+    return {owner, delta: dm, designs: Object.keys(changed).length, changed, units, contracts};
+  }
+
+  // Python round(x, nd) for small nd: exact decimal value, ties to even.
+  function pyRoundN(x, nd) {
+    const f = Math.pow(10, nd);
+    if (Number.isInteger(x * f * 2) && !Number.isInteger(x * f)) {
+      const fl = Math.floor(x * f);
+      return (fl % 2 === 0 ? fl : fl + 1) / f;
+    }
+    return Number(x.toFixed(nd));
+  }
+
+  /* "Adjust power / mass" (Bruno's ADJUST_RATINGS_SPEC.md, port of adjust_ratings_reference.py).
+     dPower = power rating points (1 point = 4 hp; the torque curve is scaled by one factor, like the game's
+     designs.scale_engine_power); dMass = kg. Designs change in place. opts.nextOnly = next season only.
+     Edits S in place, returns a report; throws on any error (the caller discards S). */
+  const HP_PER_POINT = 4.0;
+  // One spec with a power/mass change, as adjustMaker applies it (used for previews only).
+  function adjustSpec(sp, dPower, dMass, dRel = 0, dEff = 0) {
+    let ns = {...sp};
+    if (dRel) ns.reliability_rating = sp.reliability_rating + dRel;
+    if (dEff) ns.fuel_efficiency = sp.fuel_efficiency + dEff;
+    if (dPower) ns = toPrimitive(specWithEngineCurve(sp, scaleCurve(naturalCurve(sp), (sp.peak_power_hp + HP_PER_POINT * dPower) / sp.peak_power_hp), sp.rpm_limit));
+    if (dMass) ns = {...ns, mass_kg: sp.mass_kg + dMass};
+    return ns;
+  }
+  function adjustMaker(S, owner, dPower, dMass, opts = {}) {
+    const NEXT = !!opts.nextOnly;
+    const THIS = !!opts.thisOnly && !NEXT; // this season only: this season's designs, units and ratings; next year untouched
+    const DPOW = Number(dPower) || 0, DMASS = Number(dMass) || 0;
+    // Reliability and efficiency: stored values only (game Save Editor path), kept within 1-100.
+    const DREL = Number(opts.dRel) || 0, DEFF = Number(opts.dEff) || 0;
+    if (!DPOW && !DMASS && !DREL && !DEFF) throw new Error('No change.');
+    const fp = S.formula_powertrain, D = fp.designs, SEASON = S.season_no, T = S.teams;
+    const scaleEnginePower = (sp, hp) => toPrimitive(specWithEngineCurve(sp, scaleCurve(naturalCurve(sp), hp / sp.peak_power_hp), sp.rpm_limit));
+    const newSpec = sp => {
+      let ns = {...sp};
+      if (DPOW) {
+        const hp = sp.peak_power_hp + HP_PER_POINT * DPOW;
+        ns = scaleEnginePower(sp, hp);
+        if (Math.abs(ns.peak_power_hp - hp) > 1e-9 * hp) throw new Error("This output exceeds the physical limits of this engine's torque curve.");
+      }
+      if (DMASS) {
+        ns = {...ns, mass_kg: sp.mass_kg + DMASS};
+        if (!(ns.mass_kg >= 80.0 && ns.mass_kg <= 250.0)) throw new Error('Mass must stay between 80 and 250 kg (in-game editor range).');
+      }
+      if (DREL) {
+        ns = {...ns, reliability_rating: sp.reliability_rating + DREL};
+        if (!(ns.reliability_rating >= 1 && ns.reliability_rating <= 100)) throw new Error('Reliability must stay between 1 and 100 (in-game editor range).');
+      }
+      if (DEFF) {
+        ns = {...ns, fuel_efficiency: sp.fuel_efficiency + DEFF};
+        if (!(ns.fuel_efficiency >= 1 && ns.fuel_efficiency <= 100)) throw new Error('Efficiency must stay between 1 and 100 (in-game editor range).');
+      }
+      return ns;
+    };
+    const rebuild = (rid, inputs, spec) => {
+      const d = D[rid];
+      const rec = makeRevision(d.kind, rid, d.owner_id, inputs, spec, d.parent_revision_id === undefined ? null : d.parent_revision_id, d.season === undefined ? null : d.season, orNull(d.rules), orNull(d.quality));
+      const p = toPrimitive(rec);
+      p.name = d.name;
+      const {name, ...bare} = p;
+      validateRevision(bare);
+      return p;
+    };
+    const report = {owner, dPower: DPOW, dMass: DMASS, nextOnly: NEXT, engines: [], gearboxes: [], projects: [], pub: null, units: 0, targetsOnly: false};
+    const old = {}, delta = {};
+    for (const [rid, d] of Object.entries(D)) {
+      if (!(d.kind === 'engine' && d.owner_id === owner && (NEXT ? (d.season || 0) > SEASON : THIS ? (d.season || 0) === SEASON : (d.season || 0) >= SEASON))) continue;
+      const sp = d.spec, ns = newSpec(sp);
+      old[rid] = sp;
+      D[rid] = rebuild(rid, d.inputs, ns);
+      delta[rid] = Object.fromEntries(STATS.map(k => [k, ns[k] - sp[k]]));
+      const users = [...new Set(Object.entries(fp.bindings).filter(([k, v]) => v === rid && /^(engine:|published:|supplier:)/.test(k)).map(([k]) => (/^(published:|supplier:)/.test(k) ? k.split(':').pop() : k.split(':')[1])))].sort();
+      report.engines.push({rid, name: d.name, season: d.season, users, before: sp, after: D[rid].spec});
+    }
+    if (!Object.keys(old).length && !NEXT) throw new Error('No engine designs for ' + owner + '.');
+    if (!Object.keys(old).length) report.targetsOnly = true;
+    for (const [gid, g] of Object.entries(D)) {
+      if (!(DPOW && g.kind === 'gearbox' && has(old, g.inputs.target_engine_revision_id))) continue;
+      const er = g.inputs.target_engine_revision_id;
+      const gi = normalizeGearboxInputs(g.inputs);
+      const gs = toPrimitive(deriveGearboxSpec(gi, D[er].spec, g.spec, null, g.inputs, old[er]));
+      const o = g.spec;
+      D[gid] = rebuild(gid, toPrimitive(gi), gs);
+      report.gearboxes.push({gid, name: g.name, owner: g.owner_id, before: o, after: gs});
+    }
+    for (const [k, v] of Object.entries(fp.integration_packages || {})) {
+      if (has(old, v.engine_revision_id) && has(D, v.gearbox_revision_id)) {
+        const nw = toPrimitive(integrationForRecords(D[v.engine_revision_id], D[v.gearbox_revision_id], D));
+        const nv = {...v};
+        for (const a of Object.keys(nw)) if (has(v, a)) nv[a] = nw[a];
+        fp.integration_packages[k] = nv;
+      }
+    }
+    for (const [pid, p] of Object.entries(fp.projects || {})) {
+      if (!(p.team === owner && p.kind === 'engine' && p.status === 'running' && !THIS && (!NEXT || (p.target_season || 0) > SEASON))) continue;
+      if (p.derived && typeof p.derived === 'object' && has(p.derived, 'torque_curve')) {
+        const o = p.derived;
+        p.derived = newSpec(o);
+        report.projects.push({pid, name: p.name, before: o, after: p.derived});
+      }
+    }
+    for (const t of Object.values(T)) {
+      for (const q of (t.factory_state && t.factory_state.queue) || []) {
+        const pf = q.powertrain_factory_design || {};
+        if (has(old, pf.powertrain_revision_id)) pf.powertrain_design = clone(D[pf.powertrain_revision_id]);
+      }
+    }
+    const pub = fp.bindings['published:engine:' + owner] || fp.bindings['supplier:' + owner];
+    const ext = S.engine_manager && S.engine_manager.external && S.engine_manager.external[owner];
+    if (NEXT) {
+      const cur = D[pub];
+      if (!cur) throw new Error('No published engine for ' + owner + '.');
+      const cs = newSpec(cur.spec);
+      const dp = Object.fromEntries(STATS.map(k => [k, cs[k] - cur.spec[k]]));
+      report.pub = {rid: pub, before: cur.spec, after: cs};
+      for (const src of [ext, T[owner]]) {
+        const tr = src && src.engine_project && src.engine_project.target_ratings;
+        if (!tr) continue;
+        const b = {...tr};
+        tr.power += dp.peak_power_hp / 4; tr.reliability += dp.reliability_rating; tr.efficiency += dp.fuel_efficiency; tr.mass_kg += dp.mass_kg;
+        report.targets = {before: b, after: {...tr}};
+      }
+    } else {
+      const dp = delta[pub] || Object.values(delta)[0];
+      report.pub = {rid: pub, before: old[pub] || null, after: D[pub] ? D[pub].spec : null};
+      const P = d => d.peak_power_hp / 4.0;
+      let nu = 0;
+      for (const t of Object.values(T)) {
+        const it = (t.engine_parts && t.engine_parts.items) || {};
+        for (const u of Array.isArray(it) ? it : Object.values(it)) {
+          const r = u.powertrain_revision_id;
+          if (!has(delta, r)) continue;
+          const d = delta[r], ns = D[r].spec;
+          const pb = u.preseason_engine_mapping_bonus;
+          for (const tgt of [u].concat(pb && typeof pb === 'object' && !Array.isArray(pb) && has(pb, 'baseline') ? [pb.baseline] : [])) {
+            if (has(tgt, 'power_rating')) tgt.power_rating = pyRoundN(tgt.power_rating + P(d), 1);
+            if (has(tgt, 'reliability_rating')) tgt.reliability_rating = pyRoundN(tgt.reliability_rating + d.reliability_rating, 1);
+            if (has(tgt, 'fuel_efficiency')) tgt.fuel_efficiency = tgt.fuel_efficiency + d.fuel_efficiency;
+          }
+          if (has(u, 'efficiency_rating')) u.efficiency_rating = pyRoundInt(u.fuel_efficiency);
+          if (has(u, 'mass_kg')) u.mass_kg = u.mass_kg + d.mass_kg;
+          if (has(u, 'cooling_rating')) u.cooling_rating = pyRoundInt(ns.cooling_rating);
+          nu++;
+        }
+        const c = t.engine_contract || {};
+        if (c.supplier === owner) {
+          c.base_power_rating = (c.base_power_rating || 0) + P(dp); c.base_reliability_rating = (c.base_reliability_rating || 0) + dp.reliability_rating;
+          c.fuel_efficiency = (c.fuel_efficiency || 0) + dp.fuel_efficiency; c.mass_kg = (c.mass_kg || 0) + dp.mass_kg;
+          nu++;
+        }
+      }
+      const bump = r => {
+        if (!r) return;
+        if (has(r, 'power')) r.power += P(dp);
+        if (has(r, 'reliability')) r.reliability += dp.reliability_rating;
+        if (has(r, 'efficiency')) r.efficiency += dp.fuel_efficiency;
+        if (has(r, 'mass_kg')) r.mass_kg += dp.mass_kg;
+      };
+      if (ext) {
+        ext.base_power_rating += P(dp); ext.base_reliability_rating += dp.reliability_rating; ext.fuel_efficiency += dp.fuel_efficiency; ext.mass_kg += dp.mass_kg;
+        bumpProject(ext.engine_project, bump, THIS);
+      }
+      const wt = T[owner];
+      if (wt && (wt.engine_designs || []).length) {
+        const ed = wt.engine_designs[wt.engine_designs.length - 1];
+        ed.power_rating += P(dp); ed.reliability_rating += dp.reliability_rating; ed.fuel_efficiency += dp.fuel_efficiency; ed.mass_kg += dp.mass_kg;
+        const snap = ed.project_snapshot || {};
+        if (has(snap, 'target_power_rating')) snap.target_power_rating += P(dp);
+        const eh = (wt.engine_history || [null])[0];
+        if (eh) {
+          eh.power_rating += P(dp);
+          eh.horsepower = has(D, pub) ? pyRoundInt(D[pub].spec.peak_power_hp) : eh.horsepower;
+          eh.reliability += dp.reliability_rating; eh.efficiency += dp.fuel_efficiency; eh.mass_kg += dp.mass_kg;
+        }
+        bumpProject(wt.engine_project, bump, THIS);
+      }
+      report.units = nu;
+    }
+    for (const d of Object.values(D)) {
+      const {name, ...bare} = d;
+      validateRevision(bare);
+    }
+    return report;
+  }
+
+  /* Registers the exact text Python writes for every float of a design-like record (2800.0, not 2800), so a saved
+     file keeps the same numbers the fingerprint was computed over. register(holder, key, text) is called only
+     where JS would print something different. */
+  function floatTokens(node, register, key = null) {
+    if (node === null || typeof node !== 'object') return;
+    const entries = Array.isArray(node) ? node.map((v, i) => [i, v]) : Object.entries(node);
+    for (const [k, v] of entries) {
+      if (typeof v === 'number') {
+        if (Array.isArray(node) ? INT_KEYS.includes(key) : INT_KEYS.includes(k)) continue;
+        const t = pyFloat(v);
+        if (t !== String(v)) register(node, k, t);
+      } else if (v && typeof v === 'object') {
+        floatTokens(v, register, Array.isArray(node) ? (key === 'ratios' || key === 'torque_curve' || key === 'natural_torque_curve' ? null : key) : (k === 'ratios' || k === 'torque_curve' || k === 'natural_torque_curve' ? null : k));
+      }
+    }
+  }
+
+  return {
+    normalizeEngineInputs, normalizeGearboxInputs, deriveEngineSpec, deriveGearboxSpec, enginePaceHp, makeRevision, validateRevision,
+    canonicalJson, contentFingerprint, sha256, pyFloat, integrationForRecords, redesignMaker, toPrimitive, pyRoundInt, floatTokens, editMakerMass, adjustMaker, adjustSpec,
+    ENGINE_LAYOUTS, ENGINE_CYLINDER_COUNTS, ENGINE_ASPIRATIONS, ENGINE_DELIVERIES, ENGINE_PRIORITIES
+  };
+})();
+if (typeof module !== 'undefined') module.exports = EngineDesigner;
+
+</script>
 <script>
 /*
   TEAM PRINCIPAL SAVE LAB
@@ -12267,7 +13544,7 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
       if (host && Math.abs(d) > 1e-9)
         host.insertAdjacentHTML(
           'beforeend',
-          `<span class="grid-edit-delta ${d > 0 ? 'pos' : 'neg'}" title="Change since the save was loaded">${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(dpOf(r))}</span>`
+          `<span class="grid-edit-delta ${(d > 0) !== !!r.lowerBetter ? 'pos' : 'neg'}" title="Change since the save was loaded">${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(dpOf(r))}</span>`
         );
     };
     const markChanged = input => {
@@ -15287,7 +16564,12 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     return r && typeof r === 'object' ? r : null;
   }
   function supplierEditable(k, name) {
-    if (k === 'engine') return !!engineEditSource(name) || !!supplierCatalogRecord(k, name);
+    if (k === 'engine') {
+      const pb = state?.raw?.formula_powertrain?.bindings;
+      // With design data the engine editor is toggles-only, so it needs the supplier's own record.
+      if (pb && Object.keys(pb).some(x => x.startsWith('published:engine:'))) return !!supplierCatalogRecord(k, name) || !!engineMakerThisSeasonMass(name);
+      return !!engineEditSource(name) || !!supplierCatalogRecord(k, name);
+    }
     return !!supplierCatalogRecord(k, name);
   }
   function supplierRawActive(rec) {
@@ -15421,15 +16703,42 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     const status = !supplierRawActive(rec) ? 'Inactive' : rec.departing ? 'Departing' : 'Active';
     return `${status} · used by ${customers.length > 4 ? `${customers.length} teams` : customers.join(', ') || 'no team'}`;
   }
+  // The supplier's published engine mass this season (design data saves), or null when it has no design this season.
+  function engineMakerThisSeasonMass(maker) {
+    const pt = state?.raw?.formula_powertrain,
+      b = pt?.bindings || {};
+    const d = pt?.designs?.[b['published:engine:' + maker] || b['supplier:' + maker]];
+    return d && d.kind === 'engine' && (d.season || 0) === state.raw.season_no ? d.spec.mass_kg : null;
+  }
+  // delta: the change shown in the dialog (whole steps from the rounded value), so the stored decimals are kept, as the in-game editor does.
+  function applyEngineMassEdit(maker, delta) {
+    const pt = state.raw.formula_powertrain;
+    const before = engineMakerThisSeasonMass(maker);
+    EngineDesigner.editMakerMass(JSON.parse(JSON.stringify(state.raw)), maker, delta); // check first: nothing is changed if it fails
+    const pkgOld = {};
+    for (const [key, v] of Object.entries(pt.integration_packages || {})) {
+      if (pt.designs[v.engine_revision_id]?.owner_id !== maker) continue;
+      pkgOld[key] = {vals: {...v}, tokens: new Map(SaveFormat.numSrc.get(v) || [])};
+    }
+    const r = EngineDesigner.editMakerMass(state.raw, maker, delta);
+    registerEngineTokens(maker, pkgOld);
+    return `${supplierDisplayName(maker, 'engine')} engine mass ${before.toFixed(1)} → ${(before + delta).toFixed(1)} kg this season: ${r.designs} designs, ${r.units} units, ${r.contracts} contracts.`;
+  }
   function openSupplierEditor(k, name) {
     if (!state?.raw || !name) return;
     const label = supplierDisplayName(name, k);
-    if (k === 'engine' && engineEditSource(name)) {
+    const designRead = k === 'engine' && !!state.raw?.formula_powertrain?.bindings && Object.keys(state.raw.formula_powertrain.bindings).some(b => b.startsWith('published:engine:'));
+    if (k === 'engine' && !designRead && engineEditSource(name)) {
       openEngineEditor({editRef: {type: 'engine', supplier: name}});
       return;
     }
     const rec = supplierCatalogRecord(k, name);
-    if (!rec) {
+    const massNow = designRead ? engineMakerThisSeasonMass(name) : null;
+    if (k === 'engine' && !rec && massNow !== null) {
+      openEngineRedesign(name);
+      return;
+    }
+    if (!rec && massNow === null) {
       showEditBlocked('Nothing to edit', `${label} has no supplier record in this save.`);
       return;
     }
@@ -15440,12 +16749,22 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
         eyebrow: 'Engine · engine supplier',
         dialogClass: 'engine-edit-dialog supplier-edit-dialog',
         title: label,
-        sub: `${supplierEditSub(k, name)} · no engine project`,
-        note: 'The save holds no engine project for this supplier (it is inactive), so only its status can be changed here. The game creates a project when the supplier becomes active or stops departing.',
+        sub: designRead ? supplierEditSub(k, name) : `${supplierEditSub(k, name)} · no engine project`,
+        note: designRead
+          ? 'Power, mass and the engine layout are changed with Redesign engine. The other values come from the design.'
+          : 'The save holds no engine project for this supplier (it is inactive), so only its status can be changed here. The game creates a project when the supplier becomes active or stops departing.',
         columns: [],
         rows: [],
-        toggles: supplierToggleDefs(k, name),
-        onApply: onToggle
+        toggles: rec ? supplierToggleDefs(k, name) : [],
+        footerHtml: designRead && massNow !== null ? `<div style="text-align:center"><button type="button" class="tp-control-btn tp-control-action" data-supplier-adjust="${esc(name)}">Redesign engine…</button></div>` : '',
+        onReady: dlg => {
+          const b = dlg?.querySelector?.('[data-supplier-adjust]') || document.querySelector('#gridEditDialog [data-supplier-adjust]');
+          if (b) b.onclick = () => {
+            document.getElementById('gridEditDialog')?.close?.();
+            openEngineRedesign(name);
+          };
+        },
+        onApply: (changes, toggleChanges) => (toggleChanges?.length ? applySupplierToggle(k, name, toggleChanges[0]) : null)
       });
       return;
     }
@@ -15635,6 +16954,23 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
         raw.mass = finiteNumber(r.mass_kg ?? ex.mass_kg);
         // The game's own engine overall (fitted on a game save, exact on 12 engines): reliability has no weight.
         raw.overall = 0.6 * raw.power + 0.2 * raw.efficiency - 0.2 * raw.mass + 40;
+        // Game 0.99.7 saves hold each supplier's published engine design: when present, the table shows that design.
+        const ptd = state.raw?.formula_powertrain;
+        if (ptd?.bindings && Object.keys(ptd.bindings).some(b => b.startsWith('published:engine:'))) {
+          const sp = ptd.designs?.[ptd.bindings['published:engine:' + name]]?.spec;
+          raw.design = 1;
+          raw.power = finiteNumber(sp?.peak_power_hp);
+          // Usable hp: the game's pace formula (0.8 x mean power over 62-96% of the rev limit + 0.2 x peak).
+          raw.usable = sp?.torque_curve ? finiteNumber(EngineDesigner.enginePaceHp(sp)) : NaN;
+          raw.pace = Number.isFinite(raw.usable) ? 50 + (raw.usable - 700.6235247350913) / 4 : NaN;
+          raw.torque = finiteNumber(sp?.peak_torque_nm);
+          raw.rpm = finiteNumber(sp?.rpm_limit);
+          raw.reliability = finiteNumber(sp?.reliability_rating);
+          raw.efficiency = finiteNumber(sp?.fuel_efficiency);
+          raw.cooling = finiteNumber(sp?.cooling_rating);
+          raw.mass = finiteNumber(sp?.mass_kg);
+          raw.overall = NaN;
+        }
       } else if (k === 'tyres') {
         // Per compound, as stored: grip (lateral, longitudinal), durability, temperature tolerance; older saves hold pace instead of grip.
         const src = {lat: r?.lateral_grip, lon: r?.longitudinal_grip, dur: r?.durability, tmp: r?.temperature_tolerance, pace: r?.pace};
@@ -15758,7 +17094,21 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     if (tyreRow) tyreRow.hidden = k !== 'tyres';
     let columns = [],
       tyreGroups = null;
-    if (k === 'engine')
+    const designMode = k === 'engine' && supplierMatrixRows('engine').some(r => r.raw.design);
+    if (designMode)
+      columns = [
+        {key: 'usable', label: 'Usable HP', gapCol: true, dp: 0},
+        {key: 'pace', label: 'Pace rating', dp: 1},
+        {key: 'score', label: 'Overall', dp: 1},
+        {key: 'power', label: 'Peak HP'},
+        {key: 'torque', label: 'Torque (Nm)'},
+        {key: 'rpm', label: 'Rev limit (rpm)'},
+        {key: 'reliability', label: 'Reliability'},
+        {key: 'efficiency', label: 'Fuel efficiency'},
+        {key: 'cooling', label: 'Cooling'},
+        {key: 'mass', label: 'Mass', lowerBetter: true, absoluteOnly: true, unit: ' kg'}
+      ];
+    else if (k === 'engine')
       columns = [
         {key: 'overall', label: 'Overall'},
         {key: 'power', label: 'Power'},
@@ -15803,6 +17153,15 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
       inactiveCount = rows.length - activeCount;
     const showActiveOnly = !!supplierPerformanceActiveOnly?.checked;
     if (showActiveOnly) rows = rows.filter(r => r.active);
+    if (designMode) {
+      // Overall = 100 x (0.5 x usable / best usable + 0.25 x efficiency / best efficiency + 0.25 x lightest mass / mass), bests over active suppliers.
+      const act = rows.filter(r => r.active);
+      const bu = Math.max(...act.map(r => r.raw.usable).filter(Number.isFinite)),
+        be = Math.max(...act.map(r => r.raw.efficiency).filter(Number.isFinite)),
+        lm = Math.min(...act.map(r => r.raw.mass).filter(Number.isFinite));
+      for (const r of rows)
+        r.raw.score = 100 * (0.5 * r.raw.usable / bu + 0.25 * r.raw.efficiency / be + 0.25 * lm / r.raw.mass);
+    }
     const stats = {};
     for (const c of columns) {
       const vals = rows.map(r => Number(r.raw[c.key])).filter(Number.isFinite),
@@ -15816,6 +17175,10 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
       stats[c.key].bestActive = act.length ? Math.max(...act) : NaN;
     }
     if (!engineSort?.key || !columns.some(c => c.key === engineSort.key)) engineSort = {key: columns[0]?.key || 'name', dir: 'desc'};
+    const usableAvg = (() => {
+      const v = rows.filter(r => r.active).map(r => Number(r.raw.usable)).filter(Number.isFinite);
+      return v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN;
+    })();
     rows.sort((a, b) => {
       if (k === 'tyres') return Number(b.active) - Number(a.active) || a.name.localeCompare(b.name);
       if (engineSort.key === 'name') {
@@ -15871,7 +17234,7 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     engineMatrix.classList.toggle('equal-stat-cols', equalCols);
     let html =
       (equalCols
-        ? `<colgroup><col style="width:250px"><col style="width:130px"><col>${columns.map(() => `<col style="width:${tyreGroups ? 92 : 120}px">`).join('')}</colgroup>`
+        ? `<colgroup><col style="width:250px"><col style="width:130px"><col>${columns.map(() => `<col style="width:${tyreGroups ? 92 : designMode ? 100 : 120}px">`).join('')}</colgroup>`
         : '') +
       '<thead><tr>' +
       sortableHead('name', 'Supplier', tyreGroups ? ' rowspan="2"' : '') +
@@ -15893,7 +17256,17 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
         if (Number.isFinite(raw)) {
           const rv = st.vary ? relativeValue(raw, st.best, st.worst, !!c.lowerBetter) : 100;
           const colorClass = Number.isFinite(rv) ? perfCellClass(rv) : '';
-          if (c.key === 'overall') {
+          if (c.gapCol && !relative) {
+            const g = raw - st.bestActive,
+              ga = raw - usableAvg;
+            const tip = `Game formula: 0.8 × mean power between 62% and 96% of the rev limit + 0.2 × peak. Average of active suppliers ${usableAvg.toFixed(0)} hp (${ga >= 0 ? '+' : ''}${ga.toFixed(0)}).`;
+            cell = `<span class="relcell ${colorClass}" title="${esc(tip)}">${raw.toFixed(0)}</span><span class="supplier-gap">${Math.abs(g) < 0.5 ? 'best' : `${g.toFixed(0)}`} · avg ${ga >= 0 ? '+' : ''}${ga.toFixed(0)}</span>`;
+          } else if (c.key === 'score') {
+            const tip = 'Overall = 100 × (0.5 × usable hp / best + 0.25 × efficiency / best + 0.25 × lightest mass / mass), active suppliers';
+            cell = `<span class="relcell ${colorClass}" title="${esc(tip)}">${raw.toFixed(1)}</span>`;
+          } else if (c.dp != null && !relative) {
+            cell = `<span class="relcell ${colorClass}" title="Pace rating = 50 + (usable hp − 700.6) / 4">${raw.toFixed(c.dp)}</span>`;
+          } else if (c.key === 'overall') {
             const tip = `Overall = 0.6 × power + 0.2 × fuel efficiency − 0.2 × mass + 40 (reliability is not used)`;
             cell = `<span class="relcell ${colorClass}" title="${esc(tip)}">${raw.toFixed(1)}</span>`;
           } else if (c.absoluteOnly)
@@ -16242,12 +17615,12 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
   function edField(label, html, cls = '') {
     return `<div class="ed-field ${cls}"><label>${esc(label)}</label>${html}</div>`;
   }
-  function edChips(group, values, selected, {max = 1, main = false} = {}) {
+  function edChips(group, values, selected, {max = 1, main = false, labels = null} = {}) {
     const full = selected.length >= max;
     return `<div class="ed-chips" data-ed-chips="${esc(group)}">${values
       .map(v => {
         const i = selected.indexOf(v);
-        return `<button type="button" class="ed-chip ${i >= 0 ? 'on' : full && max > 1 ? 'off' : ''} ${main && i === 0 ? 'main' : ''}" data-ed-chip="${esc(v)}">${esc(humanToken(v))}</button>`;
+        return `<button type="button" class="ed-chip ${i >= 0 ? 'on' : full && max > 1 ? 'off' : ''} ${main && i === 0 ? 'main' : ''}" data-ed-chip="${esc(v)}">${esc(labels?.[v] ?? humanToken(v))}</button>`;
       })
       .join('')}</div>`;
   }
@@ -18475,7 +19848,7 @@ ${dealHtml}</div>`;
     if (!teams.some(k => edAcademyUsed(state.teams[k]) < edAcademySlots(state.teams[k]))) {
       showEditBlocked(
         'No free academy slot',
-        'Every team’s academy is full (slots = driver centre level − 1).\n\nRemove a driver from an academy first, or raise a team’s driver centre.'
+        'Every team’s academy is full.\n\nRemove a driver from an academy first.'
       );
       return;
     }
@@ -18501,7 +19874,7 @@ ${dealHtml}</div>`;
     openFormEditor({
       eyebrow: 'Academy',
       title: 'Add to academy',
-      sub: 'Slots = driver centre level − 1',
+      sub: '',
       cls: 'ed-mid',
       applyText: 'Add to academy',
       note: 'Tested in game (test P). Written in the three places the game keeps an academy deal: the driver, the team’s academy list and its contract. Billed once a year at the season change.',
@@ -18543,7 +19916,7 @@ ${dealHtml}</div>`;
         if (edAcademyUsed(t) >= edAcademySlots(t)) {
           await showEditBlocked(
             'Academy full',
-            `${teamLabel(team)} has ${edAcademyUsed(t)} of ${edAcademySlots(t)} academy slots in use (slots = driver centre level − 1).\n\nIn test P the game silently dropped a driver added past the limit.`
+            `${teamLabel(team)} has ${edAcademyUsed(t)} of ${edAcademySlots(t)} academy slots in use.\n\nIn test P the game silently dropped a driver added past the limit.`
           );
           return false;
         }
@@ -19111,7 +20484,7 @@ ${dealHtml}</div>`;
     };
     const render = () => {
       const ev = existing();
-      const chips = `<div class="ed-form" style="--cols:4">${edField('Event type', `<div class="grid-toggle-switch ed-eq" role="group" aria-label="Event type" style="display:grid;grid-template-columns:repeat(4,1fr);height:auto;gap:4px;width:100%">${EV_TYPES.map(([v, l]) => `<button type="button" data-ed-etype="${v}" class="${v === f.type ? 'sel good' : ''}">${esc(l)}</button>`).join('')}</div>`, 'ed-span4')}</div>`;
+      const chips = `<div class="ed-form" style="--cols:4">${edField('Event type', `<div class="grid-toggle-switch ed-eq" role="group" aria-label="Event type" style="display:grid;grid-template-columns:repeat(4,1fr);height:auto;gap:4px;width:100%">${EV_TYPES.filter(([v]) => v !== 'reg_change_engine').map(([v, l]) => `<button type="button" data-ed-etype="${v}" class="${v === f.type ? 'sel good' : ''}">${esc(l)}</button>`).join('')}</div>`, 'ed-span4')}</div>`;
       let body = '';
       if (f.type === 'team_join') {
         const keys = Object.keys(raw.inactive_teams || {});
@@ -19641,7 +21014,7 @@ ${dealHtml}</div>`;
     const t = state?.teams?.[name];
     if (!t?.headquarters) return;
     const build = edHqBuilding(t);
-    const minDc = edAcademyUsed(t) > 0 ? edAcademyUsed(t) + 1 : 0;
+    const minDc = 0; // the driver centre can be set to any level, whatever the academy holds
     const pr0 = Math.round(Number(t.prestige ?? t.prestige_base) || 0),
       bal0 = Math.round(Number(t.balance_m) || 0);
     const ibd = t.income_breakdown && typeof t.income_breakdown === 'object' ? t.income_breakdown : null,
@@ -19957,7 +21330,7 @@ ${dealHtml}</div>`;
     const t = state?.teams?.[name];
     if (!t?.headquarters) return;
     const build = edHqBuilding(t);
-    const minDc = edAcademyUsed(t) > 0 ? edAcademyUsed(t) + 1 : 0;
+    const minDc = 0; // the driver centre can be set to any level, whatever the academy holds
     const row = k => {
       const f = HQ_FACILITIES.find(x => x.key === k),
         label = f?.label || humanToken(k),
@@ -21529,7 +22902,10 @@ ${dealHtml}</div>`;
     return String(activeDriverContract(driver)?.role || '').toLowerCase();
   }
   function contractTeamColor(team) {
-    return team && state?.teams?.[team] ? teamColor(state.teams[team]) : '#30343a';
+    if (team && state?.teams?.[team]) return teamColor(state.teams[team]);
+    const c = state?.raw?.inactive_teams?.[team]?.color_rgb;
+    if (Array.isArray(c) && c.length >= 3) return '#' + c.slice(0, 3).map(v => Math.max(0, Math.min(255, Math.round(+v) || 0)).toString(16).padStart(2, '0')).join('');
+    return '#30343a';
   }
   function contrastTextColor(hex) {
     const s = String(hex || '').replace('#', '');
@@ -21557,7 +22933,8 @@ ${dealHtml}</div>`;
     return Number.isInteger(n) && n >= 1 && n <= 3 ? n : 2;
   }
   function teamEntryCount(team) {
-    const t = state?.raw?.teams?.[team];
+    // An announced team that is not racing yet keeps its entry settings with the inactive teams.
+    const t = state?.raw?.teams?.[team] || state?.raw?.inactive_teams?.[team];
     const n = contractsMode === 'next' ? edEntriesNext(t) : Number(t?.entry_count);
     return Math.min(Number.isInteger(n) && n >= 1 && n <= 3 ? n : 2, formulaEntryCap());
   }
@@ -21779,7 +23156,31 @@ ${dealHtml}</div>`;
   // Contract grids list teams by last season's constructors' standings, as the save stores
   // them (previous_constructor_position). Teams without one (new entrants, teams added by
   // the editor) follow in save order.
-  function contractTeamOrder() {
+  // Inactive teams whose entry is announced and not yet started: only these appear in the next-season views.
+  function announcedEntryTeams() {
+    const inactive = state?.raw?.inactive_teams || {},
+      cur = Number(state?.seasonNo) || 0;
+    return Object.keys(inactive).filter(k => {
+      const a = Number(inactive[k]?.entry_announced_season);
+      if (inactive[k]?.entry_announced_season == null || !Number.isFinite(a)) return false;
+      const act = Number(inactive[k]?.entry_activate_season);
+      return !Number.isFinite(act) || act > cur;
+    });
+  }
+  const isAnnouncedOnly = team => !state?.teams?.[team] && !!state?.raw?.inactive_teams?.[team];
+  // An announced team is not racing this season: its seats and positions are locked in the current-season
+  // views and open for signing in the next-season views.
+  // The team record behind a supplier slot: an announced team that is not racing yet keeps it with the inactive teams.
+  const supTeamObj = team => state?.teams?.[team] || state?.raw?.inactive_teams?.[team];
+  const announcedLocked = (team, mode) => isAnnouncedOnly(team) && mode !== 'next';
+  function announcedDebutLabel(team) {
+    const t = state?.raw?.inactive_teams?.[team];
+    const act = Number(t?.entry_activate_season),
+      ann = Number(t?.entry_announced_season);
+    const s = Number.isFinite(act) ? act : Number.isFinite(ann) ? ann + 1 : NaN;
+    return Number.isFinite(s) ? `joins ${seasonLabel(s)}` : '';
+  }
+  function contractTeamOrder(withAnnounced) {
     const keys = Object.keys(state?.teams || {});
     // A team without a stored position (e.g. the player's own) falls back to last season's final table.
     const hist = (Array.isArray(state?.raw?.season_history) ? state.raw.season_history : []).find(
@@ -21792,10 +23193,11 @@ ${dealHtml}</div>`;
       const i = table.indexOf(k);
       return i >= 0 ? i + 1 : Infinity;
     };
-    return keys
+    const ordered = keys
       .map((k, i) => ({k, i, p: pos(k)}))
       .sort((a, b) => a.p - b.p || a.i - b.i)
       .map(x => x.k);
+    return withAnnounced ? ordered.concat(announcedEntryTeams().filter(k => !ordered.includes(k))) : ordered;
   }
   // Click-to-sign: an empty seat clicked while no free person is selected waits for one.
   let pendingDriverSeat = null,
@@ -21812,6 +23214,8 @@ ${dealHtml}</div>`;
   function seatCard(roleLabel, driver, team, slotIndex) {
     const role = roleLabel === 'RESERVE' ? 'reserve' : 'main';
     if (!driver) {
+      // An announced team is not racing this season: no signing until the next-season view.
+      if (announcedLocked(team, contractsMode)) return `<div class="team-seat empty-seat"><div class="seat-name">Empty</div></div>`;
       if (contractsMode !== 'next' && role !== 'reserve' && !vacantRaceCars(team).length && !teamCanBuildRaceCar(team)) {
         return `<div class="team-seat empty-seat"><div class="seat-name">Empty</div></div>`;
       }
@@ -21837,13 +23241,13 @@ ${dealHtml}</div>`;
   }
   function renderTeamSeatGrid() {
     if (!teamSeatGrid) return;
-    const teams = contractTeamOrder();
+    const teams = contractTeamOrder(contractsMode === 'next');
     teamSeatGrid.innerHTML = teams
       .map(team => {
         const seats = seatDriversForTeam(team);
         const color = contractTeamColor(team);
         return `<section class="team-contract-card" style="--team-card-color:${color}">
-      <div class="team-contract-name">${esc(teamLabel(team))}</div>
+      <div class="team-contract-name">${esc(teamLabel(team))}${isAnnouncedOnly(team) ? ` <span class="mut">· ${esc(announcedDebutLabel(team))}</span>` : ''}</div>
       <div class="team-seat-row" data-seats="${seats.main.length + 1}">
         ${seats.main.map((d, i) => seatCard('MAIN', d, team, i)).join('')}
         ${seatCard('RESERVE', seats.reserve, team, seats.main.length)}
@@ -24595,7 +25999,7 @@ ${dealHtml}</div>`;
         })
         .join('');
 
-      juniorTeamSeatGrid.innerHTML = `<div class="academy-edit-bar"><button type="button" class="perf-mode-btn tp-control-btn tp-control-action" data-academy-add>+ Add to academy</button><span>Slots per team = driver centre level − 1</span></div><div class="academy-contract-table-wrap"><table class="academy-contract-table">
+      juniorTeamSeatGrid.innerHTML = `<div class="academy-edit-bar"><button type="button" class="perf-mode-btn tp-control-btn tp-control-action" data-academy-add>+ Add to academy</button></div><div class="academy-contract-table-wrap"><table class="academy-contract-table">
       <thead><tr>${juniorAcademySortHeader('name', 'Driver')}${juniorAcademySortHeader('age', 'Age')}${juniorAcademySortHeader('nationality', 'Nationality')}${juniorAcademySortHeader('overall', 'Overall')}${juniorAcademySortHeader('talent', 'Talent')}${juniorAcademySortHeader('academy', 'F1 Academy')}${juniorAcademySortHeader('start', 'Start')}${juniorAcademySortHeader('term', 'Term')}${juniorAcademySortHeader('ends', 'Ends')}${juniorAcademySortHeader('annual_cost', 'Annual cost')}${juniorAcademySortHeader('tier', 'Tier')}<th>Team</th><th>Future placement</th><th></th></tr></thead>
       <tbody>${tableRows || '<tr><td colspan="14" class="empty">No academy contracts found.</td></tr>'}</tbody>
     </table></div>`;
@@ -25042,6 +26446,7 @@ ${dealHtml}</div>`;
   }
   function staffSlotCard(staff, team, role) {
     if (!staff) {
+      if (announcedLocked(team, staffContractsMode)) return `<div class="staff-slot empty-seat"><div class="seat-name">Empty</div></div>`;
       return `<div class="staff-slot empty-seat driver-drop-seat staff-drop-seat" data-drop-team="${esc(team)}" data-drop-role="${esc(role)}"
       title="${staffContractsMode === 'next' ? `Drop a free ${esc(staffRoleLabel(role))} to sign them for next season` : `Drop a free ${esc(staffRoleLabel(role))} to sign them for the rest of the season`}">
       <div class="seat-name">${pendingStaffSeat && pendingStaffSeat.team === team && pendingStaffSeat.role === role ? 'Pick staff' : staffContractsMode === 'next' ? 'Drop staff' : 'Drop staff (mid-season)'}</div>
@@ -25060,7 +26465,7 @@ ${dealHtml}</div>`;
   function renderStaffTeamGrid() {
     if (!staffTeamGrid) return;
     const roles = staffRoleOrder();
-    const teams = contractTeamOrder();
+    const teams = contractTeamOrder(staffContractsMode === 'next');
 
     const fadeRole = r => staffBrowserRoles.size > 0 && staffBrowserRoles.size < roles.length && !staffBrowserRoles.has(r);
     const header = `<div class="staff-team-header" style="--staff-role-count:${Math.max(roles.length, 1)}">
@@ -25072,7 +26477,7 @@ ${dealHtml}</div>`;
       .map(team => {
         const color = contractTeamColor(team);
         return `<section class="staff-team-row" style="--team-card-color:${color};--staff-role-count:${Math.max(roles.length, 1)}">
-      <div class="staff-team-name">${esc(teamLabel(team))}</div>
+      <div class="staff-team-name">${esc(teamLabel(team))}${isAnnouncedOnly(team) ? `<span class="mut"> · ${esc(announcedDebutLabel(team))}</span>` : ''}</div>
       ${roles
         .map(role =>
           staffRoleAppliesToTeam(team, role)
@@ -26022,6 +27427,11 @@ ${dealHtml}</div>`;
       '<span class="tech-legend"><span><i style="background:#0c1613;border-color:#1b2e26"></i>Allowed</span><span><i style="background:#171012;border-color:#35191d"></i>Banned by regulation</span></span>';
   }
   function renderElectronics() {
+    try {
+      renderEnginesTab();
+    } catch (e) {
+      console.error('Engines tab failed', e);
+    }
     if (!state || !electronicsTable || !electronicsDetail) return;
     const names = Object.keys(state.teams);
     const rules = technologyRules();
@@ -26055,6 +27465,853 @@ ${dealHtml}</div>`;
     electronicsTable.innerHTML = html + '</tbody>';
     edWireTeamEditButtons(electronicsTable);
     electronicsDetail.innerHTML = '';
+  }
+
+
+  /* Engines: read-only view of each team's engine design and gearbox (game 0.99.7 and newer saves) */
+  let enginesSelected = null;
+  let enginesView = 'this';
+  let enginesSort = {key: null, dir: 'asc'};
+  const ENGINE_ASPIRATION = {naturally_aspirated: 'NA', turbo: 'Turbo', supercharged: 'SC'};
+  function engineLayoutLabel(inp) {
+    if (!inp) return '—';
+    const n = Number(inp.cylinders);
+    const lay = String(inp.layout || '').toUpperCase();
+    const asp = ENGINE_ASPIRATION[inp.aspiration] || humanToken(inp.aspiration || '');
+    const l = Number(inp.displacement_l);
+    return `${lay}${Number.isFinite(n) ? n : ''} ${asp}${Number.isFinite(l) ? ` ${l.toFixed(1)} L` : ''}`.trim();
+  }
+  function enginesModal(list) {
+    const c = new Map();
+    for (const v of list) if (v) c.set(v, (c.get(v) || 0) + 1);
+    return [...c.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  }
+  function teamEngineInfo(name) {
+    const pt = state?.raw?.formula_powertrain,
+      designs = pt?.designs || {},
+      t = state?.raw?.teams?.[name];
+    if (!t) return null;
+    const items = Object.values(t.engine_parts?.items || {});
+    const rev = enginesModal(items.map(i => i.powertrain_revision_id));
+    const gbItems = Object.values(t.supplier_parts?.items || {}).filter(i => i.category === 'gearbox');
+    const gbRev = enginesModal(gbItems.map(i => i.powertrain_revision_id));
+    // Next year's engine project: the supplier's own project (a works team, or an outside supplier), and the
+    // new-build design project when the save has one.
+    const sup = t.engine_contract?.supplier;
+    const next = state.raw.teams?.[sup]?.engine_project || state.raw.engine_manager?.external?.[sup]?.engine_project || null;
+    const ptProject = Object.values(pt?.projects || {}).find(pr => pr.kind === 'engine' && pr.team === sup) || null;
+    return {
+      name,
+      t,
+      next,
+      ptProject,
+      contract: t.engine_contract || {},
+      items,
+      design: rev ? designs[rev] || null : null,
+      gearbox: gbRev ? designs[gbRev] || null : null,
+      gbItems
+    };
+  }
+  function engineCurveSvg(spec, color) {
+    const tc = spec?.torque_curve;
+    if (!Array.isArray(tc) || tc.length < 2) return '';
+    const W = 460,
+      H = 190,
+      L = 44,
+      R = 44,
+      T = 12,
+      B = 26;
+    const rpmMax = Math.max(...tc.map(p => p[0])),
+      rpmMin = Math.min(...tc.map(p => p[0]));
+    const tq = tc.map(p => p[1]),
+      hp = tc.map(p => (p[1] * p[0]) / 7127);
+    const tqMax = Math.max(...tq) * 1.08,
+      hpMax = Math.max(...hp) * 1.08;
+    const x = r => L + ((r - rpmMin) / (rpmMax - rpmMin)) * (W - L - R);
+    const yT = v => H - B - (v / tqMax) * (H - T - B);
+    const yH = v => H - B - (v / hpMax) * (H - T - B);
+    const line = (vals, y) => tc.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(vals[i]).toFixed(1)}`).join('');
+    const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => rpmMin + f * (rpmMax - rpmMin));
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Torque and power curve" style="display:block;margin:0 auto;width:460px;max-width:100%;height:auto">
+      ${ticks.map(r => `<line x1="${x(r).toFixed(1)}" y1="${T}" x2="${x(r).toFixed(1)}" y2="${H - B}" stroke="currentColor" opacity=".12"/><text x="${x(r).toFixed(1)}" y="${H - 8}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">${Math.round(r / 100) / 10}k</text>`).join('')}
+      <path d="${line(tq, yT)}" fill="none" stroke="${color}" stroke-width="2.4"/>
+      <path d="${line(hp, yH)}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4" opacity=".75"/>
+      <text x="${L - 6}" y="${T + 8}" font-size="10" text-anchor="end" fill="${color}">${Math.round(tqMax / 1.08)} Nm</text>
+      <text x="${W - R + 6}" y="${T + 8}" font-size="10" fill="currentColor" opacity=".8">${Math.round(hpMax / 1.08)} hp</text>
+      <text x="${L}" y="${T - 1}" font-size="10" fill="${color}">Torque</text>
+      <text x="${W - R}" y="${T - 1}" font-size="10" text-anchor="end" fill="currentColor" opacity=".8">Power (dashed)</text>
+    </svg>`;
+  }
+  /* Engine redesign: rebuild one maker's engines (this and later seasons) as the game's designer would. */
+  function engineMakerOf(e) {
+    return e?.design?.owner_id || e?.contract?.supplier || e?.name || null;
+  }
+  function engineMakerDesigns(maker) {
+    const season = state?.raw?.season_no || 0;
+    return Object.values(state?.raw?.formula_powertrain?.designs || {}).filter(d => d.kind === 'engine' && d.owner_id === maker && (d.season || 0) >= season);
+  }
+  function redesignBar(e) {
+    const maker = engineMakerOf(e);
+    if (!maker || !engineMakerDesigns(maker).length) return '';
+    return `<div class="engines-actions"><button type="button" class="tp-control-btn tp-control-action" data-engine-redesign="${esc(maker)}">Redesign ${esc(maker)} engine…</button></div>`;
+  }
+  // Engine rules for this season or next (game 0.99.7): Engine Formula (aspirations, capacity steps, rev limit)
+  // and Engine Layout (layouts, cylinders). Next season = the pending rule, else the
+  // announced upcoming value, else this season's. The game checks a design against the season's rules each time
+  // it builds or fits an engine; loading does not check.
+  // Port of engine_rules_reference.py (game 0.99.7 build 11 engine legality check).
+  const ENGINE_RULES = (() => {
+    const LAYOUTS = ['Inline', 'V', 'W'];
+    const CYLS = [2, 4, 6, 8, 10, 12, 14, 16];
+    const SUPPORTED = {Inline: CYLS, V: CYLS, W: [8, 12, 16]};
+    const LEGACY = {I4: ['Inline', 4], V6: ['V', 6], V8: ['V', 8], V10: ['V', 10], V12: ['V', 12]};
+    const legacy = code => {
+      if (Object.prototype.hasOwnProperty.call(LEGACY, code)) return LEGACY[code];
+      throw new Error('Engine layout must be one of Inline, V, W.');
+    };
+    const isInt = n => typeof n === 'number' && Number.isInteger(n);
+    const cylList = counts => {
+      if (!Array.isArray(counts) || !counts.length || counts.some(n => !isInt(n) || !CYLS.includes(n)) || new Set(counts).size !== counts.length)
+        throw new Error('select distinct even cylinder counts from 2 to 16.');
+      return new Set(counts);
+    };
+    const sorted = s => [...s].sort((a, b) => a - b);
+    function layoutChoices(option) {
+      const layouts = option.layouts;
+      if (!Array.isArray(layouts) || !layouts.length || layouts.some(x => typeof x !== 'string') || new Set(layouts).size !== layouts.length) throw new Error('select distinct engine layouts.');
+      const exact = option.cylinders_by_layout;
+      const hasExact = Object.prototype.hasOwnProperty.call(option, 'cylinders_by_layout');
+      if (layouts.every(x => !LAYOUTS.includes(x))) {
+        if ('cylinders' in option || hasExact) throw new Error('combined layout codes must stand on their own.');
+        const lg = {};
+        for (const code of layouts) {
+          const [lay, n] = legacy(code);
+          (lg[lay] = lg[lay] || new Set()).add(n);
+        }
+        const out = {};
+        for (const lay of LAYOUTS) if (lg[lay]) out[lay] = sorted(lg[lay]);
+        return out;
+      }
+      if (layouts.some(x => !LAYOUTS.includes(x))) throw new Error('use Inline, V, or W with separate cylinder counts, or use legacy combined layout codes.');
+      const counts = cylList(option.cylinders);
+      if (hasExact && (exact === null || typeof exact !== 'object' || Array.isArray(exact) || Object.keys(exact).length !== layouts.length || !layouts.every(l => Object.prototype.hasOwnProperty.call(exact, l))))
+        throw new Error('the exact cylinder map must cover every selected layout.');
+      const choices = {};
+      for (const lay of LAYOUTS) {
+        if (!layouts.includes(lay)) continue;
+        const available = new Set([...counts].filter(n => SUPPORTED[lay].includes(n)));
+        const selected = exact == null ? available : cylList(exact[lay]);
+        if (!selected.size || ![...selected].every(n => available.has(n))) throw new Error(`${lay} requires at least one compatible selected cylinder count.`);
+        choices[lay] = sorted(selected);
+      }
+      const all = new Set(Object.values(choices).flat());
+      if (all.size !== counts.size || ![...counts].every(n => all.has(n))) throw new Error('every selected cylinder count must belong to a selected layout.');
+      return choices;
+    }
+    function profile(layoutOption, formulaOption) {
+      const arch = layoutChoices(layoutOption);
+      const asp = formulaOption.aspirations;
+      const p = {
+        layouts: Object.keys(arch),
+        cylinders_by_layout: arch,
+        aspirations: Object.keys(asp),
+        capacity_steps_l: Object.fromEntries(Object.entries(asp).map(([k, v]) => [k, [...v.capacity_steps_l]])),
+        rev_limit_rpm: formulaOption.rev_limit_rpm
+      };
+      const routes = formulaOption.engine_routes;
+      if (!routes || !routes.length) return p;
+      const legal = [];
+      for (const row of routes) {
+        const counts = row.cylinders.filter(n => (arch[row.layout] || []).includes(n));
+        if (counts.length) legal.push({...row, cylinders: counts, displacement_l: [...row.displacement_l]});
+      }
+      if (!legal.length) throw new Error('The engine layout and formula have no permitted configuration in common.');
+      const q = {...p, engine_routes: legal};
+      q.layouts = p.layouts.filter(l => legal.some(r => r.layout === l));
+      q.cylinders_by_layout = Object.fromEntries(q.layouts.map(l => [l, sorted(new Set(legal.filter(r => r.layout === l).flatMap(r => r.cylinders)))]));
+      q.aspirations = p.aspirations.filter(a => legal.some(r => r.aspiration === a));
+      q.capacity_steps_l = Object.fromEntries(q.aspirations.map(a => [a, sorted(new Set(legal.filter(r => r.aspiration === a).flatMap(r => r.displacement_l)))]));
+      return q;
+    }
+    const close = (a, b) => Math.abs(a - b) <= 1e-9;
+    const pyRepr = v => (typeof v === 'string' ? `'${v}'` : typeof v === 'number' ? (Number.isInteger(v) && !Object.is(v, -0) ? v + '.0' : String(v)) : v == null ? 'None' : String(v));
+    const comma = n => (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 20}));
+    function errors(design, prof) {
+      let layout = design.layout,
+        cyl = design.cylinders;
+      if (!LAYOUTS.includes(layout)) [layout, cyl] = legacy(layout);
+      else if (cyl == null) cyl = 6;
+      if (!prof.layouts.includes(layout)) return [`Engine layout ${pyRepr(layout)} is outside the season's permitted layouts.`];
+      if (!prof.cylinders_by_layout[layout].includes(cyl)) return [`A ${layout} engine with ${cyl} cylinders is outside the season's permitted layouts.`];
+      const asp = design.aspiration;
+      if (!prof.aspirations.includes(asp)) return [`Engine aspiration ${pyRepr(asp)} is outside the season's permitted formulas.`];
+      const cap = design.displacement_l;
+      if (!(typeof cap === 'number' && cap > 0 && prof.capacity_steps_l[asp].some(s => close(cap, s)))) return [`Engine capacity ${pyRepr(cap)} is outside the permitted steps for ${asp}.`];
+      if (prof.engine_routes && prof.engine_routes.length && !prof.engine_routes.some(r => r.layout === layout && r.cylinders.includes(cyl) && r.aspiration === asp && r.displacement_l.some(s => close(cap, s))))
+        return ['The layout, cylinders, aspiration and displacement must belong to one permitted engine route.'];
+      const rpm = design.rpm_limit ?? design.rev_limit_rpm;
+      if (rpm != null && !(typeof rpm === 'number' && rpm > 0 && rpm >= 5000 && rpm <= prof.rev_limit_rpm)) return [`Engine RPM limit must be between 5,000 and ${comma(prof.rev_limit_rpm)}.`];
+      return [];
+    }
+    return {profile, errors, layoutChoices};
+  })();
+
+  // Rule keys for a season (game get_rule_profile): each rule's default, overridden by regulations[key].current;
+  // a later season also takes scheduled_changes (season -> option) and upcoming from its effective season (default next season).
+  function engineRuleKey(rule, season) {
+    const regs = state.raw.regulations || {},
+      defs = state.raw.formula_regulation_governance?.definition_snapshot || {};
+    const now = Number(state.raw.season_no) || 0,
+      reg = regs[rule] || {};
+    let key = reg.current ?? defs[rule]?.default ?? null;
+    if (season > now) {
+      const sc = reg.scheduled_changes;
+      if (sc && typeof sc === 'object')
+        Object.entries(sc)
+          .map(([k, v]) => [Number(k), v])
+          .filter(([k]) => Number.isFinite(k) && k <= season)
+          .sort((a, b) => a[0] - b[0])
+          .forEach(([, v]) => (key = v));
+      if (reg.upcoming != null && (Number(reg.upcoming_effective_season) || now + 1) <= season) key = reg.upcoming;
+    }
+    return key;
+  }
+  function engineRulesFor(next) {
+    const defs = state.raw.formula_regulation_governance?.definition_snapshot || {};
+    const season = (Number(state.raw.season_no) || 0) + (next ? 1 : 0);
+    const pick = r => {
+      const key = engineRuleKey(r, season);
+      const opt = (defs[r]?.options || []).find(o => o.key === key) || null;
+      return {key, opt, name: opt?.name || humanToken(key || '')};
+    };
+    const out = {season, formula: pick('powertrain_formula'), layout: pick('powertrain_layout'), profile: null, profileError: null};
+    if (out.formula.opt && out.layout.opt) {
+      try {
+        out.profile = ENGINE_RULES.profile(out.layout.opt, out.formula.opt);
+      } catch (e) {
+        out.profileError = e.message || String(e);
+      }
+    }
+    return out;
+  }
+  function engineRuleSets(scope) {
+    const now = engineRulesFor(false),
+      nxt = engineRulesFor(true);
+    if (scope === 'next') return [nxt];
+    if (scope === 'this') return [now];
+    const same = ['formula', 'layout'].every(k => now[k].key === nxt[k].key);
+    return same ? [now] : [now, nxt];
+  }
+  // The game's validate_engine_design (first failure only), per season.
+  function engineRuleIssues(inputs, rules, rpm) {
+    const yr = seasonLabel(rules.season);
+    if (rules.profileError) return [`${yr} engine rules can't be read: ${rules.profileError}`];
+    if (!rules.profile) return [];
+    const d = {...inputs};
+    if (Number.isFinite(rpm)) d.rpm_limit = rpm;
+    return ENGINE_RULES.errors(d, rules.profile).map(t => `${yr}: ${t}`);
+  }
+  function engineRulesLine(sets) {
+    return sets
+      .map(r => {
+        const rev = Number(r.formula.opt?.rev_limit_rpm);
+        return `<div class="rd-rules"><b>${seasonLabel(r.season)} rules</b> · ${esc(r.layout.name)} · ${esc(r.formula.name)}${Number.isFinite(rev) ? ` (${rev.toLocaleString('en-US')} rpm)` : ''}</div>`;
+      })
+      .join('');
+  }
+  function engineRedesignBase(maker) {
+    const pt = state.raw.formula_powertrain,
+      b = pt.bindings || {};
+    const rid = b['published:engine:' + maker] || b['supplier:' + maker];
+    return (pt.designs[rid] || engineMakerDesigns(maker)[0] || {}).inputs || {};
+  }
+  // Redesign (new inputs) and then power / mass deltas, applied to S in that order. Returns one report in the
+  // redesign report's shape: before = the design as it was, after = after both steps. With no change at all the
+  // maker's designs and gearboxes are listed with their current values (probe run on a copy, nothing kept).
+  function engineCombined(S, maker, changes, dp, dm, opts) {
+    const ED = EngineDesigner;
+    const hasCh = Object.keys(changes).length > 0,
+      hasAdj = !!(dp || dm || opts.dRel || opts.dEff);
+    const still = r => r && {...r, after: r.before};
+    const probeOn = X => {
+      for (const [p, m] of [[0.5, 0], [-0.5, 0], [0, 1], [0, -1]]) {
+        try {
+          return ED.adjustMaker(JSON.parse(JSON.stringify(X)), maker, p, m, opts);
+        } catch (e) {}
+      }
+      return null;
+    };
+    if (!hasCh && !hasAdj) {
+      const pr = probeOn(S);
+      if (!pr) throw new Error('No engine designs found for this maker.');
+      return {engines: pr.engines.map(still), gearboxes: pr.gearboxes.map(still), projects: pr.projects.map(still), pub: still(pr.pub), notes: [], ratings: {power: 0, reliability: 0, efficiency: 0, mass: 0, records: pr.units || 0}, noChange: true};
+    }
+    const r1 = hasCh ? ED.redesignMaker(S, maker, changes, {...opts, naturalRpm: true}) : null;
+    const r2 = hasAdj ? ED.adjustMaker(S, maker, dp, dm, opts) : null;
+    // Next season only: the power/mass step measures from this year's engine, not from the redesigned one,
+    // so its change is added on top of the redesign's result.
+    const chainSpec = (mid, b2, a2) => {
+      if (!mid || !b2 || !a2) return a2 || mid;
+      if (JSON.stringify(mid) === JSON.stringify(b2)) return a2;
+      return ED.adjustSpec(mid, dp, dm, opts.dRel || 0, opts.dEff || 0);
+    };
+    const merge = (a, b, id) => {
+      const m = new Map();
+      for (const x of a || []) m.set(x[id], {...x});
+      for (const x of b || []) {
+        const o = m.get(x[id]);
+        m.set(x[id], o ? {...o, after: x.after} : {...x});
+      }
+      return [...m.values()];
+    };
+    const out = {
+      engines: merge(r1?.engines, r2?.engines, 'rid').map(e => ({...e, users: e.users || []})),
+      gearboxes: merge(r1?.gearboxes, r2?.gearboxes, 'gid'),
+      projects: merge(r1?.projects, r2?.projects, 'pid'),
+      pub: r1?.pub && r2?.pub ? {before: r1.pub.before, after: chainSpec(r1.pub.after, r2.pub.before, r2.pub.after)} : r1?.pub || r2?.pub || null,
+      notes: [...(r1?.notes || [])],
+      ratings: {
+        power: (r1?.ratings?.power || 0) + (dp || 0),
+        reliability: (r1?.ratings?.reliability || 0) + (opts.dRel || 0),
+        efficiency: (r1?.ratings?.efficiency || 0) + (opts.dEff || 0),
+        mass: (r1?.ratings?.mass || 0) + (dm || 0),
+        records: r1?.ratings?.records ?? r2?.units ?? 0
+      }
+    };
+    // A mass-only change leaves gearboxes alone: still list them, unchanged.
+    if (!out.gearboxes.length) {
+      const pr = probeOn(S);
+      if (pr) out.gearboxes = pr.gearboxes.map(still);
+    }
+    return out;
+  }
+  function engineRedesignPreviewHtml(maker, changes, scope = 'both', dp = 0, dm = 0, dr = 0, de = 0) {
+    const ED = EngineDesigner;
+    const nextOnly = scope === 'next',
+      thisOnly = scope === 'this';
+    const rep = engineCombined(JSON.parse(JSON.stringify(state.raw)), maker, changes, dp, dm, {nextOnly, thisOnly, dRel: dr, dEff: de});
+    const f = (v, d = 0) => Number(v).toFixed(d);
+    const cell = (a, b, d = 0, lowerBetter = false) => {
+      const x = Number(f(a, d)),
+        y = Number(f(b, d));
+      const cls = x === y ? 'same' : (y > x) !== lowerBetter ? 'up' : 'down';
+      return `<td class="${cls}">${x === y ? f(b, d) : `${f(a, d)} → ${f(b, d)}`}</td>`;
+    };
+    const specRow = (name, sub, bf, af) => `<tr><td class="rd-name">${esc(name)}<small>${esc(sub)}</small></td>
+        ${cell(bf.peak_power_hp, af.peak_power_hp)}${cell(ED.enginePaceHp(bf), ED.enginePaceHp(af))}${cell(bf.peak_torque_nm, af.peak_torque_nm)}${cell(bf.rpm_limit, af.rpm_limit)}${cell(bf.mass_kg, af.mass_kg, 1, true)}${cell(bf.reliability_rating, af.reliability_rating, 1)}${cell(bf.fuel_efficiency, af.fuel_efficiency, 1)}${cell(bf.cooling_rating, af.cooling_rating)}</tr>`;
+    // Designs no team or offer uses (older revisions, such as each step of an in-game edit) are rebuilt too but listed as one line.
+    const unused = rep.engines.filter(r => !r.users.length).length;
+    let rows = rep.engines.filter(r => r.users.length).map(r => specRow(r.name || r.rid.slice(-6), r.users.join(', '), r.before, r.after)).join('');
+    rows += rep.projects.filter(x => x.before && x.after).map(x => specRow(x.name || x.pid, 'Running project', x.before, x.after)).join('');
+    // Next season only with no next-season design yet: show the change the rating targets follow (this year's published engine as the baseline).
+    if (nextOnly && rep.pub) rows += specRow('Next-year rating baseline', "measured on this year's published engine", rep.pub.before, rep.pub.after);
+    const gbs = rep.gearboxes
+      .map(
+        g => `<tr><td class="rd-name">${esc(g.name || g.gid.slice(-6))}<small>${esc(g.owner || '')}</small></td>${cell(g.before.torque_capacity_nm, g.after.torque_capacity_nm)}${cell(g.before.shift_time_ms, g.after.shift_time_ms, 1, true)}${cell(g.before.mass_kg, g.after.mass_kg, 1, true)}</tr>`
+      )
+      .join('');
+    const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2).replace(/\.?0+$/, '');
+    const r = rep.ratings;
+    // Warning when the published engine ends up far above the rest of the grid.
+    const b = state.raw.formula_powertrain.bindings || {};
+    let warn = '';
+    if (rep.pub && !rep.noChange) {
+      const before = ED.enginePaceHp(rep.pub.before),
+        after = ED.enginePaceHp(rep.pub.after);
+      const others = Object.entries(b)
+        .filter(([k]) => k.startsWith('published:engine:') && k !== 'published:engine:' + maker)
+        .map(([, rid]) => state.raw.formula_powertrain.designs[rid]?.spec)
+        .filter(Boolean)
+        .map(sp => ED.enginePaceHp(sp));
+      const best = others.length ? Math.max(...others) : 0;
+      const pct = before ? (after / before - 1) * 100 : 0;
+      if (pct >= 15 || (best && after > best * 1.05)) warn = `<div class="rd-warn">Usable power ${f(before)} → ${f(after)} hp (${pct >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(0)}%)${nextOnly ? ' for next season' : ''}. Best other maker now: ${f(best)} hp.</div>`;
+    }
+    const none = nextOnly && !rep.engines.length && !rep.projects.length ? '<div class="rd-note">No next-season engine design exists yet. The game builds next year\'s engine from these inputs at the season change.</div>' : '';
+    return `${warn}${none}${rows ? `<table><thead><tr><th>Engine design</th><th>Peak hp</th><th>Usable hp</th><th>Torque Nm</th><th>Rev limit</th><th>Mass kg</th><th>Reliab.</th><th>Effic.</th><th>Cooling</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
+      ${gbs ? `<h5>Gearboxes sized to these engines</h5><table><thead><tr><th>Gearbox</th><th>Capacity Nm</th><th>Shift ms</th><th>Mass kg</th></tr></thead><tbody>${gbs}</tbody></table>` : ''}
+      ${rep.noChange ? '<div class="rd-note">Current values. Pick a new layout, cylinder count, aspiration, size, delivery or priority, or change power, mass, reliability or efficiency (1 power point = 4 hp).</div>' : `<div class="rd-note">${nextOnly ? 'Next-year rating targets' : 'Ratings'}: power ${sg(r.power)} · reliability ${sg(r.reliability)} · efficiency ${sg(r.efficiency)} · mass ${sg(r.mass)} kg${nextOnly ? '' : ` across ${r.records} units and contracts`}${thisOnly ? ". Next year's engine and rating targets are not changed" : ''}${rep.projects.length ? ` · ${rep.projects.length} running project${rep.projects.length > 1 ? 's' : ''} updated` : ''}</div>`}
+      ${unused && !rep.noChange ? `<div class="rd-note">Also rebuilt: ${unused} unused older design${unused > 1 ? 's' : ''} of this maker (not used by any team).</div>` : ''}
+      ${rep.notes.length ? `<div class="rd-note">${rep.notes.map(esc).join('<br>')}</div>` : ''}`;
+  }
+  function registerEngineTokens(maker, pkgOld) {
+    const ED = EngineDesigner,
+      pt = state.raw.formula_powertrain;
+    const set = (h, k, t) => {
+      let m = SaveFormat.numSrc.get(h);
+      if (!m) {
+        m = new Map();
+        SaveFormat.numSrc.set(h, m);
+      }
+      m.set(String(k), t);
+    };
+    const season = state.raw.season_no || 0;
+    const rids = new Set(Object.entries(pt.designs).filter(([, d]) => d.owner_id === maker || (d.kind === 'gearbox' && pt.designs[d.inputs?.target_engine_revision_id]?.owner_id === maker)).map(([id]) => id));
+    for (const id of rids) ED.floatTokens(pt.designs[id], set);
+    for (const t of Object.values(state.raw.teams || {}))
+      for (const q of t.factory_state?.queue || []) {
+        const pd = q.powertrain_factory_design?.powertrain_design;
+        if (pd && rids.has(q.powertrain_factory_design.powertrain_revision_id)) ED.floatTokens(pd, set);
+      }
+    for (const p of Object.values(pt.projects || {})) if (p.team === maker && p.kind === 'engine' && p.status === 'running') {
+      ED.floatTokens(p.inputs, set);
+      if (p.derived?.torque_curve) ED.floatTokens(p.derived, set);
+    }
+    if (pt.program_inputs?.[maker]) ED.floatTokens(pt.program_inputs[maker], set);
+    // Integration packages were rebuilt as new objects: keep the original text of the numbers that did not change.
+    for (const [k, old] of Object.entries(pkgOld)) {
+      const nv = pt.integration_packages?.[k];
+      if (!nv) continue;
+      for (const [key, v] of Object.entries(nv)) if (typeof v === 'number' && old.vals[key] === v && old.tokens.has(key)) set(nv, key, old.tokens.get(key));
+    }
+  }
+  function engineAdjustPreviewHtml(maker, dPower, dMass, scope) {
+    const ED = EngineDesigner;
+    const nextOnly = scope === 'next',
+      thisOnly = scope === 'this';
+    const run = (p, m) => ED.adjustMaker(JSON.parse(JSON.stringify(state.raw)), maker, p, m, {nextOnly, thisOnly});
+    // With no change yet (or a mass-only change, which leaves gearboxes alone) a probe run lists every design and gearbox, shown with its current values.
+    const probe = () => {
+      for (const [p, m] of [[0.5, 0], [-0.5, 0], [0, 1], [0, -1]]) {
+        try {
+          return run(p, m);
+        } catch (e) {}
+      }
+      return null;
+    };
+    const still = r => r && {...r, after: r.before};
+    const noChange = !dPower && !dMass;
+    let rep;
+    if (noChange) {
+      const pr = probe();
+      if (!pr) throw new Error('No engine designs found for this maker.');
+      rep = {...pr, dPower: 0, dMass: 0, engines: pr.engines.map(still), gearboxes: pr.gearboxes.map(still), projects: pr.projects.map(still), pub: still(pr.pub), targets: still(pr.targets)};
+    } else {
+      rep = run(dPower, dMass);
+      if (!rep.gearboxes.length) {
+        const pr = probe();
+        if (pr) rep = {...rep, gearboxes: pr.gearboxes.map(still)};
+      }
+    }
+    const f = (v, d = 0) => Number(v).toFixed(d);
+    const cell = (a, b, d = 0, lowerBetter = false) => {
+      const x = Number(f(a, d)), y = Number(f(b, d));
+      const cls = x === y ? 'same' : (y > x) !== lowerBetter ? 'up' : 'down';
+      return `<td class="${cls}">${x === y ? f(b, d) : `${f(a, d)} → ${f(b, d)}`}</td>`;
+    };
+    const specRow = (name, sub, bf, af) => `<tr><td class="rd-name">${esc(name)}<small>${esc(sub)}</small></td>${cell(bf.peak_power_hp, af.peak_power_hp)}${cell(ED.enginePaceHp(bf), ED.enginePaceHp(af))}${cell(bf.peak_torque_nm, af.peak_torque_nm)}${cell(bf.mass_kg, af.mass_kg, 1, true)}</tr>`;
+    const unused = rep.engines.filter(r => !r.users.length).length;
+    const bnd = state.raw.formula_powertrain.bindings || {};
+    const whoUses = r => {
+      const keys = Object.keys(bnd).filter(k => bnd[k] === r.rid);
+      const teams = keys.filter(k => k.startsWith('engine:')).map(k => k.split(':')[1]);
+      const tags = [...new Set(teams)].sort();
+      if (keys.some(k => k.startsWith('published:'))) tags.unshift('Published design');
+      else if (keys.some(k => k.startsWith('supplier:'))) tags.unshift('Supplier offer');
+      return tags.join(', ') + ((r.season || 0) > state.raw.season_no ? ' · next season' : '');
+    };
+    let rows = rep.engines.filter(r => r.users.length).map(r => specRow(r.name || r.rid.slice(-6), whoUses(r), r.before, r.after)).join('');
+    rows += rep.projects.map(x => specRow(x.name || x.pid, 'Running project', x.before, x.after)).join('');
+    if (nextOnly && rep.pub) rows += specRow('Next-year rating baseline', "measured on this year's published engine", rep.pub.before, rep.pub.after);
+    const gbs = rep.gearboxes.map(g => `<tr><td class="rd-name">${esc(g.name || g.gid.slice(-6))}<small>${esc(g.owner || '')}</small></td>${cell(g.before.torque_capacity_nm, g.after.torque_capacity_nm)}${cell(g.before.shift_time_ms, g.after.shift_time_ms, 1, true)}${cell(g.before.mass_kg, g.after.mass_kg, 1, true)}</tr>`).join('');
+    const sg = (n, d = 1) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d);
+    const tgt = rep.targets ? `<div class="rd-note">Next-year rating targets: power ${f(rep.targets.before.power, 1)} → ${f(rep.targets.after.power, 1)} · mass ${f(rep.targets.before.mass_kg, 1)} → ${f(rep.targets.after.mass_kg, 1)} kg</div>` : '';
+    return `${rows ? `<table><thead><tr><th>Engine design</th><th>Peak hp</th><th>Usable hp</th><th>Torque Nm</th><th>Mass kg</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
+      ${gbs ? `<h5>Gearboxes sized to these engines</h5><table><thead><tr><th>Gearbox</th><th>Capacity Nm</th><th>Shift ms</th><th>Mass kg</th></tr></thead><tbody>${gbs}</tbody></table>` : ''}
+      ${noChange ? `${nextOnly && rep.targets ? `<div class="rd-note">Next-year rating targets: power ${f(rep.targets.before.power, 1)} · mass ${f(rep.targets.before.mass_kg, 1)} kg</div>` : ''}<div class="rd-note">Current values. 1 power point = 4 hp; layout, size, rpm and curve shape stay the same.</div>` : nextOnly ? tgt : `<div class="rd-note">Ratings: power ${sg(rep.dPower)} · mass ${sg(rep.dMass)} kg across ${rep.units} units and contracts, plus the supplier's current${thisOnly ? " ratings. Next year's engine and rating targets are not changed." : ' and next-year ratings.'}</div>`}
+      ${unused ? `<div class="rd-note">Also adjusted: ${unused} unused older design${unused > 1 ? 's' : ''} of this maker (not used by any team).</div>` : ''}`;
+  }
+  function openEngineAdjust(maker) {
+    const cur = {scope: ['both']};
+    const SCOPE_LABELS = {this: 'This season', next: 'Next season', both: 'This and next season'};
+    let pending = null;
+    openFormEditor({
+      eyebrow: 'Adjust power / mass',
+      title: supplierDisplayName ? supplierDisplayName(maker, 'engine') : maker,
+      sub: '',
+      cls: 'rd-dialog',
+      applyText: 'Adjust engines',
+      render: () => `<div class="rd-form">
+        <div class="rd-row"><span class="rd-lbl">Applies to</span>${edChips('scope', ['this', 'next', 'both'], cur.scope, {labels: SCOPE_LABELS})}</div>
+        <div class="rd-line"><div class="rd-row"><span class="rd-lbl">Power rating Δ</span>${edStepper('dpower', 0, {min: -40, max: 40, step: 0.5, dp: 1, label: 'Power rating Δ'})}<small class="rd-hint" data-rd-hp>±0 hp</small></div><div class="rd-row"><span class="rd-lbl">Mass Δ (kg)</span>${edStepper('dmass', 0, {min: -150, max: 150, step: 1, dp: 0, label: 'Mass Δ (kg)'})}</div></div>
+      </div><div class="rd-preview" data-rd-preview></div>`,
+      wire: root => {
+        const dlg = document.getElementById('gridEditDialog');
+        const apply = dlg.querySelector('.project-edit-apply');
+        const box = root.querySelector('[data-rd-preview]');
+        const update = () => {
+          const dp = edStepValue(root, 'dpower') || 0, dm = edStepValue(root, 'dmass') || 0;
+          const hp = root.querySelector('[data-rd-hp]');
+          if (hp) hp.textContent = `${dp > 0 ? '+' : dp < 0 ? '−' : '±'}${Math.abs(dp * 4)} hp`;
+          pending = null;
+          try {
+            box.innerHTML = engineAdjustPreviewHtml(maker, dp, dm, cur.scope[0]);
+            pending = dp || dm ? {dp, dm} : null;
+            apply.disabled = !pending;
+          } catch (err) {
+            box.innerHTML = `<div class="rd-error">${esc(err.message || String(err))}</div>`;
+            apply.disabled = true;
+          }
+        };
+        edWireChips(root, 'scope', cur.scope, {onChange: update});
+        edWireSteppers(root, update);
+        update();
+      },
+      onApply: () => {
+        if (!pending) return false;
+        const {dp, dm} = pending;
+        return () => {
+          const pt = state.raw.formula_powertrain;
+          const pkgOld = {};
+          for (const [k, v] of Object.entries(pt.integration_packages || {})) {
+            if (pt.designs[v.engine_revision_id]?.owner_id !== maker) continue;
+            pkgOld[k] = {vals: {...v}, tokens: new Map(SaveFormat.numSrc.get(v) || [])};
+          }
+          const nextOnly = cur.scope[0] === 'next',
+            thisOnly = cur.scope[0] === 'this';
+          const rep = EngineDesigner.adjustMaker(state.raw, maker, dp, dm, {nextOnly, thisOnly});
+          registerEngineTokens(maker, pkgOld);
+          const what = [dp ? `power ${dp > 0 ? '+' : '−'}${Math.abs(dp)} (${dp > 0 ? '+' : '−'}${Math.abs(dp * 4)} hp)` : '', dm ? `mass ${dm > 0 ? '+' : '−'}${Math.abs(dm)} kg` : ''].filter(Boolean).join(', ');
+          return nextOnly
+            ? `Adjusted ${maker} engines for next season (${what}): ${rep.engines.length} designs, ${rep.projects.length} running projects, next-year rating targets.`
+            : `Adjusted ${maker} engines${thisOnly ? ' for this season' : ''} (${what}): ${rep.engines.length} designs, ${rep.gearboxes.length} gearboxes, ${rep.units} units and contracts.`;
+        };
+      }
+    });
+  }
+  function openEngineRedesign(maker) {
+    const ED = EngineDesigner;
+    const base = {...engineRedesignBase(maker)};
+    const cur = {scope: ['both'], layout: [base.layout], aspiration: [base.aspiration], delivery: [base.delivery], priority: [base.priority]};
+    const SCOPE_LABELS = {this: 'This season', next: 'Next season', both: 'This and next season'};
+    const chipRow = (label, group, values, labels = null) => `<div class="rd-row"><span class="rd-lbl">${label}</span>${edChips(group, values, cur[group], {labels})}</div>`;
+    const stepRow = (label, key, value, opts) => `<div class="rd-row"><span class="rd-lbl">${label}</span>${edStepper(key, value, {...opts, label})}</div>`;
+    const read = root => ({
+      layout: cur.layout[0],
+      cylinders: edStepValue(root, 'cylinders'),
+      aspiration: cur.aspiration[0],
+      displacement_l: edStepValue(root, 'displacement_l'),
+      delivery: cur.delivery[0],
+      priority: cur.priority[0]
+    });
+    const changed = vals => Object.fromEntries(Object.entries(vals).filter(([k, v]) => Math.abs(Number(v) - Number(base[k])) > 1e-9 || (typeof v === 'string' && v !== base[k])));
+    let pending = null;
+    openFormEditor({
+      eyebrow: 'Engine redesign',
+      title: maker,
+      sub: '',
+      cls: 'rd-dialog',
+      applyText: 'Redesign engines',
+      render: () => `<div class="rd-form">
+        <div class="rd-row"><span class="rd-lbl">Applies to</span>${edChips('scope', ['this', 'next', 'both'], cur.scope, {labels: SCOPE_LABELS})}</div>
+        <div class="rd-line">${chipRow('Layout', 'layout', ED.ENGINE_LAYOUTS)}${chipRow('Aspiration', 'aspiration', ED.ENGINE_ASPIRATIONS)}${stepRow('Cylinders', 'cylinders', base.cylinders, {min: 2, max: 16, step: 2})}${stepRow('Displacement (L)', 'displacement_l', base.displacement_l, {min: 0.6, max: 6, step: 0.1, dp: 1})}</div>
+        <div class="rd-line">${chipRow('Delivery', 'delivery', ED.ENGINE_DELIVERIES)}${chipRow('Priority', 'priority', ED.ENGINE_PRIORITIES)}</div>
+        <div class="rd-line"><div class="rd-row"><span class="rd-lbl">Power rating Δ</span>${edStepper('dpower', 0, {min: -40, max: 40, step: 0.5, dp: 1, label: 'Power rating Δ'})}<small class="rd-hint" data-rd-hp>±0 hp</small></div><div class="rd-row"><span class="rd-lbl">Mass Δ (kg)</span>${edStepper('dmass', 0, {min: -150, max: 150, step: 1, dp: 0, label: 'Mass Δ (kg)'})}</div><div class="rd-row"><span class="rd-lbl">Reliability Δ</span>${edStepper('drel', 0, {min: -99, max: 99, step: 1, dp: 0, label: 'Reliability Δ'})}</div><div class="rd-row"><span class="rd-lbl">Efficiency Δ</span>${edStepper('deff', 0, {min: -99, max: 99, step: 1, dp: 0, label: 'Efficiency Δ'})}</div></div>
+      </div><div class="rd-preview" data-rd-preview></div>`,
+      wire: root => {
+        const dlg = document.getElementById('gridEditDialog');
+        const apply = dlg.querySelector('.project-edit-apply');
+        const box = root.querySelector('[data-rd-preview]');
+        const update = () => {
+          const vals = read(root),
+            ch = changed(vals);
+          const scope = cur.scope[0];
+          const sets = engineRuleSets(scope);
+          // Grey out layout and aspiration chips a season's rules do not allow.
+          const bad = (g, v) => sets.some(r => r.profile && !(g === 'layout' ? r.profile.layouts : r.profile.aspirations).includes(v));
+          for (const g of ['layout', 'aspiration'])
+            root.querySelectorAll(`[data-ed-chips="${g}"] [data-ed-chip]`).forEach(b => {
+              const no = bad(g, b.dataset.edChip);
+              b.classList.toggle('rd-illegal', no);
+              b.title = no ? 'Not allowed by the engine rules' : '';
+            });
+          let rpm = NaN;
+          try {
+            const pt = state.raw.formula_powertrain,
+              pub = pt.designs[pt.bindings['published:engine:' + maker] || pt.bindings['supplier:' + maker]];
+            if (pub) rpm = Number(ED.deriveEngineSpec({...base, ...vals}, pub.spec, null, null, pub.inputs).rpm_limit);
+          } catch (e) {}
+          const issues = [...new Set(sets.flatMap(r => engineRuleIssues({...base, ...vals}, r, rpm)))];
+          const head = engineRulesLine(sets);
+          const errs = issues.map(t => `<div class="rd-error">${esc(t)}</div>`).join('');
+          pending = null;
+          const dp = edStepValue(root, 'dpower') || 0,
+            dm = edStepValue(root, 'dmass') || 0,
+            dr = edStepValue(root, 'drel') || 0,
+            de = edStepValue(root, 'deff') || 0;
+          const hp = root.querySelector('[data-rd-hp]');
+          if (hp) hp.textContent = `${dp > 0 ? '+' : dp < 0 ? '−' : '±'}${Math.abs(dp * 4)} hp`;
+          const none = !Object.keys(ch).length && !dp && !dm && !dr && !de;
+          if (none) {
+            try {
+              box.innerHTML = head + (issues.length ? `<div class="rd-warn">The current engine already breaks these rules:</div>${errs}` : '') + engineRedesignPreviewHtml(maker, {}, scope);
+            } catch (err) {
+              box.innerHTML = head + `<div class="rd-error">${esc(err.message || String(err))}</div>`;
+            }
+            apply.disabled = true;
+            return;
+          }
+          if (issues.length) {
+            box.innerHTML = head + errs + '<div class="rd-note">Teams could not build or fit this engine, so it cannot be applied.</div>';
+            apply.disabled = true;
+            return;
+          }
+          try {
+            box.innerHTML = head + engineRedesignPreviewHtml(maker, ch, scope, dp, dm, dr, de);
+            pending = {ch, dp, dm, dr, de};
+            apply.disabled = false;
+          } catch (err) {
+            box.innerHTML = head + `<div class="rd-error">${esc(err.message || String(err))}</div>`;
+            apply.disabled = true;
+          }
+        };
+        for (const g of Object.keys(cur)) edWireChips(root, g, cur[g], {onChange: update});
+        edWireSteppers(root, update);
+        update();
+      },
+      onApply: () => {
+        if (!pending) return false;
+        const {ch, dp, dm, dr, de} = pending;
+        return () => {
+          const pt = state.raw.formula_powertrain;
+          const pkgOld = {};
+          for (const [k, v] of Object.entries(pt.integration_packages || {})) {
+            if (pt.designs[v.engine_revision_id]?.owner_id !== maker) continue;
+            pkgOld[k] = {vals: {...v}, tokens: new Map(SaveFormat.numSrc.get(v) || [])};
+          }
+          const nextOnly = cur.scope[0] === 'next',
+            thisOnly = cur.scope[0] === 'this';
+          const rep = engineCombined(state.raw, maker, ch, dp, dm, {nextOnly, thisOnly, dRel: dr, dEff: de});
+          registerEngineTokens(maker, pkgOld);
+          const what = [
+            ...Object.entries(ch).map(([k, v]) => `${humanToken(k)} ${typeof v === 'number' ? v : humanToken(v)}`),
+            dp ? `power ${dp > 0 ? '+' : '−'}${Math.abs(dp)} (${dp > 0 ? '+' : '−'}${Math.abs(dp * 4)} hp)` : '',
+            dm ? `mass ${dm > 0 ? '+' : '−'}${Math.abs(dm)} kg` : '',
+            dr ? `reliability ${dr > 0 ? '+' : '−'}${Math.abs(dr)}` : '',
+            de ? `efficiency ${de > 0 ? '+' : '−'}${Math.abs(de)}` : ''
+          ].filter(Boolean).join(', ');
+          return nextOnly
+            ? `Redesigned ${maker} engines for next season (${what}): ${rep.engines.length} designs, ${rep.projects.length} running projects, next-year rating targets adjusted.`
+            : `Redesigned ${maker} engines${thisOnly ? ' for this season' : ''} (${what}): ${rep.engines.length} designs, ${rep.gearboxes.length} gearboxes, ${rep.ratings.records} units and contracts adjusted.`;
+        };
+      }
+    });
+  }
+  function renderEnginesTab() {
+    const table = document.getElementById('enginesTable'),
+      detail = document.getElementById('enginesDetail'),
+      meta = document.getElementById('enginesMeta');
+    if (!table || !detail || !state) return;
+    const pt = state.raw?.formula_powertrain;
+    const names = Object.keys(state.teams);
+    if (!pt?.designs) {
+      meta.textContent = 'This save has no engine design data (written by game 0.99.7 or newer).';
+      table.innerHTML = '';
+      detail.innerHTML = '';
+      detail.style.display = 'none';
+      return;
+    }
+    detail.style.display = '';
+    if (!detail.dataset.redesignWired) {
+      detail.dataset.redesignWired = '1';
+      detail.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-engine-redesign]');
+        if (b) openEngineRedesign(b.dataset.engineRedesign);
+        const a = ev.target.closest('[data-engine-adjust]');
+        if (a) openEngineAdjust(a.dataset.engineAdjust);
+      });
+    }
+    meta.textContent = `${names.length} teams · design in use by each team's engine units · click a team for the curve, units and gearbox`;
+    const f = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v).toFixed(d) : '—');
+    const THIS_KEYS = ['team', 'supplier', 'redesign', 'deal', 'layout', 'delivery', 'usable', 'power', 'torque', 'rpm', 'eff', 'mass', 'rel', 'cool', 'units'];
+    const NEXT_KEYS = ['team', 'supplier', 'redesign', 'deal', 'nexteng', 'nexthp', 'nexttarget', 'nextprog'];
+    const cols = [
+      ['team', 'Team', e => teamLabel(e.name)],
+      ['supplier', 'Supplier', e => e.contract.supplier || ''],
+      ['redesign', '', () => ''],
+      ['deal', 'Deal', e => contractRoleLabel(e.contract.type || 'customer')],
+      ['layout', 'Layout', e => engineLayoutLabel(e.design?.inputs)],
+      ['delivery', 'Delivery', e => (e.design?.inputs ? humanToken(e.design.inputs.delivery || '') : '')],
+      ['usable', 'Usable HP', e => (e.design?.spec?.torque_curve ? Number(EngineDesigner.enginePaceHp(e.design.spec)) : NaN)],
+      ['power', 'Peak HP', e => Number(e.design?.spec?.peak_power_hp)],
+      ['torque', 'Torque', e => Number(e.design?.spec?.peak_torque_nm)],
+      ['rpm', 'Rev limit', e => Number(e.design?.spec?.rpm_limit)],
+      ['eff', 'Efficiency', e => Number(e.design?.spec?.fuel_efficiency)],
+      ['mass', 'Mass', e => Number(e.design?.spec?.mass_kg)],
+      ['rel', 'Reliab.', e => Number(e.design?.spec?.reliability_rating)],
+      ['cool', 'Cooling', e => Number(e.design?.spec?.cooling_rating)],
+      ['units', 'Units', e => e.items.length],
+      ['nexteng', 'Next engine', e => e.next?.engine_name_next || ''],
+      ['nexthp', 'Next power', e => Number(e.ptProject?.derived?.peak_power_hp)],
+      ['nexttarget', 'Target rating', e => Number(e.next?.target_ratings?.power)],
+      ['nextprog', 'Progress', e => Number(e.next?.progress ?? e.ptProject?.progress)]
+    ].filter(c => (enginesView === 'next' ? NEXT_KEYS : THIS_KEYS).includes(c[0]));
+    const fmt = {usable: v => `${f(v)} hp`, power: v => `${f(v)} hp`, torque: v => `${f(v)} Nm`, rpm: v => f(v), eff: v => f(v, 1), mass: v => `${f(v, 1)} kg`, rel: v => f(v, 1), cool: v => f(v), units: v => String(v), nexthp: v => `${f(v)} hp`, nexttarget: v => f(v, 1), nextprog: v => `${f(v * 100)}%`};
+    let html = `<thead><tr>${cols
+      .map(([k, label]) => {
+        if (k === 'redesign') return '<th class="engine-redesign-cell"></th>';
+        const act = enginesSort.key === k;
+        return `<th class="sortable ${act ? 'active-sort' : ''}" data-engine-sort="${k}">${label}${act ? `<span class="warehouse-sort-arrow">${enginesSort.dir === 'asc' ? '▲' : '▼'}</span>` : ''}</th>`;
+      })
+      .join('')}</tr></thead><tbody>`;
+    if (!enginesSelected || !names.includes(enginesSelected)) enginesSelected = names[0];
+    if (enginesSort.key && !cols.some(c => c[0] === enginesSort.key)) enginesSort = {key: null, dir: 'desc'};
+    document.querySelectorAll('[data-engines-view]').forEach(b => {
+      b.classList.toggle('active', b.dataset.enginesView === enginesView);
+      b.onclick = () => {
+        enginesView = b.dataset.enginesView;
+        renderEnginesTab();
+      };
+    });
+    const rows = names.map(n => teamEngineInfo(n)).filter(Boolean);
+    if (enginesSort.key) {
+      const col = cols.find(c => c[0] === enginesSort.key);
+      const dir = enginesSort.dir === 'asc' ? 1 : -1;
+      rows.sort((x, y) => {
+        const a = col[2](x),
+          b = col[2](y);
+        const an = typeof a === 'number',
+          bn = typeof b === 'number';
+        if (an && bn) {
+          if (!Number.isFinite(a)) return 1;
+          if (!Number.isFinite(b)) return -1;
+          return (a - b) * dir || String(x.name).localeCompare(String(y.name));
+        }
+        return String(a).localeCompare(String(b)) * dir || String(x.name).localeCompare(String(y.name));
+      });
+    }
+    for (const e of rows) {
+      const name = e.name;
+      html += `<tr class="engine-row ${name === enginesSelected ? 'selected' : ''}" data-engine-team="${esc(name)}">${cols
+        .map(([k, , get]) => {
+          const v = get(e);
+          if (k === 'team') return `<td><span class="swatch swatch-color swatch-gap" style="--swatch-color:${teamColor(e.t)}"></span><strong>${esc(v)}</strong></td>`;
+          if (k === 'redesign') {
+            const mk = engineMakerOf(e);
+            return `<td class="engine-redesign-cell">${mk && engineMakerDesigns(mk).length ? `<button type="button" class="supplier-edit-btn" data-engine-redesign="${esc(mk)}" title="Redesign ${esc(mk)} engine">Redesign</button>` : ''}</td>`;
+          }
+          const shown = fmt[k] ? (Number.isFinite(v) ? fmt[k](v) : '—') : v || '—';
+          return `<td class="${fmt[k] ? 'num' : ''}">${esc(shown)}</td>`;
+        })
+        .join('')}</tr>`;
+    }
+    table.innerHTML = html + '</tbody>';
+    table.querySelectorAll('[data-engine-sort]').forEach(h =>
+      h.addEventListener('click', () => {
+        const k = h.dataset.engineSort;
+        enginesSort = enginesSort.key === k ? {key: k, dir: enginesSort.dir === 'asc' ? 'desc' : 'asc'} : {key: k, dir: 'asc'};
+        renderEnginesTab();
+      })
+    );
+    table.querySelectorAll('[data-engine-redesign]').forEach(b =>
+      b.addEventListener('click', ev => {
+        ev.stopPropagation();
+        openEngineRedesign(b.dataset.engineRedesign);
+      })
+    );
+    table.querySelectorAll('[data-engine-team]').forEach(r =>
+      r.addEventListener('click', () => {
+        enginesSelected = r.dataset.engineTeam;
+        renderEnginesTab();
+      })
+    );
+    const e = teamEngineInfo(enginesSelected);
+    if (!e) {
+      detail.innerHTML = '';
+      return;
+    }
+    const color = teamColor(e.t),
+      sp = e.design?.spec || {},
+      inp = e.design?.inputs || {},
+      gb = e.gearbox;
+    const kv = rows => `<div class="engines-kv">${rows.map(([a, b]) => `<span>${esc(a)}</span><span>${esc(String(b))}</span>`).join('')}</div>`;
+    const units = e.items
+      .slice()
+      .sort((a, b) => Number(a.id) - Number(b.id))
+      .map(
+        i =>
+          `<tr><td>${esc(i.name || '#' + i.id)}</td><td>${f(i.condition)}%</td><td>${f(i.power_rating, 1)}</td><td>${f(i.reliability_rating, 1)}</td><td>${f(i.efficiency_rating, 1)}</td></tr>`
+      )
+      .join('');
+    const nx = e.next,
+      pp = e.ptProject;
+    const rt = (lab, k, d = 1) => {
+      const g = o => (Number.isFinite(Number(o?.[k])) ? Number(o[k]).toFixed(d) : '—');
+      return `<tr><td>${lab}</td><td>${g(nx?.current_ratings)}</td><td>${g(nx?.target_ratings)}</td><td>${g(nx?.projected_ratings)}</td></tr>`;
+    };
+    const nextKv = kv([
+      ...(nx
+        ? [
+            ['Mode', humanToken(nx.mode || '')],
+            ['Focus', nx.focus_label || '—'],
+            ['Head of engine', `${nx.head_of_engine?.name || '—'}`],
+            ['Plant level', nx.engine_plant_level ?? '—'],
+            ['Progress', `${f((nx.progress || 0) * 100)}% · ${f(nx.eta_weeks)} weeks left`]
+          ]
+        : []),
+      ...(pp
+        ? [
+            ['Design project', `${humanToken(pp.status || '')} · ${f((pp.progress || 0) * 100)}% · ${f(pp.duration_weeks)} weeks`],
+            ['Layout', engineLayoutLabel(pp.inputs)],
+            ['Delivery / priority', `${humanToken(pp.inputs?.delivery || '')} / ${humanToken(pp.inputs?.priority || '')}`],
+            ['Peak power', `${f(pp.derived?.peak_power_hp)} hp at ${f(pp.derived?.peak_power_rpm)} rpm`],
+            ['Peak torque', `${f(pp.derived?.peak_torque_nm)} Nm at ${f(pp.derived?.peak_torque_rpm)} rpm`],
+            ['Rev limit', `${f(pp.derived?.rpm_limit)} rpm`],
+            ['Mass / reliability / cooling', `${f(pp.derived?.mass_kg, 1)} kg / ${f(pp.derived?.reliability_rating, 1)} / ${f(pp.derived?.cooling_rating)}`]
+          ]
+        : [])
+    ]);
+    const nextBlock =
+      nx || pp
+        ? `<div class="engines-next">
+        <h4><span class="swatch swatch-color swatch-gap" style="--swatch-color:${color}"></span>${esc(teamLabel(enginesSelected))} · ${esc(nx?.engine_name_next || pp?.name || '—')} project</h4>
+        <div>${pp && pp.derived?.torque_curve ? engineCurveSvg({torque_curve: pp.derived.torque_curve}, color) : '<div class="engines-note">No design curve in this save for next year\'s engine.</div>'}</div>
+        <div>${nextKv}${
+          nx
+            ? `<table class="engines-units"><thead><tr><th>Rating</th><th>This year</th><th>Target</th><th>Projected</th></tr></thead><tbody>${rt('Power', 'power')}${rt('Reliability', 'reliability')}${rt('Efficiency', 'efficiency')}${rt('Mass (kg)', 'mass_kg')}</tbody></table>`
+            : ''
+        }</div>
+      </div>`
+        : '';
+    if (enginesView === 'next') {
+      detail.innerHTML = (nextBlock || `<div class="engines-note" style="grid-column:1/-1">${esc(teamLabel(enginesSelected))} has no next-year engine project in this save.</div>`);
+      return;
+    }
+    detail.innerHTML = `<div>
+        <h4><span class="swatch swatch-color swatch-gap" style="--swatch-color:${color}"></span>${esc(teamLabel(enginesSelected))} · ${esc(e.design?.name || e.contract.engine || '—')} engine</h4>
+        ${e.design ? engineCurveSvg(sp, color) : '<div class="engines-note">No design is linked to this team\'s engine units.</div>'}
+        ${
+          e.design
+            ? kv([
+                ['Design built', `Season ${e.design.season}`],
+                ['Layout', engineLayoutLabel(inp)],
+                ['Delivery / priority', `${humanToken(inp.delivery || '')} / ${humanToken(inp.priority || '')}`],
+                ['Peak power', `${f(sp.peak_power_hp)} hp at ${f(sp.peak_power_rpm)} rpm`],
+                ['Peak torque', `${f(sp.peak_torque_nm)} Nm at ${f(sp.peak_torque_rpm)} rpm`],
+                ['Idle / limit', `${f(sp.idle_rpm)} / ${f(sp.rpm_limit)} rpm`]
+              ])
+            : ''
+        }
+      </div>
+      <div>
+        <h4>Gearbox</h4>
+        ${
+          gb
+            ? kv([
+                ['Maker', gb.owner_id || gb.name || '—'],
+                ['Gears', gb.spec?.gear_count ?? '—'],
+                ['Final drive', f(gb.spec?.final_drive, 2)],
+                ['Ratios', (gb.spec?.ratios || []).map(r => Number(r).toFixed(2)).join(' · ') || '—'],
+                ['Shift time', `${f(gb.spec?.shift_time_ms, 1)} ms`],
+                ['Torque capacity', `${f(gb.spec?.torque_capacity_nm)} Nm`],
+                ['Mass', `${f(gb.spec?.mass_kg, 1)} kg`],
+                ['Reliability', f(gb.spec?.reliability_rating, 1)]
+              ])
+            : '<div class="engines-note">No gearbox design is linked to this team.</div>'
+        }
+        <h4 style="margin-top:16px">Engine units</h4>
+        <table class="engines-units"><thead><tr><th>Unit</th><th>Condition</th><th>Power</th><th>Reliab.</th><th>Effic.</th></tr></thead><tbody>${units || '<tr><td colspan="5" class="mut">No engine units</td></tr>'}</tbody></table>
+      </div>`;
   }
 
   /* Supplier contracts */
@@ -26272,7 +28529,7 @@ ${dealHtml}</div>`;
     };
   }
   function supplierCurrentDraftDefaults(team, k, supplier) {
-    const t = state.teams[team],
+    const t = supTeamObj(team),
       c = supCurrent(t, k) || {},
       qk = k === 'engine' ? 'units_per_season' : ['fuel', 'gearbox', 'suspension', 'brakes', 'ecu'].includes(k) ? 'parts_per_season' : null,
       uk = k === 'engine' ? 'per_unit_cost_m' : qk ? 'per_part_cost_m' : null;
@@ -26422,7 +28679,7 @@ ${dealHtml}</div>`;
         selectedSupplierCandidate = {k: b.dataset.supplierCategory, name: b.dataset.supplierName};
         // A slot picked first takes the supplier now, as if it had been dropped there.
         const slot = selectedSupplierSlot,
-          ref = slot ? supRef(state.teams[slot.team], slot.k) : null;
+          ref = slot ? supRef(supTeamObj(slot.team), slot.k) : null;
         if (
           slot &&
           slot.k === selectedSupplierCandidate.k &&
@@ -26456,7 +28713,7 @@ ${dealHtml}</div>`;
   function dropSupplierOnSlot(team, k) {
     const cand = draggedSupplier;
     draggedSupplier = null;
-    const t = state?.teams?.[team];
+    const t = supTeamObj(team);
     if (!cand || !t) return;
     if (cand.k !== k) {
       showEditBlocked(
@@ -26508,7 +28765,7 @@ ${dealHtml}</div>`;
     renderSupplierContracts();
   }
   function supplierSlotCard(team, k) {
-    const t = state.teams[team],
+    const t = state.teams[team] || state.raw?.inactive_teams?.[team],
       r = supRef(t, k) || {c: null, src: 'unsigned'},
       c = r.c,
       selected = selectedSupplierSlot && selectedSupplierSlot.team === team && selectedSupplierSlot.k === k,
@@ -26529,13 +28786,13 @@ ${dealHtml}</div>`;
   }
   function renderSupplierGrid() {
     if (!supplierContractsGrid) return;
-    const teams = contractTeamOrder(),
+    const teams = contractTeamOrder(supplierContractsMode === 'next'),
       cats = supplierVisibleCats();
     const header = `<div class="supplier-grid-header" style="--supplier-col-count:${cats.length}"><div>Team</div>${cats.map(([k, l]) => `<div class="${supplierPartFilter !== 'all' && supplierPartFilter !== k ? 'supplier-filter-muted' : ''}">${esc(l)}</div>`).join('')}</div>`;
     const rows = teams
       .map(
         team =>
-          `<div class="supplier-grid-row" style="--supplier-col-count:${cats.length};--supplier-team-color:${teamColor(state.teams[team])}"><div class="supplier-grid-team">${esc(teamLabel(team))}</div>${cats.map(([k]) => supplierSlotCard(team, k)).join('')}</div>`
+          `<div class="supplier-grid-row" style="--supplier-col-count:${cats.length};--supplier-team-color:${contractTeamColor(team)}"><div class="supplier-grid-team">${esc(teamLabel(team))}${isAnnouncedOnly(team) ? ` <span class="mut">· ${esc(announcedDebutLabel(team))}</span>` : ''}</div>${cats.map(([k]) => supplierSlotCard(team, k)).join('')}</div>`
       )
       .join('');
     supplierContractsGrid.innerHTML = header + rows;
@@ -26543,7 +28800,7 @@ ${dealHtml}</div>`;
       card.addEventListener('click', () => {
         const team = card.dataset.supplierTeam,
           k = card.dataset.supplierCategory,
-          t = state.teams[team],
+          t = supTeamObj(team),
           ref = supRef(t, k);
         selectedSupplierSlot = {team, k};
         supplierDraft = null;
@@ -26579,7 +28836,7 @@ ${dealHtml}</div>`;
   }
   function supplierDetailValues(team, k) {
     if (supplierDraft && supplierDraft.team === team && supplierDraft.k === k) return {mode: 'draft', ...supplierDraft};
-    const t = state.teams[team];
+    const t = supTeamObj(team);
     if (supplierContractsMode === 'current') {
       const c = supCurrent(t, k);
       if (!c) return null;
@@ -26685,7 +28942,7 @@ ${dealHtml}</div>`;
       return;
     }
     const {team, k} = selectedSupplierSlot,
-      t = state.teams[team],
+      t = supTeamObj(team),
       cat = supplierCategoryLabel(k),
       v = supplierDetailValues(team, k),
       ref = supRef(t, k);
@@ -26803,7 +29060,7 @@ ${dealHtml}</div>`;
   // A supplier slot holds one contract per season; refuse edits that would make the
   // current and future contracts overlap.
   function supplierOverlapBlock(team, k, mode, duration) {
-    const t = state?.teams?.[team],
+    const t = supTeamObj(team),
       current = supCurrent(t, k),
       future = supFuture(t, k),
       cat = contractRoleLabel(k),
@@ -26833,7 +29090,7 @@ ${dealHtml}</div>`;
   function saveSupplierDetail(card, mode) {
     const team = card?.dataset?.supplierTeam,
       k = card?.dataset?.supplierCategory,
-      t = state?.teams?.[team],
+      t = supTeamObj(team),
       get = f => card?.querySelector(`[data-supplier-field="${f}"]`),
       type = get('type')?.value || 'customer';
     if (!team || !k || !t || !supplierCategoryKeys().includes(k)) {
@@ -26964,7 +29221,7 @@ ${dealHtml}</div>`;
   // Removes a team's current supplier contract, leaving the slot empty so a new one can be
   // created in a separate move.
   async function terminateCurrentSupplierSlot(team, k) {
-    const t = state?.teams?.[team],
+    const t = supTeamObj(team),
       c = t ? supCurrent(t, k) : null;
     if (!t || !c) return;
     const name = supName(c, k);
@@ -26992,7 +29249,7 @@ ${dealHtml}</div>`;
     }
   }
   async function cancelSupplierFutureSlot(team, k) {
-    const t = state?.teams?.[team],
+    const t = supTeamObj(team),
       c = t ? supFuture(t, k) : null;
     if (!t || !c) return;
     const name = supName(c, k);
@@ -27020,7 +29277,7 @@ ${dealHtml}</div>`;
   function supplierNegotiationRows() {
     const rows = [];
     for (const team of Object.keys(state.teams)) {
-      const negotiations = state.teams[team]?.deal_negotiations || {};
+      const negotiations = supTeamObj(team)?.deal_negotiations || {};
       for (const [key, d] of Object.entries(negotiations)) {
         const k = supplierNegotiationCategory(d);
         if (k) rows.push({team, key, d, k});
@@ -27035,8 +29292,8 @@ ${dealHtml}</div>`;
   }
   function completedSupplierDealRows() {
     const rows = [];
-    for (const team of Object.keys(state.teams)) {
-      const t = state.teams[team];
+    for (const team of contractTeamOrder(true)) {
+      const t = supTeamObj(team);
       for (const [k] of supplierCategoryEntries()) {
         const c = supFuture(t, k);
         if (c) rows.push({team, k, c});
@@ -27291,7 +29548,7 @@ ${dealHtml}</div>`;
   async function endSupplierNegotiation(el) {
     const team = el?.dataset?.supplierTeam,
       key = el?.dataset?.supplierNegKey,
-      t = state?.teams?.[team],
+      t = supTeamObj(team),
       d = t?.deal_negotiations?.[key];
     if (!t || !key || !d || typeof t.deal_negotiations !== 'object') return;
     const supplier = d.supplier || 'supplier',
@@ -31881,7 +34138,7 @@ ${dealHtml}</div>`;
     const engRolled = week >= 41;
     const engNow = (pend.find(x => /^engine_(minor|major|drastic)$/.test(x)) || 'engine_stable').slice(7);
     const engBox = `<div class="reg-rule"><div class="reg-rh"><b>Engine regulation</b>${(raw.offseason_events || []).some(e => e?.type === 'reg_change_engine') ? `<span class="reg-rh-r"><button class="reg-add" type="button" data-reg-engsev title="Edit the chance and severity of the engine rule change">Edit severity</button></span>` : ''}${engNow !== 'stable' ? `<span class="reg-appr">${esc(engNow[0].toUpperCase() + engNow.slice(1))} change next season</span>` : ''}</div><div class="reg-rl">Next season</div><div class="reg-seg">${['stable', 'minor', 'major', 'drastic'].map(k => chip(k[0].toUpperCase() + k.slice(1), (k === engNow ? 'on' + (k === 'stable' ? ' keep' : ' up') : '') + (engRolled ? '' : ' dis'), engRolled ? `data-reg-eng="${k}"` : '', k === 'stable' ? 'No engine rule change' : 'Engine rule change that resets power units')).join('')}</div><div class="reg-why">${engRolled ? 'The game rolled this at week 41; the chances are set in Edits and events.' : 'Editable once the game has rolled it at week 41; the chances are set in Edits and events.'}</div></div>`;
-    const engRow = `<h3 class="reg-h">Technical and engine rules</h3><div class="reg-grid">${engBox}${ruleBox('technical_regulation_era')}</div>`;
+    const engRow = `<h3 class="reg-h">Technical rules</h3><div class="reg-grid">${ruleBox('technical_regulation_era')}</div>`;
     // ballots: this season's on top, earlier ones in a folded history at the bottom
     const ballotGrid = rv =>
       `<div class="reg-grid">${(rv.proposals || [])

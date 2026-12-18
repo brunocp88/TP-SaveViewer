@@ -1,0 +1,27 @@
+TP Save Lab: changes from v0.7 to v0.8 (condensed)
+
+Covers everything implemented after the v0.7 refactor (2026-11-19) up to 2026-12-18 (latest: natural rev limit, reliability and efficiency deltas). Items marked untested haven't been checked in game yet.
+
+Engines (game 0.99.7 saves)
+- New Engines tab (after Technology, piston icon). Grid of every team's engine in use: supplier, deal, layout, delivery, Usable HP, Peak HP, torque, rev limit, efficiency, mass, reliability, cooling and units. Text is 12px, every column sorts, and everything is centred. Click a team for its torque/power curve, gearbox and engine units. A This year / Next year toggle shows the next-year engine project.
+- Engine redesign. A red REDESIGN button sits on each row in its own column. The Supplier tab's engine Edit opens the same window.
+  - Inputs: layout, cylinders, aspiration, displacement, delivery and priority, plus Power rating Δ (1 point = 4 hp), Mass Δ (kg), Reliability Δ and Efficiency Δ (both kept between 1 and 100).
+  - Rev limit: a new layout gets its natural rev limit. Ford V8 3.5 → V10 3.0 gets 16,260 rpm.
+  - Scopes: This season, Next season, or This and next season (the default).
+  - Window: fixed size. It opens with the current values and shows a live before/after for every design and gearbox, plus the rating changes.
+  - Rules: the season's engine rules are checked with the game's own rules check (layout, cylinders per layout, W engines 8/12/16, aspiration, turbo/NA size steps, engine routes, rev limit), using the game's wording and its current, scheduled and upcoming rules. Illegal choices are struck through and Apply is blocked.
+  - What Apply rebuilds: designs, gearboxes, packages, projects, units, contracts and ratings, using the game's own designer and fingerprints. Works on saves with in-game editor engine edits. Untested in game.
+- Supplier Performance (engines) reads the published designs: Usable HP (default sort, gap to the best and to the average), Pace rating, Overall, Peak HP, torque, rev limit, reliability, efficiency, cooling and mass. Older saves keep the old table.
+- Engine supplier Edit offers only the Active and Departing toggles, plus Redesign engine.
+- Engine regulation change box removed from Regulations (does nothing in game now); existing events still listed.
+
+Contracts and teams
+- Announced teams in next-season contracts. An inactive team appears only when its entry is announced and hasn't started yet, for example Andretti. It shows in next-season drivers, staff and suppliers, and takes signings there like any team. It's hidden in the current season. Untested in game whether the game keeps these contracts.
+- Sponsors. Closing an edit returns to the pool. Add sponsor creates a pool sponsor. Rating is editable and refills its tier values. Deals follow the sponsor's type: a title sponsor goes in the primary slot only, a standard one stays a plain deal.
+- Junior series Auto fill fills empty seats with eligible drivers, best first, strongest teams pick first.
+
+Development and HQ
+- Baseline edits in the Performance editor apply to that car only and no longer carry into next year's car.
+- Projects Summary counts this season only; next-year projects are left out. Gain style matches the project rows.
+- Next-year chassis Recalculate uses the era retention the game stored, so Keep rolls no longer drift.
+- Academy: the outdated "slots = driver centre level − 1" text is removed, and the driver centre can be set to any level.
