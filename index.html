@@ -27479,7 +27479,7 @@ ${dealHtml}</div>`;
     const lay = String(inp.layout || '').toUpperCase();
     const asp = ENGINE_ASPIRATION[inp.aspiration] || humanToken(inp.aspiration || '');
     const l = Number(inp.displacement_l);
-    return `${lay}${Number.isFinite(n) ? n : ''} ${asp}${Number.isFinite(l) ? ` ${l.toFixed(1)} L` : ''}`.trim();
+    return `${Number.isFinite(l) ? `${l.toFixed(1)} L ` : ''}${asp} ${lay}${Number.isFinite(n) ? n : ''}`.trim();
   }
   function enginesModal(list) {
     const c = new Map();
@@ -28555,14 +28555,68 @@ ${dealHtml}</div>`;
   // Relabel them (same condition, same installed car and usage) so they belong to the new contract.
   function relabelPartsToSupplier(t, k, supplier) {
     let n = 0;
+    const moved = [];
     for (const it of Object.values(t?.supplier_parts?.items || {})) {
       if (it && it.category === k && it.supplier !== supplier) {
         it.supplier = supplier;
         it.name = supplier;
+        if (k === 'gearbox' && it.powertrain_revision_id) moved.push(it);
         n++;
       }
     }
+    if (moved.length) moveGearboxesToSupplierDesign(t, supplier, moved);
     return n;
+  }
+  // Game 0.99.7: a gearbox unit must be built from its supplier's own gearbox design. Point relabelled
+  // units (and their bindings) at the new supplier's design for this season, preferring the one made for
+  // the team's engine maker's published engine (what the game builds new units from), and add the
+  // engine/gearbox pairing the game would record for it.
+  function moveGearboxesToSupplierDesign(t, supplier, items) {
+    const pt = state?.raw?.formula_powertrain,
+      D = pt?.designs;
+    if (!D) return;
+    const team = Object.keys(state.raw.teams || {}).find(n => state.raw.teams[n] === t);
+    const season = Number(state.raw.season_no) || Number(state?.seasonNo) || 0;
+    const units = Object.values(t.engine_parts?.items || {}).filter(u => u && u.powertrain_revision_id && D[u.powertrain_revision_id]);
+    const engRevs = [...new Set(units.map(u => u.powertrain_revision_id))];
+    const maker = engRevs.length ? D[engRevs[0]].owner_id : null;
+    const pub = maker ? pt.bindings?.[`published:engine:${maker}`] : null;
+    const cands = Object.entries(D).filter(([, d]) => d?.kind === 'gearbox' && d.owner_id === supplier && (Number(d.season) || 0) <= season);
+    if (!cands.length) return;
+    const newest = Math.max(...cands.map(([, d]) => Number(d.season) || 0));
+    const cur = cands.filter(([, d]) => (Number(d.season) || 0) === newest);
+    const tgt = ([, d]) => d.inputs?.target_engine_revision_id;
+    const pick =
+      cur.find(c => pub && tgt(c) === pub) ||
+      cur.find(c => engRevs.includes(tgt(c))) ||
+      cur.find(c => maker && D[tgt(c)]?.owner_id === maker) ||
+      cur[0];
+    const [gid, g] = pick;
+    // Ratings as the game gives this supplier's units of that design (fallback: the design's own reliability).
+    let ref = null;
+    for (const tm of Object.values(state.raw.teams || {}))
+      for (const it of Object.values(tm?.supplier_parts?.items || {}))
+        if (!items.includes(it) && it?.category === 'gearbox' && it.supplier === supplier && it.powertrain_revision_id === gid) ref = ref || it;
+    for (const it of items) {
+      it.powertrain_revision_id = gid;
+      if (ref) {
+        if ('pace_rating' in ref) it.pace_rating = ref.pace_rating;
+        if ('reliability_rating' in ref) it.reliability_rating = ref.reliability_rating;
+      } else if (Number.isFinite(finiteNumber(g.spec?.reliability_rating))) it.reliability_rating = g.spec.reliability_rating;
+      const bk = `gearbox:${team}:${it.id}`;
+      if (pt.bindings && team && (bk in pt.bindings)) pt.bindings[bk] = gid;
+    }
+    pt.integration_packages = pt.integration_packages || {};
+    const ED = EngineDesigner;
+    for (const er of engRevs) {
+      const key = `${er}|${gid}`;
+      if (pt.integration_packages[key]) continue;
+      const pk = ED.toPrimitive(ED.integrationForRecords(D[er], g, D));
+      pt.integration_packages[key] = pk;
+      let m = SaveFormat.numSrc.get(pk);
+      if (!m) SaveFormat.numSrc.set(pk, (m = new Map()));
+      for (const f of ['added_shift_ms', 'efficiency_loss_frac', 'torque_limit_nm']) if (typeof pk[f] === 'number') m.set(f, ED.pyFloat(pk[f]));
+    }
   }
   // Engine units held under the old supplier become the new supplier's engine: same ids, condition,
   // car and usage; name, supplier and ratings follow the new contract (as the game builds a unit:
