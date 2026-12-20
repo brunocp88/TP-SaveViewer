@@ -7958,9 +7958,30 @@ const EngineDesigner = (() => {
     }
   }
 
+  /* The game checks on load that every completed project's derived (and inputs) equal the spec (and inputs) of its
+     completed_revision_id. After a design is changed in place, copy the new spec and inputs into those projects. */
+  function syncCompletedProjects(fp, before) {
+    const D = fp.designs;
+    const out = [];
+    for (const [pid, p] of Object.entries(fp.projects || {})) {
+      const r = p?.completed_revision_id;
+      if (!r || !has(D, r) || D[r] === before[r]) continue;
+      p.derived = toPrimitive(clone(D[r].spec));
+      if (p.inputs && D[r].inputs) p.inputs = toPrimitive(clone(D[r].inputs));
+      out.push(pid);
+    }
+    return out;
+  }
+  const withProjectSync = fn => (S, ...a) => {
+    const before = {...(S.formula_powertrain?.designs || {})};
+    const report = fn(S, ...a);
+    const synced = syncCompletedProjects(S.formula_powertrain, before);
+    if (report && typeof report === 'object') report.completedProjects = synced;
+    return report;
+  };
   return {
     normalizeEngineInputs, normalizeGearboxInputs, deriveEngineSpec, deriveGearboxSpec, enginePaceHp, makeRevision, validateRevision,
-    canonicalJson, contentFingerprint, sha256, pyFloat, integrationForRecords, redesignMaker, toPrimitive, pyRoundInt, floatTokens, editMakerMass, adjustMaker, adjustSpec,
+    canonicalJson, contentFingerprint, sha256, pyFloat, integrationForRecords, redesignMaker: withProjectSync(redesignMaker), toPrimitive, pyRoundInt, floatTokens, editMakerMass: withProjectSync(editMakerMass), adjustMaker: withProjectSync(adjustMaker), adjustSpec,
     ENGINE_LAYOUTS, ENGINE_CYLINDER_COUNTS, ENGINE_ASPIRATIONS, ENGINE_DELIVERIES, ENGINE_PRIORITIES
   };
 })();
@@ -27492,7 +27513,9 @@ ${dealHtml}</div>`;
       t = state?.raw?.teams?.[name];
     if (!t) return null;
     const items = Object.values(t.engine_parts?.items || {});
-    const rev = enginesModal(items.map(i => i.powertrain_revision_id));
+    // No units built yet (e.g. a works team before its first build): fall back to the supplier's published design,
+    // then the team's engine binding.
+    const rev = enginesModal(items.map(i => i.powertrain_revision_id)) || pt?.bindings?.[`published:engine:${t.engine_contract?.supplier}`] || pt?.bindings?.[`team:${name}:engine`] || null;
     const gbItems = Object.values(t.supplier_parts?.items || {}).filter(i => i.category === 'gearbox');
     const gbRev = enginesModal(gbItems.map(i => i.powertrain_revision_id));
     // Next year's engine project: the supplier's own project (a works team, or an outside supplier), and the
@@ -27853,6 +27876,10 @@ ${dealHtml}</div>`;
         const pd = q.powertrain_factory_design?.powertrain_design;
         if (pd && rids.has(q.powertrain_factory_design.powertrain_revision_id)) ED.floatTokens(pd, set);
       }
+    for (const p of Object.values(pt.projects || {})) if (p.completed_revision_id && rids.has(p.completed_revision_id)) {
+      if (p.inputs) ED.floatTokens(p.inputs, set);
+      if (p.derived) ED.floatTokens(p.derived, set);
+    }
     for (const p of Object.values(pt.projects || {})) if (p.team === maker && p.kind === 'engine' && p.status === 'running') {
       ED.floatTokens(p.inputs, set);
       if (p.derived?.torque_curve) ED.floatTokens(p.derived, set);
