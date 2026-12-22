@@ -7201,10 +7201,13 @@ const EngineDesigner = (() => {
     if (!ratios) {
       ratios = Array.from({length: count}, (_, i) => pyRound(top * Math.pow(spread, Math.pow(1 - i / (count - 1), exponent)), 5));
       // Build 12: open up the upper-middle gears on 6-8 speed boxes, then lengthen top gear towards 363 km/h at the rev limit.
-      if (count >= 6 && count <= 8) for (let i = 3; i <= count - 2; i++) ratios[i] = pyRound(ratios[i] * (1 + (0.1 * (i - 2)) / (count - 4)), 5);
-      const gearSpeedKmh = (rpm, ratio, fd) => (rpm * 2.1 * 0.06) / (ratio * fd);
-      const last = count - 1;
-      ratios[last] = pyRound(ratios[last] * clamp(gearSpeedKmh(engine.rpm_limit, ratios[last], finalDrive) / 363, 1, 1.08), 5);
+      if (count >= 6 && count <= 8) {
+        for (let i = 3; i <= count - 2; i++) ratios[i] = pyRound(ratios[i] * (1 + (0.1 * (i - 2)) / (count - 4)), 5);
+        // The top-gear stretch is also only for 6-8 speed boxes (game: inside `if count in (6, 7, 8)`).
+        const gearSpeedKmh = (rpm, ratio, fd) => (rpm * 2.1 * 0.06) / (ratio * fd);
+        const last = count - 1;
+        ratios[last] = pyRound(ratios[last] * clamp(gearSpeedKmh(engine.rpm_limit, ratios[last], finalDrive) / 363, 1, 1.08), 5);
+      }
     }
     return validateGearboxSpec({...values, gear_count: count, ratios, final_drive: finalDrive});
   }
