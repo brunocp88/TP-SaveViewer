@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TP Save Lab — Team Principal v0.8</title>
+<title>TP Save Lab — Team Principal v0.8.1</title>
 
 <style>
 :root{
@@ -5937,7 +5937,7 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     </div>
   </div>
   <div class="top-meta">
-    <span class="version-pill">v0.8</span>
+    <span class="version-pill">v0.8.1</span>
   </div>
 </header>
 <div class="app-accent-line"></div>
@@ -6816,7 +6816,7 @@ const EngineDesigner = (() => {
   const NATURALLY_ASPIRATED = M(0.8, 1000, -12, 3, 5, 0.85, 0.85);
   const DELIVERY_MODIFIERS = {broad_torque: M(0.97, -800, 0.0, 2, 2), balanced: M(), high_revs: M(1.02, 600, 0.0, -2, -3)};
   const PRIORITY_MODIFIERS = {
-    balanced: M(), output: M(1.03, 0.0, 1, -4, -5, 1.12, 1.1), efficiency: M(0.98, 0.0, 0.0, 7, 1, 1.1, 1.1),
+    balanced: M(), output: M(1.0165, 0.0, 1, -4, -5, 1.12, 1.1), efficiency: M(0.98, 0.0, 0.0, 7, 1, 1.1, 1.1),
     lightweight: M(1.0, 0.0, -7, 0.0, -3, 1.12, 1.12), durability: M(0.99, 0.0, 3, 0.0, 8, 1.08, 1.08)
   };
 
@@ -7195,9 +7195,17 @@ const EngineDesigner = (() => {
     const top = clamp((1.15 * engine.peak_power_rpm) / 13900, 0.62, 1.7);
     const spread = {close: 2.75, balanced: 3.18, wide: 3.65}[inputs.spacing];
     const exponent = {close: 1.15, balanced: 1.27, wide: 1.38}[inputs.spacing];
-    const ratios = inputs.ratios || Array.from({length: count}, (_, i) => pyRound(top * Math.pow(spread, Math.pow(1 - i / (count - 1), exponent)), 5));
     let finalDrive = inputs.final_drive;
     if (finalDrive === null) finalDrive = {short: 4.48, balanced: 4.16, long: 3.84}[inputs.overall_gearing];
+    let ratios = inputs.ratios;
+    if (!ratios) {
+      ratios = Array.from({length: count}, (_, i) => pyRound(top * Math.pow(spread, Math.pow(1 - i / (count - 1), exponent)), 5));
+      // Build 12: open up the upper-middle gears on 6-8 speed boxes, then lengthen top gear towards 363 km/h at the rev limit.
+      if (count >= 6 && count <= 8) for (let i = 3; i <= count - 2; i++) ratios[i] = pyRound(ratios[i] * (1 + (0.1 * (i - 2)) / (count - 4)), 5);
+      const gearSpeedKmh = (rpm, ratio, fd) => (rpm * 2.1 * 0.06) / (ratio * fd);
+      const last = count - 1;
+      ratios[last] = pyRound(ratios[last] * clamp(gearSpeedKmh(engine.rpm_limit, ratios[last], finalDrive) / 363, 1, 1.08), 5);
+    }
     return validateGearboxSpec({...values, gear_count: count, ratios, final_drive: finalDrive});
   }
   function deriveGearboxSpec(inputs, engineSpecIn, baseline = null, quality = null, baselineInputs = null, baselineEngineSpec = null) {
@@ -7210,10 +7218,17 @@ const EngineDesigner = (() => {
     const factors = qualityFactors(quality, 'gearbox');
     const reference = baseline === null ? oldModel : validateGearboxSpec(baseline);
     if (baseline !== null && JSON.stringify(design) === JSON.stringify(oldInputs) && JSON.stringify(engine) === JSON.stringify(oldEngine)) return reference;
+    const onlyPriority =
+      baseline !== null &&
+      JSON.stringify(engine) === JSON.stringify(oldEngine) &&
+      reference.gear_count === design.gear_count &&
+      JSON.stringify({...design, priority: null}) === JSON.stringify({...oldInputs, priority: null});
     const bounds = Object.fromEntries(GEARBOX_SPEC_FIELDS.filter(f => f[1] !== null).map(f => [f[0], [f[1], f[2]]]));
     const values = {};
     for (const n of Object.keys(newModel))
       values[n] = clamp(designChange(n, reference, oldModel, newModel, factors, ['mass_kg', 'shift_time_ms', 'cost_m', 'staff_hours'].includes(n)), ...bounds[n]);
+    // Build 12: a priority-only change keeps the old ratios and final drive.
+    if (onlyPriority) return validateGearboxSpec({...reference, ...values});
     return gearboxSpec(design, engine, values);
   }
 
@@ -7420,14 +7435,15 @@ const EngineDesigner = (() => {
       rpmChange = Math.abs(engine.spec.peak_power_rpm / target.spec.peak_power_rpm - 1);
     }
     let status;
-    if (!compatible || demand > capacity * 1.35 || rpmChange > 0.35) status = 'incompatible';
+    if (!compatible || rpmChange > 0.35) status = 'incompatible';
+    else if (demand > capacity * 1.35) status = 'restricted'; // build 12
     else if (demand > capacity || rpmChange > 0.14) status = 'needs_work';
     else if (targetId === engine.revision_id || (targetEngineRevision !== null && mechanicallyEquivalent(engine, target, revisions || {}))) status = 'matched';
     else if (adapted || targetId === null || (targetEngineRevision !== null && rpmChange <= 0.06)) status = 'adapted';
     else status = 'needs_work';
     let shiftMs = 0.0,
       efficiencyLoss = 0.0;
-    if (status === 'incompatible') {
+    if (status === 'incompatible' || status === 'restricted') {
       shiftMs = 45.0;
       efficiencyLoss = 0.065;
     } else if (status !== 'matched') {
