@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TP Save Lab — Team Principal v0.8.1</title>
+<title>TP Save Lab — Team Principal v0.8.3</title>
 
 <style>
 :root{
@@ -5070,7 +5070,7 @@ input.cbar-val:focus{outline:none;border-color:var(--accent)}
 .cseg button:last-child{border-right:0}.cseg button.on{background:#173149;color:#fff}.cseg button:disabled{cursor:not-allowed;opacity:.6}
 .seg-bar.is-disabled .cseg button.on{background:#25303b}
 .cbar-note{margin:0!important;text-align:center}
-.cbar-actions{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.cbar-actions{display:flex;justify-content:center;gap:8px;margin-top:8px}.supplier-sign-actions{margin-top:14px}
 .cbar-actions .project-edit-undo,.cbar-actions .project-edit-apply{margin:0;width:170px}
 .project-edit-apply:disabled{opacity:.45;cursor:not-allowed}
 .cbar-dialog{width:min(430px,calc(100vw - 32px))!important;max-width:430px!important}
@@ -5552,7 +5552,8 @@ input.cbar-val:focus{outline:none;border-color:var(--accent)}
 .reg-o.on{background:#17643e;border-color:#2f8b5d;color:#fff}.reg-o.on.scr{background:#8a1c22;border-color:#d63a41;color:#fff}
 .reg-o.on.up{background:#8a4b10;border-color:#d68a2c}.reg-o.keep.on{background:#252b31;border-color:#48515a}
 .reg-prop{font-size:14px;font-weight:900;color:#fff;margin:4px 0}.reg-arrow{color:#f0a24a;margin:0 4px}
-.reg-why{font-size:11px;color:var(--muted);margin-bottom:6px}.reg-ev{color:#8f97a1}
+.reg-why{font-size:11px;color:var(--muted);margin-bottom:6px}.chassis-buy{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.chassis-buy .ed-chips{flex-wrap:wrap;justify-content:flex-start}.chassis-buy .chassis-row.stack{flex-direction:column;align-items:flex-start;gap:6px}.chassis-buy .num-step-input{min-width:76px;width:76px;text-align:center}.chassis-buy-grid{display:grid;grid-template-columns:1fr;gap:6px}.chassis-buy-grid .cbar{min-width:0}.chassis-buy-grid .cbar-btn{padding:2px 5px;font-size:11px}.chassis-buy-grid .cbar{padding:6px!important;gap:4px}.chassis-buy-grid .cbar-mid{min-width:0}.chassis-buy-grid .cbar-btn{min-width:30px;padding:6px 3px}.chassis-buy-grid .cbar-side.r{justify-content:flex-end}.chassis-buy .num-step-input{width:66px;min-width:0}.chassis-slot-own{display:flex;flex-direction:column;justify-content:center;align-items:center}.chassis-quote{font-size:14px;font-weight:600;line-height:1.4}.chassis-sell-f{margin:4px 0 2px}.chassis-sell-f .grid-toggle-switch{width:150px}.chassis-sell-f.locked{opacity:.45}
+.chassis-buy-go,.chassis-buy-open{align-self:stretch;width:100%;margin-top:4px}.chassis-buy-go:disabled{opacity:.45}.chassis-uses{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--border, #333);border-left:4px solid #8a8f98;border-radius:6px;margin-bottom:12px}.chassis-uses.buys{border-left-color:var(--accent, #e10600)}.chassis-uses span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.7}.chassis-uses b{font-size:15px}.chassis-uses em{font-style:normal;font-size:12px;opacity:.8}.chassis-panel{display:flex;flex-direction:column;gap:6px;padding:10px 12px}.chassis-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600}.chassis-hint{font-size:11px;color:var(--muted)}.chassis-sub{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px}.chassis-deal{border:1px solid var(--line,#2a2f36);border-radius:6px;padding:7px 9px;display:flex;flex-direction:column;gap:3px;font-size:12px}.chassis-deal.on{border-color:var(--accent)}.chassis-deal.off{opacity:.55}.chassis-deal-h{display:flex;justify-content:space-between;gap:8px}.chassis-deal-m{color:var(--muted)}.chassis-release{align-self:flex-start;margin-top:3px}.reg-ev{color:#8f97a1}
 .reg-votes{display:flex;flex-wrap:wrap;gap:4px}
 .reg-vote{display:inline-flex;align-items:center;gap:5px;border:1px solid #2a333d;border-radius:3px;padding:3px 7px;font-size:11px;font-weight:800;background:#090c10;color:#c9ced5}
 .reg-vote b{font-size:9px;letter-spacing:.06em;text-transform:uppercase}.reg-vote.yes b{color:#5fd08a}.reg-vote.no b{color:#e0788a}
@@ -5674,6 +5675,20 @@ input.cbar-val:focus{outline:none;border-color:var(--accent)}
 #consistencytool .cons-up{color:#5dbb88;font-weight:700}
 #consistencytool .cons-age-btn{border-color:#c0392b;color:#e5574a}
 #consistencytool .cons-age-btn:disabled{opacity:.4;cursor:default}
+.academy-btns{white-space:nowrap}.academy-btns .supplier-edit-btn+.supplier-edit-btn{margin-left:6px}
+.ap-dialog .ap-current{font-size:12px;color:#8795a3;margin:0 0 12px}.ap-dialog .ap-current b{color:#e7edf3}
+.ap-dialog .ap-row{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:end}
+.ap-dialog .ap-formula{font-size:12px;color:#8795a3;padding-bottom:9px}.ap-dialog .ap-formula b{color:#e7edf3}
+.ap-dialog .ap-pay{font-size:12px;color:#8795a3;margin:12px 0 0;max-width:640px}.ap-dialog .ap-pay b{color:#e7edf3}
+#consistencytool .cons-ret-row #consRet{display:flex;gap:22px}
+#consistencytool .cons-ret-f{display:flex;flex-direction:column;gap:5px;color:#8795a3;font-size:11px;letter-spacing:.04em}
+#consistencytool .cons-ret-f input{width:52px!important;min-width:0!important}
+#consistencytool .cons-ret-filters{margin:12px 0 0;flex-wrap:wrap;gap:8px 18px}
+#consistencytool .cons-ret-pool{margin-top:6px;color:#8795a3}
+#consistencytool .cons-card.cons-ret-card{width:640px!important}
+#consistencytool .cons-ret-btn{margin-top:12px}
+#consistencytool #consRetTable th:nth-child(2),#consistencytool #consRetTable td:nth-child(2){text-align:left;width:100%}
+#consistencytool #consRetTable th,#consistencytool #consRetTable td{padding:4px 10px}
 #drivers .chart-head>div:first-child{display:flex;align-items:baseline;gap:28px;flex-wrap:wrap}
 #drivers .chart-head .chart-title,#drivers .chart-head .chart-meta{margin:0}
 
@@ -5844,6 +5859,19 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
 .ev-win .ev-w-first,.ev-win .ev-w-last,.ev-win .ev-w-exact{display:none}
 .ev-win[data-mode=from] .ev-w-first,.ev-win[data-mode=range] .ev-w-first,.ev-win[data-mode=until] .ev-w-last,.ev-win[data-mode=range] .ev-w-last,.ev-win[data-mode=exact] .ev-w-exact{display:block}
 #gridEditDialog.ed-event-sup{width:800px;max-width:calc(100vw - 32px);min-width:0}
+/* team join event: window on its own row, then 4 even columns */
+#gridEditDialog.ed-event-sup .ev-join{--cols:4!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+.ev-join .ev-w-mode{order:-1;grid-column:1/-1!important;margin-bottom:6px}
+.ev-join .ev-w-mode .grid-toggle-switch button{white-space:nowrap}
+.ev-join .ed-field:has([data-ed-key="chance"]){order:1}
+.ev-join > .ed-field:has(.ed-bo-team){order:2}
+.ev-join .ed-field:has([data-ed-yn="wguar"]){order:3}
+.ev-join .ed-field:has([data-ed-yn="wrev"]){order:4}
+.ev-join .ev-w-first{order:5}.ev-join .ev-w-last{order:6}.ev-join .ev-w-exact{order:5}
+.ev-join .ed-field:has([data-ed-key="wann"]){order:7}
+.ev-join .ed-field:has([data-ed-key="wgrid"]){order:8}
+.ev-join [data-ed-joinhint]{order:9;grid-column:1/-1!important}
+.ev-join .ed-field label{white-space:nowrap}
 .ed-spw3{grid-column:span 3}.ed-spw4{grid-column:span 4}.ed-spw6{grid-column:1/-1}
 #gridEditDialog.ed-event-sup .grid-edit-actions{grid-template-columns:repeat(3,200px)!important;justify-content:center}
 #gridEditDialog.ed-event-sup [data-grid-extra-actions]:empty{display:none}
@@ -5937,7 +5965,7 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
     </div>
   </div>
   <div class="top-meta">
-    <span class="version-pill">v0.8.1</span>
+    <span class="version-pill">v0.8.3</span>
   </div>
 </header>
 <div class="app-accent-line"></div>
@@ -6417,6 +6445,19 @@ a.tool-card.green:hover,a.tool-card.green:focus-visible{box-shadow:inset 3px 0 0
       <div class="cons-krow"><span>Minimum age</span><span id="consAge"></span><button id="driverInfoMinAge16" class="perf-mode-btn tp-control-btn tp-control-action cons-age-btn" type="button">Set minimum age</button></div>
       <div id="consAgeStats" class="cons-stats cons-age-stats"></div>
       <div class="table-scroll cons-scroll cons-age-scroll"><table id="consAgeTable" class="cons-table"></table></div>
+    </div>
+    <div class="panel cons-card cons-age-card cons-ret-card">
+      <div class="cons-head">RETIRE DRIVERS TOOL</div>
+      <p class="cons-desc">Marks drivers in the age range at or under the talent limit as <b>retiring</b>. The game retires them at the next season change, or when their contract ends, and then tops up the pool with new rookies.</p>
+      <div class="cons-krow cons-ret-row"><span id="consRet"></span></div>
+      <div class="cons-filters cons-ret-filters">
+        <label class="driver-filter-check tp-check"><input id="consRetSkipContract" type="checkbox"><span>SKIP DRIVERS WITH A CONTRACT</span></label>
+        <label class="driver-filter-check tp-check"><input id="consRetSkipAcademy" type="checkbox"><span>SKIP ACADEMY DRIVERS</span></label>
+        <label class="driver-filter-check tp-check"><input id="consRetSkipJunior" type="checkbox"><span>SKIP DRIVERS WITH A JUNIOR SEAT</span></label>
+      </div>
+      <div id="consRetStats" class="cons-stats cons-age-stats"></div>
+      <div class="table-scroll cons-scroll cons-age-scroll"><table id="consRetTable" class="cons-table"></table></div>
+      <button id="consRetApply" class="perf-mode-btn tp-control-btn tp-control-action cons-age-btn cons-ret-btn" type="button">Mark as retiring</button>
     </div>
   </section>
 
@@ -7486,6 +7527,7 @@ const EngineDesigner = (() => {
   /* Moves a maker's engine_project ratings. Normally current, target and projected all move. With thisOnly only the
      current ratings move: next year's target stays and the projection (current + progress x (target - current)) follows. */
   function bumpProject(ep, bump, thisOnly) {
+    return; // 0.99.7: engine_project is a frozen leftover; the game publishes next year's engine from formula_powertrain.projects.
     if (!ep) return;
     if (!thisOnly) {
       for (const k of ['current_ratings', 'target_ratings', 'projected_ratings']) if (has(ep, k)) bump(ep[k]);
@@ -7559,15 +7601,16 @@ const EngineDesigner = (() => {
       }
     }
     for (const [pid, p] of Object.entries(fp.projects || {})) {
-      if (p.team === owner && p.kind === 'engine' && p.status === 'running' && !THIS && (!NEXT || (p.target_season || 0) > SEASON)) {
+      // Unfinished next-season projects: the game publishes the new engine from the project's own inputs + derived at completion.
+      if (p.team === owner && p.kind === 'engine' && (p.status === 'running' || p.status === 'paused') && !THIS && (!NEXT || (p.target_season || 0) > SEASON)) {
         const oi = p.inputs;
         const ni = toPrimitive(normalizeEngineInputs({...oi, ...CH}));
         if (p.derived && typeof p.derived === 'object' && p.derived.torque_curve) {
           const o = p.derived;
           p.derived = newSpec(o, oi, ni);
+          p.inputs = ni;
           report.projects.push({pid, name: p.name, beforeHp: o.peak_power_hp, afterHp: p.derived.peak_power_hp, before: o, after: p.derived});
-        }
-        p.inputs = ni;
+        } else report.notes.push(`${p.name || pid}: no complete design spec in the project, left unchanged`);
       }
     }
     for (const t of Object.values(T)) {
@@ -7594,7 +7637,7 @@ const EngineDesigner = (() => {
         }
         const dd = Object.fromEntries(STATS.map(k => [k, ns[k] - pd.spec[k]]));
         const ep = [S.engine_manager && S.engine_manager.external && S.engine_manager.external[owner] && S.engine_manager.external[owner].engine_project, T[owner] && T[owner].engine_project];
-        for (const e of ep) {
+        for (const e of []) { // 0.99.7: old engine_project target ratings are no longer written
           const r = e && e.target_ratings;
           if (!r) continue;
           if (has(r, 'power')) r.power += dd.peak_power_hp / 4.0;
@@ -7746,6 +7789,7 @@ const EngineDesigner = (() => {
     // Current-season ratings of the supplier (external maker) or works team. Next year's target stays; the projection
     // (current + progress x (target - current)) is moved to match.
     const shiftProject = ep => {
+      return; // 0.99.7: engine_project is a frozen leftover.
       if (!ep) return;
       const cur = ep.current_ratings;
       if (cur && has(cur, 'mass_kg')) cur.mass_kg += dm;
@@ -7869,7 +7913,7 @@ const EngineDesigner = (() => {
       }
     }
     for (const [pid, p] of Object.entries(fp.projects || {})) {
-      if (!(p.team === owner && p.kind === 'engine' && p.status === 'running' && !THIS && (!NEXT || (p.target_season || 0) > SEASON))) continue;
+      if (!(p.team === owner && p.kind === 'engine' && (p.status === 'running' || p.status === 'paused') && !THIS && (!NEXT || (p.target_season || 0) > SEASON))) continue;
       if (p.derived && typeof p.derived === 'object' && has(p.derived, 'torque_curve')) {
         const o = p.derived;
         p.derived = newSpec(o);
@@ -7890,7 +7934,7 @@ const EngineDesigner = (() => {
       const cs = newSpec(cur.spec);
       const dp = Object.fromEntries(STATS.map(k => [k, cs[k] - cur.spec[k]]));
       report.pub = {rid: pub, before: cur.spec, after: cs};
-      for (const src of [ext, T[owner]]) {
+      for (const src of []) { // 0.99.7: old engine_project target ratings are no longer written
         const tr = src && src.engine_project && src.engine_project.target_ratings;
         if (!tr) continue;
         const b = {...tr};
@@ -8283,6 +8327,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       if (team?.chassis_project || team?.future_chassis_project || Array.isArray(team?.chassis_designs) || team?.chassis_profile)
         addProject('chassis');
       if (team?.engine_project) addProject('engine');
+      if (data?.formula_powertrain?.projects && Object.values(data.formula_powertrain.projects).some(p => p?.kind === 'engine' && p.team === teamKey)) addProject('engine');
 
       if (team?.engine_contract || team?.future_engine_contract || team?.engine_supplier || team?.engine) addSupplier('engine');
       if (team?.tyre_contract || team?.future_tyre_contract) addSupplier('tyres');
@@ -8375,6 +8420,8 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
   let warehouseSort = {key: 'part', dir: 'asc'};
 
   let devProjectPartFilters = new Set(['all']);
+  // "All" covers aero and the current-year chassis only; engine and next-year chassis have their own buttons.
+  const DEV_ALL_EXCLUDE = new Set(['engine', 'future_chassis']);
 
   // UI preference persistence is intentionally disabled.
   function restoreUiPrefs() {}
@@ -8602,10 +8649,10 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
     STEP_LABELS_BONUS = {0.01: '0.01', 0.1: '0.10'};
   // Snaps an off-step value to the nearest small step, then moves by the button's amount:
   // 0.0088 + .01 gives 0.02, 1.83 + 1.0 gives 2.8.
-  function snapStep(value, small, delta) {
+  function snapStep(value, small, delta, max = CONTRACT_NUM_MAX) {
     const v = Number(value) || 0;
     const next = Math.round(v / small) * small + delta;
-    return Math.min(CONTRACT_NUM_MAX, Math.max(0, Number(next.toFixed(stepDecimals(small)))));
+    return Math.min(max, Math.max(0, Number(next.toFixed(stepDecimals(small)))));
   }
   function numBarHtml({label, value = '', steps = [0.1, 1], typeable = false, attrs = '', stepLabels = null} = {}) {
     const [small, big] = steps;
@@ -8653,7 +8700,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
     if (raw === '') return input?.dataset?.numRequired !== 'true';
     if (!/^\d*\.?\d*$/.test(raw) || raw === '.') return false;
     const v = Number(raw);
-    return Number.isFinite(v) && v >= 0 && v <= CONTRACT_NUM_MAX;
+    return Number.isFinite(v) && v >= 0 && v <= (Number(input?.dataset?.numMax) || CONTRACT_NUM_MAX);
   }
   // The scope is the form, card or dialog the field sits in; its confirm buttons stay
   // disabled while any field in it is invalid.
@@ -8686,7 +8733,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       if (!input || input.disabled) return;
       const small = Number(box.dataset.numStep) || 0.1;
       const cur = numFieldValid(input) ? Number(input.value) || 0 : 0;
-      input.value = snapStep(cur, small, Number(num.dataset.numDelta)).toFixed(stepDecimals(small));
+      input.value = snapStep(cur, small, Number(num.dataset.numDelta), Number(input.dataset.numMax) || CONTRACT_NUM_MAX).toFixed(stepDecimals(small));
       fireChange(input);
       return;
     }
@@ -12283,6 +12330,9 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
         dirty_air_sensitivity: 'Dirty Air',
         car_mass_kg: 'Mass',
         engine_power: 'Power',
+        engine_hp: 'HP',
+        engine_torque: 'Torque',
+        engine_cooling: 'Cooling',
         engine_reliability: 'Reliability',
         fuel_efficiency: 'Efficiency',
         engine_mass_kg: 'Mass'
@@ -12290,6 +12340,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
     );
   }
 
+  const PT_ONE_DP = new Set(['engine_hp', 'engine_torque', 'engine_cooling', 'engine_reliability', 'fuel_efficiency', 'engine_mass_kg']);
   function devEffectsHtml(effects, emptyHtml = '<span class="dev-effect-none">—</span>') {
     const entries = Object.entries(effects || {}).filter(([, v]) => Number.isFinite(Number(v)) && Math.abs(Number(v)) > 1e-9);
     if (!entries.length) return emptyHtml;
@@ -12306,8 +12357,11 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       'dirty_air_sensitivity',
       'car_mass_kg',
       'engine_power',
+      'engine_hp',
+      'engine_torque',
       'engine_reliability',
       'fuel_efficiency',
+      'engine_cooling',
       'engine_mass_kg'
     ];
     entries.sort((a, b) => {
@@ -12323,7 +12377,8 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
         const bad = lowerBetter ? x > 0 : x < 0;
         const cls = good ? 'positive' : bad ? 'negative' : '';
         const unit = k === 'car_mass_kg' || k === 'engine_mass_kg' ? ' kg' : '';
-        return `<span class="dev-effect-chip ${cls}">${esc(devEffectLabel(k))} ${x > 0 ? '+' : ''}${x.toFixed(Math.abs(x) < 1 ? 2 : 1)}${unit}</span>`;
+        const dp = PT_ONE_DP.has(k) ? 1 : Math.abs(x) < 1 ? 2 : 1;
+        return `<span class="dev-effect-chip ${cls}">${esc(devEffectLabel(k))} ${x > 0 ? '+' : ''}${x.toFixed(dp)}${unit}</span>`;
       })
       .join('')}</div>`;
   }
@@ -12537,7 +12592,90 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
     const v = String(value || '');
     return v.startsWith(DEV_SUPPLIER_PREFIX) ? v.slice(DEV_SUPPLIER_PREFIX.length) : '';
   }
+  // Game 0.99.7: engine projects live in formula_powertrain.projects; teams/external engine_project are frozen leftovers.
+  // Bruno (2026-12-29): the powertrain system is always assumed; old engine_project fields are never shown.
+  function ptEngineProjectsActive() {
+    return true;
+  }
+  const PT_GAIN_KEYS = [
+    ['peak_power_hp', 'engine_hp'],
+    ['peak_torque_nm', 'engine_torque'],
+    ['reliability_rating', 'engine_reliability'],
+    ['fuel_efficiency', 'fuel_efficiency'],
+    ['cooling_rating', 'engine_cooling'],
+    ['mass_kg', 'engine_mass_kg']
+  ];
+  const PT_STATUS = {running: 'Ongoing', paused: 'Paused', complete: 'Completed', cancelled: 'Cancelled'};
+  // All next-season engine projects, plus "No project" rows for works teams and suppliers without one.
+  function ptEngineProjectRows() {
+    if (!state?.raw) return [];
+    const raw = state.raw,
+      P = raw?.formula_powertrain && typeof raw.formula_powertrain === 'object' ? raw.formula_powertrain : {},
+      target = (Number(raw.season_no) || Number(state?.seasonNo) || 0) + 1;
+    const rows = [],
+      seen = new Set();
+    for (const pr of Object.values(P.projects || {})) {
+      if (!pr || pr.kind !== 'engine' || Number(pr.target_season) !== target) continue;
+      const ext = pr.external === true,
+        owner = String(pr.team || '');
+      seen.add((ext ? 's:' : 't:') + owner);
+      const base = P.designs?.[pr.parent_revision_id]?.spec || {},
+        der = pr.derived || {},
+        effects = {};
+      for (const [k, out] of PT_GAIN_KEYS) {
+        const a = finiteNumber(der[k]),
+          b = finiteNumber(base[k]);
+        if (Number.isFinite(a) && Number.isFinite(b)) {
+          const g = Math.round((a - b) * 10) / 10;
+          if (g) effects[out] = g;
+        }
+      }
+      const el = finiteNumber(pr.elapsed_weeks),
+        du = finiteNumber(pr.duration_weeks),
+        status = PT_STATUS[pr.status] || humanToken(pr.status || '—'),
+        fin = finiteNumber(pr.approval_week),
+        finSeason = finiteNumber(pr.approval_season);
+      rows.push({
+        team: owner,
+        ownerType: ext ? 'supplier' : 'team',
+        part: 'engine',
+        kind: 'Next-year engine',
+        status,
+        phase: 'development',
+        phaseText: `${humanToken(pr.status || '')}${Number.isFinite(el) && Number.isFinite(du) ? ` · ${Math.round(el)}/${Math.round(du)} weeks` : ''}`,
+        projectType: 'engine_powertrain',
+        name: pr.name || `${seasonLabel(target)} engine`,
+        result: [pr.upgrade ? humanToken(pr.upgrade) : '', pr.scope ? humanToken(pr.scope) : ''].filter(Boolean).join(' · '),
+        startWeek: finiteNumber(pr.started_week),
+        finishWeek: Number.isFinite(fin) ? fin : NaN,
+        estimatedFinish: NaN,
+        progress: Number.isFinite(finiteNumber(pr.progress)) ? Math.max(0, Math.min(1, Number(pr.progress))) : NaN,
+        effects,
+        lapDelta: NaN,
+        budget: pr.funding || '',
+        budgetChosenM: finiteNumber(pr.cost_m),
+        spendM: NaN,
+        staff: NaN,
+        editRef: undefined
+      });
+    }
+    // Works teams (own engine) and active suppliers with no project for next season.
+    for (const [name, t] of Object.entries(raw?.teams || {})) {
+      if (t?.active === false) continue;
+      const works = t?.engine_contract?.type === 'works' && (t.engine_contract.supplier === name || t.engine_supplier === name || t.engine === name);
+      if (works && !seen.has('t:' + name)) rows.push(ptNoProjectRow(name, 'team'));
+    }
+    for (const [name, e] of Object.entries(raw?.engine_manager?.external || {})) {
+      if (e?.active === false || e?.acquired === true) continue;
+      if (!seen.has('s:' + name)) rows.push(ptNoProjectRow(name, 'supplier'));
+    }
+    return rows;
+  }
+  function ptNoProjectRow(owner, ownerType) {
+    return {team: owner, ownerType, part: 'engine', kind: 'Next-year engine', status: 'No project', phase: '', phaseText: '—', projectType: 'engine_powertrain', name: 'No project', result: '', startWeek: NaN, finishWeek: NaN, estimatedFinish: NaN, progress: NaN, effects: {}, lapDelta: NaN, budget: '', budgetChosenM: NaN, spendM: NaN, staff: NaN, editRef: undefined};
+  }
   function externalEngineProjectRows() {
+    if (ptEngineProjectsActive()) return ptEngineProjectRows().filter(r => r.ownerType === 'supplier');
     const external = SaveAccess.externalEngineSuppliers();
     const rows = [];
     for (const [supplierName, record] of Object.entries(external)) {
@@ -12718,7 +12856,8 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
 
     // Next-year engine project. The game stores this as a single forward-looking
     // engine programme (current engine -> next engine), not as a current-year upgrade.
-    const engineProject = t?.engine_project;
+    const engineProject = ptEngineProjectsActive() ? null : t?.engine_project;
+    if (ptEngineProjectsActive()) rows.push(...ptEngineProjectRows().filter(r => r.ownerType !== 'supplier' && r.team === teamName));
     if (engineProject) {
       const currentName = engineProject?.engine_name_current || t?.engine || t?.engine_supplier || 'Current engine';
       const nextName = engineProject?.engine_name_next || 'Next engine';
@@ -13759,6 +13898,16 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       if (c?.type === 'works' && c?.supplier === supplier && t?.engine_project)
         return {supplier, works: true, record: c, project: t.engine_project, worksTeam: t, worksTeamName: name};
     }
+    // 0.99.7 careers have no engine_project: the maker is known from its powertrain designs.
+    const pt = state.raw.formula_powertrain;
+    const isMaker = pt && (pt.bindings?.[`published:engine:${supplier}`] || Object.values(pt.designs || {}).some(d => d?.kind === 'engine' && d.owner_id === supplier));
+    if (isMaker) {
+      if (ext) return {supplier, works: false, record: ext, project: null, worksTeam: null};
+      for (const [name, t] of Object.entries(state.raw.teams || {})) {
+        const c = t?.engine_contract;
+        if (c?.type === 'works' && c?.supplier === supplier) return {supplier, works: true, record: c, project: null, worksTeam: t, worksTeamName: name};
+      }
+    }
     return null;
   }
   function engineEditCustomers(supplier) {
@@ -14397,6 +14546,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
         if (!fresh) return null;
         let items = 0;
         const shareCh = changes.find(c => c.row === '__share');
+        let dealsSynced = 0;
         const pend = !finished && rcPending && rcDialog ? rcPending : null;
         let capChanges = changes.filter(c => c.row !== '__share');
         if (pend) {
@@ -14441,10 +14591,24 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
               e.baseline_targets = e.baseline_targets || {};
               e.baseline_targets[r.key] = recalcClamp(r.key, sh * c * bm) + off;
             }
+            // The share also scales aero efficiency, which has no row of its own.
+            if (shareCh) {
+              const k = 'aero_efficiency_rating',
+                c = finiteNumber(e.potential?.[k]);
+              if (Number.isFinite(c) && !rows.some(r => r.key === k)) {
+                const ob = finiteNumber(oldBase[k]),
+                  op = finiteNumber(oldPot[k]);
+                const off = Number.isFinite(ob) && Number.isFinite(op) ? ob - recalcClamp(k, oldShare * op * bm) : 0;
+                e.baseline_targets = e.baseline_targets || {};
+                e.baseline_targets[k] = recalcClamp(k, sh * c * bm) + off;
+              }
+            }
             if (shareCh && 'baseline_share' in e) e.baseline_share = sh;
           };
+          const ccSnap = customerChassisSnap(fresh.team);
           applyTo(eff);
           items = syncNextYearDesignItems(fresh.team, fresh.design, applyTo);
+          dealsSynced = syncCustomerChassisDeals(fresh.team, ccSnap);
         } else {
           const pr = fresh.project.concept.projection,
             bl = fresh.project.prototype.baseline;
@@ -14495,7 +14659,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
         }
         if (pend)
           return `Recalculated ${teamLabel(row.team)} next-season chassis (${pend.era.name}, ${pend.era.severity_name}, ${pend.phil} philosophy${pend.physet?.car_concept ? `, ${pend.physet.car_concept} concept` : ''}${pend.physet?.car_focus ? `, ${pend.physet.car_focus} focus` : ''}, ${pend.mode === 'reroll' ? 'random re-rolled' : pend.mode === 'keep' ? 'rolls kept' : 'no random'})${capChanges.length || shareCh ? `, then edited: ${[...(shareCh ? [shareCh] : []), ...capChanges].map(c => gridChangeText({...c, colLabel: ''})).join(', ')}` : ''}`;
-        return `Edited ${teamLabel(row.team)} next-season chassis${finished ? ` ${fresh.design?.name || ''}` : ''}: ${changes.map(c => gridChangeText({...c, colLabel: ''})).join(', ')}${items ? ` · updated ${items} built chassis` : ''}`;
+        return `Edited ${teamLabel(row.team)} next-season chassis${finished ? ` ${fresh.design?.name || ''}` : ''}: ${changes.map(c => gridChangeText({...c, colLabel: ''})).join(', ')}${items ? ` · updated ${items} built chassis` : ''}${customerDealText(dealsSynced)}`;
       }
     });
   }
@@ -14959,8 +15123,10 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
           if (Number.isFinite(old)) deltas[ch.row] = ch.value - old;
         }
         if (!Object.keys(deltas).length) return null;
+        const snap = customerChassisSnap(tm);
         const items = applyChassisBaselineDeltas(tm, deltas);
-        return `Edited ${teamLabel(row.team)} chassis baseline: ${changes.map(gridChangeText).join(', ')}${items ? ` · updated ${items} built chassis` : ''}`;
+        const deals = syncCustomerChassisDeals(tm, snap);
+        return `Edited ${teamLabel(row.team)} chassis baseline: ${changes.map(gridChangeText).join(', ')}${items ? ` · updated ${items} built chassis` : ''}${customerDealText(deals)}`;
       }
     });
   }
@@ -14970,6 +15136,99 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
   // built, where the "project" is the week-0 car: baseline stats (the game's own
   // baseline edit), the chassis cap (this season only; next season uses next year's
   // chassis cap) and the week-0 car mass. Spec B/C/D chassis are never changed here.
+
+  // ---- Customer chassis deals follow the seller's design edits (Bruno's CUSTOMER_CHASSIS_SYNC, build 14).
+  // Delivery uses the contract's stored ratings, never the seller's design, so an edit must be copied into the deals.
+  function customerChassisSnap(tm) {
+    return (tm?.chassis_designs || []).map(d => ({
+      name: String(d?.name || ''),
+      p: JSON.parse(JSON.stringify(d?.effect?.potential || {})),
+      b: JSON.parse(JSON.stringify(d?.effect?.baseline_targets || {})),
+      m: finiteNumber(d?.effect?.car_mass_kg_target)
+    }));
+  }
+  function syncCustomerChassisDeals(tm, snap) {
+    const raw = state?.raw,
+      seller = Object.keys(raw?.teams || {}).find(k => raw.teams[k] === tm);
+    if (!seller) return 0;
+    const curSeason = Number(raw.season_no) || 1;
+    let count = 0;
+    for (const bt of Object.values(raw.teams)) {
+      for (const c of Object.values(bt?.chassis_supply_contracts || {})) {
+        if (!c || c.supplier !== seller || !c.source?.ratings || typeof c.source.ratings !== 'object') continue;
+        if (!['secured', 'delivered'].includes(c.status)) continue;
+        const d = (tm.chassis_designs || []).find(x => String(x?.name || '') === String(c.name || '')),
+          o = snap.find(x => x.name === String(c.name || ''));
+        if (!d?.effect || !o) continue;
+        const e = d.effect,
+          sr = c.source.ratings,
+          oldSrc = {...sr};
+        let changed = false;
+        for (const k of Object.keys(sr)) {
+          const v = finiteNumber(sr[k]);
+          if (!Number.isFinite(v)) continue;
+          let nv = v;
+          if (k === 'car_mass_kg') {
+            const nm = finiteNumber(e.car_mass_kg_target);
+            if (Number.isFinite(o.m) && Number.isFinite(nm)) nv = v + nm - o.m;
+          } else {
+            // Change rule (build 14): a quote is the seller's baseline (+ aero gains, vanilla), capped at potential.
+            // So the deal moves by the change in the seller's baseline, capped at the new potential.
+            const ob = finiteNumber(o.b[k]),
+              nb = finiteNumber(e.baseline_targets?.[k]),
+              np = finiteNumber(e.potential?.[k]);
+            if (Number.isFinite(ob) && Number.isFinite(nb)) nv = v + nb - ob;
+            if (Number.isFinite(np)) nv = Math.min(nv, np);
+          }
+          if (Math.abs(nv - v) > 1e-9) {
+            sr[k] = nv;
+            changed = true;
+          }
+        }
+        if (!changed) continue;
+        for (const holder of [c.source.components?.chassis?.effect, c.components?.chassis?.effect]) {
+          if (!holder || typeof holder !== 'object') continue;
+          for (const f of ['potential', 'baseline_targets']) if (e[f] && typeof e[f] === 'object') holder[f] = JSON.parse(JSON.stringify(e[f]));
+          if ('baseline_share' in e) holder.baseline_share = e.baseline_share;
+        }
+        // The deal's ratings move by the same amount as its source (penalties unchanged).
+        const oldR = {...(c.ratings || {})};
+        c.ratings = c.ratings || {};
+        for (const k of Object.keys(sr)) if (k in c.ratings) c.ratings[k] = n(c.ratings[k]) + n(sr[k]) - n(oldSrc[k]);
+        // Delivered: the contract is no longer read, so the buyer's delivered tubs and live car change instead.
+        if (c.status === 'delivered' && Number(c.season) === curSeason) {
+          const ids = bt.car_parts?.chassis_supply_deliveries?.[c.id]?.chassis || [];
+          for (const id of ids) {
+            const it = bt.car_parts?.items?.[id];
+            if (!it?.effect) continue;
+            for (const f of ['potential', 'baseline_targets'])
+              if (it.effect[f] && typeof it.effect[f] === 'object')
+                for (const k of Object.keys(c.ratings)) if (k !== 'car_mass_kg' && k in it.effect[f]) it.effect[f][k] = c.ratings[k];
+          }
+          for (const k of Object.keys(c.ratings)) {
+            const dlt = n(c.ratings[k]) - n(oldR[k]);
+            if (Math.abs(dlt) < 1e-12) continue;
+            if (k === 'car_mass_kg') {
+              if (Number.isFinite(finiteNumber(bt.car_mass_kg))) bt.car_mass_kg = Number(bt.car_mass_kg) + dlt;
+              continue;
+            }
+            for (const pr of [bt.chassis_profile?.actual, bt.chassis_profile?.potential])
+              if (pr && Number.isFinite(finiteNumber(pr[k]))) pr[k] = Number(pr[k]) + dlt;
+            const path = CHASSIS_TEAM_FIELDS[k] || [k];
+            const holder = path.length === 2 ? bt[path[0]] : bt,
+              field = path[path.length - 1];
+            if (holder && typeof holder === 'object' && Number.isFinite(finiteNumber(holder[field]))) holder[field] = Number(holder[field]) + dlt;
+            // The game writes aero efficiency in two places on delivery: the team field and aero.efficiency_rating.
+            if (k === 'aero_efficiency_rating' && bt.aero && Number.isFinite(finiteNumber(bt.aero.efficiency_rating)))
+              bt.aero.efficiency_rating = Number(bt.aero.efficiency_rating) + dlt;
+          }
+        }
+        count++;
+      }
+    }
+    return count;
+  }
+  const customerDealText = k => (k ? ` · updated ${k} customer deal${k > 1 ? 's' : ''}` : '');
   function applyChassisBaselineDeltas(tm, deltas) {
     const keys = Object.keys(deltas);
     if (!keys.length) return 0;
@@ -15060,9 +15319,11 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
     return {base, pot, mass};
   }
   function applyCarBaselineEdit(tm, {base, pot, mass}) {
+    const snap = customerChassisSnap(tm);
     const built = applyChassisBaselineDeltas(tm, base);
     applyCarMassBaselineDelta(tm, mass);
     applyChassisPotentialDeltas(tm, pot);
+    syncCustomerChassisDeals(tm, snap);
     return built;
   }
   function openCarBaselineEditor(teamName) {
@@ -15412,7 +15673,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
 
   function selectedDevProjectParts() {
     const all = ['chassis', 'future_chassis', 'engine', 'front_wing', 'rear_wing', 'underfloor', 'diffuser', 'sidepods'];
-    if (devProjectPartFilters.has('all') || devProjectPartFilters.size === 0) return all;
+    if (devProjectPartFilters.has('all') || devProjectPartFilters.size === 0) return all.filter(p => !DEV_ALL_EXCLUDE.has(p));
     return all.filter(p => devProjectPartFilters.has(p));
   }
 
@@ -15647,10 +15908,10 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
     let rows = [];
     for (const teamName of Object.keys(state.teams || {})) {
       for (const r of developmentProjectRows(teamName)) {
-        if (showAll || devProjectPartFilters.has(r.part)) rows.push(r);
+        if ((showAll && !DEV_ALL_EXCLUDE.has(r.part)) || devProjectPartFilters.has(r.part)) rows.push(r);
       }
     }
-    if (showAll || devProjectPartFilters.has('engine')) {
+    if (devProjectPartFilters.has('engine')) {
       rows.push(...externalEngineProjectRows());
     }
 
@@ -15739,8 +16000,9 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       const statusCls =
         r.status === 'Completed' ? 'dev-status-completed' : r.status === 'Baseline' ? 'dev-status-baseline' : 'dev-status-ongoing';
       const progress = Number.isFinite(r.progress) ? Math.round(r.progress * 100) : null;
-      const phaseText =
-        r.status === 'Completed' ? 'Completed' : `${contractRoleLabel(r.phase)}${progress != null ? ` · ${progress}%` : ''}`;
+      const phaseText = r.phaseText
+        ? r.phaseText
+        : r.status === 'Completed' ? 'Completed' : `${contractRoleLabel(r.phase)}${progress != null ? ` · ${progress}%` : ''}`;
       const hasProjectStaff = Number.isFinite(r.staff) || Number.isFinite(r.technicalStaff);
       const staffBudget = hasProjectStaff
         ? `<div class="dp-staff-line">${(Number.isFinite(r.staff) ? Math.round(r.staff) : 0) + (Number.isFinite(r.technicalStaff) ? Math.round(r.technicalStaff) : 0)} staff</div>${r.budget ? `<div class="dp-tier-line">${esc(contractRoleLabel(r.budget))}</div>` : ''}`
@@ -15755,7 +16017,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       <td><strong>${esc(displayName)}</strong>${projectSubtitleHtml(r, displayName)}</td>
       <td class="dp-performance">${devEffectsHtml(r.effects)}</td>
       <td class="num dp-overall-gain">${projectOverallGainHtml(r)}</td>
-      <td class="dp-edit"><button type="button" class="dev-project-edit-btn" data-project-edit-index="${rowIndex}" ${projectEditTarget(r) ? '' : 'disabled'} title="${projectEditTarget(r) ? (r.status === 'Ongoing' ? 'Edit projected performance gains' : 'Edit performance gains') : r.part === 'chassis' && r.status === 'Ongoing' ? 'Concept gains are not established yet' : 'This project is not editable'}">Edit</button></td>
+      <td class="dp-edit">${r.status === 'No project' ? '' : `<button type="button" class="dev-project-edit-btn" data-project-edit-index="${rowIndex}" ${projectEditTarget(r) ? '' : 'disabled'} title="${projectEditTarget(r) ? (r.status === 'Ongoing' ? 'Edit projected performance gains' : 'Edit performance gains') : r.part === 'chassis' && r.status === 'Ongoing' ? 'Concept gains are not established yet' : 'This project is not editable'}">Edit</button>`}</td>
       <td><span class="dev-status-pill ${statusCls}">${esc(r.status)}</span></td>
       <td>${esc(phaseText)}${progress != null && r.status === 'Ongoing' ? `<div class="dev-project-progress"><span style="width:${progress}%"></span></div>` : ''}</td>
       <td class="dp-start">${esc(r.status === 'Completed' ? '—' : projectStartLabel(r.startWeek))}</td>
@@ -15811,7 +16073,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
 
     const showAll = devProjectPartFilters.has('all') || devProjectPartFilters.size === 0;
     let rows = (isSupplier ? externalEngineProjectRows().filter(r => r.team === supplierName) : developmentProjectRows(teamName)).filter(
-      r => showAll || devProjectPartFilters.has(r.part)
+      r => isSupplier || (showAll && !DEV_ALL_EXCLUDE.has(r.part)) || devProjectPartFilters.has(r.part)
     );
     // Supplier projects are global engine-development records rather than team filters.
     // Whenever Engine is the selected part type, show all external supplier projects too.
@@ -15896,8 +16158,9 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       const statusCls =
         r.status === 'Completed' ? 'dev-status-completed' : r.status === 'Baseline' ? 'dev-status-baseline' : 'dev-status-ongoing';
       const progress = Number.isFinite(r.progress) ? Math.round(r.progress * 100) : null;
-      const phaseText =
-        r.status === 'Completed' ? 'Completed' : `${contractRoleLabel(r.phase)}${progress != null ? ` · ${progress}%` : ''}`;
+      const phaseText = r.phaseText
+        ? r.phaseText
+        : r.status === 'Completed' ? 'Completed' : `${contractRoleLabel(r.phase)}${progress != null ? ` · ${progress}%` : ''}`;
       const hasProjectStaff = Number.isFinite(r.staff) || Number.isFinite(r.technicalStaff);
       const staffBudget = hasProjectStaff
         ? `<div class="dp-staff-line">${(Number.isFinite(r.staff) ? Math.round(r.staff) : 0) + (Number.isFinite(r.technicalStaff) ? Math.round(r.technicalStaff) : 0)} staff</div>${r.budget ? `<div class="dp-tier-line">${esc(contractRoleLabel(r.budget))}</div>` : ''}`
@@ -15911,7 +16174,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       <td><strong>${esc(displayName)}</strong>${projectSubtitleHtml(r, displayName)}</td>
       <td class="dp-performance">${devEffectsHtml(r.effects)}</td>
       <td class="num dp-overall-gain">${projectOverallGainHtml(r)}</td>
-      <td class="dp-edit"><button type="button" class="dev-project-edit-btn" data-project-edit-index="${rowIndex}" ${projectEditTarget(r) ? '' : 'disabled'} title="${projectEditTarget(r) ? (r.status === 'Ongoing' ? 'Edit projected performance gains' : 'Edit performance gains') : r.part === 'chassis' && r.status === 'Ongoing' ? 'Concept gains are not established yet' : 'This project is not editable'}">Edit</button></td>
+      <td class="dp-edit">${r.status === 'No project' ? '' : `<button type="button" class="dev-project-edit-btn" data-project-edit-index="${rowIndex}" ${projectEditTarget(r) ? '' : 'disabled'} title="${projectEditTarget(r) ? (r.status === 'Ongoing' ? 'Edit projected performance gains' : 'Edit performance gains') : r.part === 'chassis' && r.status === 'Ongoing' ? 'Concept gains are not established yet' : 'This project is not editable'}">Edit</button>`}</td>
       <td><span class="dev-status-pill ${statusCls}">${esc(r.status)}</span></td>
       <td>${esc(phaseText)}${progress != null && r.status === 'Ongoing' ? `<div class="dev-project-progress"><span style="width:${progress}%"></span></div>` : ''}</td>
       <td class="dp-start">${esc(r.status === 'Completed' ? '—' : projectStartLabel(r.startWeek))}</td>
@@ -16593,7 +16856,8 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
   // A works team's engine supplier id is the team's own key forever (after a factory
   // buyout too, e.g. "Benetton"); it is shown with the team's current name.
   function supplierDisplayName(name, k) {
-    if (k === 'engine') {
+    {
+      // Works records name the team by its save key (Benetton); show its current name (Renault).
       const t = state?.raw?.teams?.[name];
       if (t && t.name && String(t.name) !== String(name)) return String(t.name);
     }
@@ -17452,6 +17716,23 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       });
       ageBox.dataset.ready = '1';
     }
+    const retBox = document.getElementById('consRet');
+    if (retBox && !retBox.dataset.ready) {
+      retBox.innerHTML =
+        edStepper('retmin', 21, {min: 10, max: 99, step: 1, dp: 0, label: 'Min age'}) +
+        edStepper('retmax', 27, {min: 10, max: 99, step: 1, dp: 0, label: 'Max age'}) +
+        edStepper('rettal', 65, {min: 0, max: 100, step: 1, dp: 0, label: 'Max talent'});
+      retBox.querySelectorAll('.ed-step').forEach(w => {
+        const f = document.createElement('span'),
+          lab = document.createElement('span');
+        f.className = 'cons-ret-f';
+        lab.textContent = {retmin: 'Min age', retmax: 'Max age', rettal: 'Max talent'}[w.dataset.edKey];
+        w.replaceWith(f);
+        f.append(lab, w);
+      });
+      edWireSteppers(retBox, renderRetireList);
+      retBox.dataset.ready = '1';
+    }
     const k = consistencyK,
       sum = consistencySummary(k),
       fmt = x => x.toFixed(2);
@@ -17482,6 +17763,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
     }
     document.getElementById('consCompare').innerHTML = cmp + '</tbody>';
     renderAgeList();
+    renderRetireList();
     const btn = document.getElementById('consApply'),
       n = sum.changed.length;
     btn.disabled = n === 0;
@@ -17506,6 +17788,90 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       html += `<tr><td>${esc(r.d.name || '—')}</td><td><span class="swatch swatch-color swatch-gap" style="--swatch-color:${color}"></span>${r.team ? esc(teamLabel(r.team)) : 'FREE AGENT'}</td><td>${a} → <span class="cons-up">${min}</span></td></tr>`;
     }
     tbl.innerHTML = html + '</tbody>';
+  }
+  // Retire drivers tool (MASS_RETIRE_SPEC, build 14): sets retiring = true only; the game does the rest at rollover.
+  function retireToolRows() {
+    const box = document.getElementById('consRet');
+    if (!box || !state) return [];
+    const lo = edStepValue(box, 'retmin'),
+      hi = edStepValue(box, 'retmax'),
+      tal = edStepValue(box, 'rettal'),
+      skipC = !!document.getElementById('consRetSkipContract')?.checked,
+      skipA = !!document.getElementById('consRetSkipAcademy')?.checked,
+      skipJ = !!document.getElementById('consRetSkipJunior')?.checked;
+    const out = [];
+    for (const d of state.raw?.drivers || []) {
+      if (!d || d.retired === true || d.deceased === true || d.retiring === true) continue;
+      const age = Number(d.age),
+        t = Number(d.talent);
+      if (!(age >= lo && age <= hi && t <= tal)) continue;
+      const hasC = !!(d.contract || d.future_contract),
+        hasA = !!d.academy_contract;
+      const jr = SaveAccess.driverStatus(d)?.juniorPrimary || null;
+      if ((skipC && hasC) || (skipA && hasA) || (skipJ && jr)) continue;
+      const hist = state.raw?.driver_rating_history?.[d.name],
+        last = Array.isArray(hist) && hist.length ? Number(hist[hist.length - 1]?.overall) : NaN;
+      out.push({d, age, t, ovr: last, status: hasC ? 'F1 contract' : hasA ? 'Academy' : jr ? `Junior · ${[jr.series, jr.team].filter(Boolean).join(' ')}` : 'Free'});
+    }
+    return out.sort((a, b) => a.ovr - b.ovr || a.age - b.age || String(a.d.name).localeCompare(String(b.d.name)));
+  }
+  // Game's _required_driver_pool_size (build 14): race seats + junior seats + 50 spare free agents (hardcoded).
+  function retirePoolTarget() {
+    const raw = state?.raw || {},
+      cap = edEntryCap(false);
+    let race = 0;
+    for (const t of Object.values(raw.teams || {})) if (t && t.active !== false) race += Math.max(0, Math.min(cap, Number(t.entry_count) || 2));
+    let junior = 0;
+    const jf = raw.junior_formula || {};
+    for (const [k, sr] of Object.entries(jf.series || {})) {
+      const def = jf.mod_series_defs?.[k];
+      if (def && Array.isArray(def.teams) && Number(def.drivers_per_team) > 0) junior += def.teams.length * Number(def.drivers_per_team);
+      else {
+        const td = Object.values(sr?.team_drivers || {}),
+          per = Math.max(0, ...td.map(v => (Array.isArray(v) ? v.length : 0)));
+        junior += td.length * per;
+      }
+    }
+    return {race, junior, spare: 50, total: race + junior + 50};
+  }
+  function renderRetireList() {
+    const tbl = document.getElementById('consRetTable'),
+      st = document.getElementById('consRetStats'),
+      btn = document.getElementById('consRetApply');
+    if (!tbl || !st || !state) return;
+    const rows = retireToolRows(),
+      active = (state.raw?.drivers || []).filter(d => d && !d.retired && !d.deceased).length;
+    // Leaving at the next season change: drivers marked retiring (already or now) with no current contract.
+    const tg = retirePoolTarget(),
+      pick = new Set(rows.map(r => r.d)),
+      leaving = (state.raw?.drivers || []).filter(d => d && !d.retired && !d.deceased && (d.retiring === true || pick.has(d)) && !d.contract).length,
+      after = active - leaving,
+      rookies = Math.max(0, tg.total - after);
+    st.innerHTML =
+      `<b>${rows.length}</b> of ${active} active drivers will be marked as retiring` +
+      `<div class="cons-ret-pool">Pool target <b>${tg.total}</b> = ${tg.race} race seats (this season) + ${tg.junior} junior seats + ${tg.spare} spare. ` +
+      `Pool after the season change <b>${after}</b>: ${rookies ? `<span class="cons-up">about ${rookies} new rookie${rookies === 1 ? '' : 's'}</span>` : `<span class="cons-dn">no new rookies</span> (${after - tg.total} above target)`}.</div>`;
+    let html = '<thead><tr><th>Driver</th><th>Status</th><th>Age</th><th>Talent</th><th>Overall</th></tr></thead><tbody>';
+    for (const r of rows)
+      html += `<tr><td>${esc(r.d.name || '—')}</td><td>${esc(r.status)}</td><td>${r.age}</td><td>${Math.round(r.t)}</td><td>${Number.isFinite(r.ovr) ? r.ovr.toFixed(1) : '—'}</td></tr>`;
+    tbl.innerHTML = html + '</tbody>';
+    if (btn) {
+      btn.disabled = rows.length === 0;
+      btn.textContent = rows.length ? `Mark ${rows.length} as retiring` : 'Mark as retiring';
+    }
+  }
+  function applyRetireTool() {
+    if (!SHOW_CONSISTENCY_TOOL || !state) return;
+    const rows = retireToolRows();
+    if (!rows.length) return;
+    const before = beginEditorMutation();
+    if (!before) return;
+    for (const r of rows) editorSet(r.d, 'retiring', true);
+    const n = rows.length;
+    if (commitEditorMutation(`Retire drivers tool: ${n} driver${n === 1 ? '' : 's'} marked as retiring`, before)) {
+      if (statusEl) statusEl.textContent = `Marked ${n} driver${n === 1 ? '' : 's'} as retiring. The game retires them at the next season change.`;
+      renderConsistencyTool();
+    }
   }
   function applyConsistencyTool() {
     if (!SHOW_CONSISTENCY_TOOL) return;
@@ -19981,6 +20347,309 @@ ${dealHtml}</div>`;
       }
     });
   }
+  // ---- Academy placement (loan) ----
+  // Game code (build 14, AcademyManager.arrange_seat; Bruno's ACADEMY_PLACEMENT_ANSWERS.md):
+  // junior: academy.placements[name] = {series_id, team_name, team_label, season, seat_type 'paid', cost_m, applied_season};
+  //   fee billed straight away ("Junior Seat Placement", parent expense); next season = record only, rollover seats the driver.
+  //   This season (the game never does it): Save Lab writes the seat as _apply_arranged_seats would.
+  // main: placement 'senior' + host future contract (salary 0, academy_loan, loan_owner, salary_paid_by_owner)
+  //   + contract_registry entry; fee billed now ("Academy Loan Fee": parent expense, host income);
+  //   fee = round(0.5 + 0.04 x host prestige + 0.15 x max(0, overall - 65), 3); one loan per parent per host per season.
+  function apFinanceOneOff(teamKey, side, item, amount) {
+    const t = state.raw?.teams?.[teamKey];
+    if (!t || !(amount > 0)) return;
+    const sign = side === 'expense' ? -1 : 1;
+    t.balance_m = n(t.balance_m) + sign * amount;
+    const h = Array.isArray(t.finance_history) ? t.finance_history : null,
+      w = h && h.length ? h[h.length - 1] : null;
+    if (!w) return;
+    const items = side === 'expense' ? (w.expense_items ||= {}) : (w.income_items ||= {});
+    items[item] = n(items[item]) + amount;
+    if (side === 'expense') w.expense_m = n(w.expense_m) + amount;
+    else w.income_m = n(w.income_m) + amount;
+    w.net_m = n(w.income_m) - n(w.expense_m);
+    w.balance_m = t.balance_m;
+  }
+  function apNextStartWeek() {
+    return (Number(state.raw?.season_no) || 1) * 52 + 1;
+  }
+  function apCurrentWeek() {
+    return ((Number(state.raw?.season_no) || 1) - 1) * 52 + (Number(state.raw?.week_index) || 0) + 1;
+  }
+  function apJuniorSeries() {
+    const jf = state.raw?.junior_formula || {};
+    return Object.keys(jf.series || {}).map(k => {
+      const def = jf.mod_series_defs?.[k] || null,
+        teams = def && Array.isArray(def.teams) ? def.teams.map(x => x?.name).filter(Boolean) : Object.keys(jf.series[k]?.team_drivers || {});
+      const per = Number(def?.drivers_per_team) || Math.max(0, ...Object.values(jf.series[k]?.team_drivers || {}).map(v => (Array.isArray(v) ? v.length : 0)));
+      return {key: k, teams, per, minAge: Number(def?.minimum_driver_age), maxAge: Number(def?.maximum_driver_age)};
+    });
+  }
+  function apAllPlacements() {
+    const out = [];
+    for (const [k, t] of Object.entries(state.raw?.teams || {}))
+      for (const [name, p] of Object.entries(t?.academy?.placements || {})) if (p && !p.failed_reason) out.push({owner: k, name, p});
+    return out;
+  }
+  // Junior seats: holders now + next-season placements at that team (game's placement_options rule).
+  function apJuniorSeats(sx, team, season, exceptName) {
+    const holders = (state.raw?.junior_formula?.series?.[sx.key]?.team_drivers?.[team] || []).filter(x => x !== exceptName);
+    const now = Number(state.raw?.season_no) || 1;
+    // Next season (Bruno): only next-season placements fill the seat; this season's holders are shown apart.
+    if (season > now) {
+      const placed = apAllPlacements().filter(r => r.name !== exceptName && r.p.series_id === sx.key && r.p.team_name === team && Number(r.p.season) === season).length;
+      return {used: placed, cap: sx.per, holders: holders.length};
+    }
+    return {used: holders.length, cap: sx.per, holders: holders.length};
+  }
+  function apJuniorDefaultFee(series) {
+    const fees = apAllPlacements()
+      .filter(r => r.p.series_id !== 'main' && Number(r.p.cost_m) > 0)
+      .sort((a, b) => (b.p.series_id === series) - (a.p.series_id === series));
+    const same = fees.filter(r => r.p.series_id === series),
+      pick = same.length ? same : fees;
+    return pick.length ? Math.round((pick.reduce((a, r) => a + Number(r.p.cost_m), 0) / pick.length) * 1000) / 1000 : 0.4;
+  }
+  function apHostPrestige(host) {
+    const t = state.raw?.teams?.[host] || {};
+    for (const k of ['displayed_prestige', 'prestige', 'prestige_base']) if (Number.isFinite(Number(t[k])) && t[k] !== null) return Number(t[k]);
+    return 0;
+  }
+  function apLoanFee(host, d) {
+    const pr = apHostPrestige(host),
+      ov = driverInfoOverall(d);
+    return {fee: Math.round((0.5 + 0.04 * pr + 0.15 * Math.max(0, (Number.isFinite(ov) ? ov : 0) - 65)) * 1000) / 1000, pr, ov};
+  }
+  function apMainSeatsNext(host) {
+    const t = state.teams?.[host],
+      cap = edEntriesNext(t),
+      ns = apNextStartWeek(),
+      used = (state.raw?.drivers || []).filter(d => {
+        if (!d || d.retired || d.deceased) return false;
+        const f = d.future_contract,
+          c = d.contract;
+        if (f) return f.team === host && f.role === 'main';
+        return !!c && c.team === host && c.role === 'main' && n(c.start_week) + n(c.length_weeks) > ns;
+      }).length;
+    return {used, cap};
+  }
+  function apLoanLimit(owner, host, season, exceptName) {
+    return apAllPlacements().some(r => r.owner === owner && r.name !== exceptName && r.p.series_id === 'main' && r.p.team_name === host && Number(r.p.season) === season);
+  }
+  function openAcademyPlacement(name, owner) {
+    const raw = state?.raw,
+      t = state?.teams?.[owner],
+      d = edDriverByName(name);
+    if (!raw || !t?.academy || !d) return;
+    const now = Number(raw.season_no) || 1,
+      next = now + 1,
+      cur = t.academy.placements?.[name] || null,
+      series = apJuniorSeries(),
+      hosts = Object.keys(state.teams).filter(k => k !== owner && state.teams[k]?.active !== false);
+    let where = cur ? (cur.series_id === 'main' ? 'main' : 'junior') : 'junior',
+      when = 'next',
+      ser = cur && cur.series_id !== 'main' ? cur.series_id : series[0]?.key || '',
+      jteam = '',
+      host = '',
+      feeVal = null;
+    const curText = cur
+      ? `${cur.series_id === 'main' ? 'Main series' : cur.series_id} · ${cur.team_label || cur.team_name} · ${seasonLabel(cur.season)} · $${n(cur.cost_m).toFixed(3)}m${cur.failed_reason ? ` · failed: ${cur.failed_reason}` : cur.applied_season != null ? ' · applied' : ''}`
+      : '';
+    const problems = () => {
+      const msgs = [];
+      const season = where === 'main' || when === 'next' ? next : now;
+      if (where === 'main') {
+        if (d.future_contract && !(d.future_contract.academy_loan && d.future_contract.loan_owner === owner && cur))
+          msgs.push(`${name} already has a ${seasonLabel(next)} contract with ${teamLabel(d.future_contract.team)}.`);
+        // Game (apply_main_series_placements): a deal covering next season's start week makes the loan fail.
+        const c = d.contract;
+        // Exception (arrange_seat): the parent's own reserve contract is ended at the season change instead.
+        if (!d.future_contract && c && n(c.start_week) + n(c.length_weeks) > apNextStartWeek() && !(c.team === owner && c.role === 'reserve'))
+          msgs.push(`${name}'s current ${teamLabel(c.team)} contract runs into ${seasonLabel(next)}. The game would drop the loan at the season change.`);
+        if (host) {
+          const s = apMainSeatsNext(host);
+          if (s.used >= s.cap) msgs.push(`${teamLabel(host)} has no open ${seasonLabel(next)} race seat (${s.used}/${s.cap}).`);
+          if (apLoanLimit(owner, host, next, name)) msgs.push(`Loan limit reached: ${teamLabel(owner)} already has a ${seasonLabel(next)} loan at ${teamLabel(host)}.`);
+        }
+      } else {
+        const sx = series.find(x => x.key === ser);
+        if (sx && jteam) {
+          const s = apJuniorSeats(sx, jteam, season, name);
+          if (s.used >= s.cap) msgs.push(season > now ? `${jteam} already has ${s.used} of ${s.cap} ${seasonLabel(season)} seats placed.` : `${jteam} is full (${s.used}/${s.cap}).`);
+        }
+        const age = Number(d.age) + (season > now ? 1 : 0);
+        if (sx && ((Number.isFinite(sx.minAge) && age < sx.minAge) || (Number.isFinite(sx.maxAge) && age > sx.maxAge)))
+          msgs.push(`${sx.key} takes drivers aged ${sx.minAge}–${sx.maxAge}; ${name} will be ${age}. The game skips the placement without a refund.`);
+      }
+      return msgs;
+    };
+    const body = () => {
+      const sx = series.find(x => x.key === ser) || series[0],
+        season = where === 'main' || when === 'next' ? next : now;
+      const lf = host ? apLoanFee(host, d) : null;
+      const fee = feeVal ?? (where === 'main' ? (lf ? lf.fee : 0) : apJuniorDefaultFee(ser));
+      const hostLabel = h => {
+        const s = apMainSeatsNext(h);
+        return `${teamLabel(h)} · ${s.used}/${s.cap}${apLoanLimit(owner, h, next, name) ? ' · limit' : ''}`;
+      };
+      const jLabel = tm => {
+        const s = apJuniorSeats(sx, tm, season, name);
+        return `${tm} · ${s.used}/${s.cap}`;
+      };
+      return `${cur ? `<div class="ap-current">Current placement: <b>${esc(curText)}</b></div>` : ''}
+      <div class="ed-form" style="--cols:1">
+        ${edField('Placement', edChips('apwhere', ['junior', 'main'], [where], {labels: {junior: 'Junior series', main: 'Main series'}}))}
+        ${
+          where === 'junior'
+            ? edField('Season', edChips('apwhen', ['now', 'next'], [when], {labels: {now: `This season (${seasonLabel(now)})`, next: `Next season (${seasonLabel(next)})`}})) +
+              edField('Series', edChips('apser', series.map(x => x.key), [ser], {labels: Object.fromEntries(series.map(x => [x.key, x.key]))})) +
+              edField(season > now ? `Team (${seasonLabel(season)} seats placed)` : 'Team (seats used)', edChips('apjteam', sx?.teams || [], jteam ? [jteam] : [], {labels: Object.fromEntries((sx?.teams || []).map(x => [x, jLabel(x)]))}))
+            : edField(`Host team (${seasonLabel(next)} race seats used)`, edChips('aphost', hosts, host ? [host] : [], {labels: Object.fromEntries(hosts.map(h => [h, hostLabel(h)]))}))
+        }
+        <div class="ap-row">${edField('Fee ($m)', edStepper('apfee', fee, {min: 0, max: 50, step: 0.05, dp: 3, label: 'Fee'}))}<div class="ap-formula">${
+          where === 'main'
+            ? lf
+              ? `Game fee: 0.5 + 0.04 × prestige ${lf.pr.toFixed(1)} + 0.15 × max(0, overall ${lf.ov.toFixed(1)} − 65) = <b>${lf.fee.toFixed(3)}</b>`
+              : 'Pick a host to get the game fee.'
+            : 'Prefilled from the save’s own junior placements.'
+        }</div></div>
+      </div>
+      <div class="ap-pay">${
+        where === 'main'
+          ? `Paid now: <b>${esc(teamLabel(owner))}</b> pays the fee to <b>${host ? esc(teamLabel(host)) : 'the host'}</b> as Academy Loan Fee. ${esc(teamLabel(owner))} also pays the salary; the host contract is at $0.`
+          : `Paid now: <b>${esc(teamLabel(owner))}</b> pays the fee as Junior Seat Placement. ${when === 'now' ? `${esc(name)} takes the seat straight away.` : `${esc(name)} takes the seat at the season change.`}`
+      }</div>
+      <div class="ed-warn" data-ed-warn>${esc(problems().join(' '))}</div>`;
+    };
+    let rootRef = null;
+    const repaint = () => {
+      if (!rootRef) return;
+      rootRef.innerHTML = body();
+      wireAll(rootRef);
+    };
+    const on = (root, g, fn) => root.querySelectorAll(`[data-ed-chips="${g}"] [data-ed-chip]`).forEach(b => b.addEventListener('click', () => (fn(b.dataset.edChip), repaint())));
+    const wireAll = root => {
+      rootRef = root;
+      edWireSteppers(root, () => (feeVal = edStepValue(root, 'apfee')));
+      on(root, 'apwhere', v => ((where = v), (feeVal = null)));
+      on(root, 'apwhen', v => (when = v));
+      on(root, 'apser', v => ((ser = v), (jteam = ''), (feeVal = null)));
+      on(root, 'apjteam', v => (jteam = v));
+      on(root, 'aphost', v => ((host = v), (feeVal = null)));
+    };
+    openFormEditor({
+      eyebrow: 'Academy placement',
+      title: `${name} · ${teamLabel(owner)} academy`,
+      sub: '',
+      cls: 'ed-mid ap-dialog',
+      applyText: cur ? 'Replace placement' : 'Place driver',
+      render: () => `<div class="ap-body">${body()}</div>`,
+      wire: root => wireAll(root.querySelector('.ap-body') || root),
+      onApply: async root => {
+        const fee = Math.round(edStepValue(root, 'apfee') * 1000) / 1000;
+        if (where === 'junior' && !jteam) return (await showEditBlocked('Pick a team', 'Choose the junior team for the placement.'), false);
+        if (where === 'main' && !host) return (await showEditBlocked('Pick a host team', 'Choose the main series team.'), false);
+        const msgs = problems().filter(m => !/skips the placement/.test(m));
+        if (msgs.length) return (await showEditBlocked('Placement not possible', msgs.join('\n\n')), false);
+        return () => {
+          const ac = t.academy;
+          if (!ac.placements || typeof ac.placements !== 'object') ac.placements = {};
+          if (cur) apCancelPlacement(owner, name, true);
+          if (where === 'junior') {
+            const season = when === 'now' ? now : next;
+            ac.placements[name] = {series_id: ser, team_name: jteam, team_label: jteam, season, seat_type: 'paid', cost_m: fee, applied_season: when === 'now' ? now : null};
+            if (when === 'now') apSeatJuniorNow(ser, jteam, name);
+            apFinanceOneOff(owner, 'expense', 'Junior Seat Placement', fee);
+            return `Placed ${name} (${teamLabel(owner)} academy) at ${jteam}, ${ser}, ${when === 'now' ? 'this season, seated now' : `for ${seasonLabel(next)}`} ($${fee.toFixed(3)}m paid)`;
+          }
+          ac.placements[name] = {series_id: 'main', team_name: host, team_label: teamLabel(host), season: next, seat_type: 'senior', cost_m: fee, host_consent: true, affiliated: false, applied_season: null};
+          const start = apNextStartWeek(),
+            nowW = apCurrentWeek();
+          // Parent's reserve contract covering next season: ended at next season's start, as the game does.
+          // The loan then carries the reserve salary and the placement is marked reserve_assignment (arrange_seat).
+          const rc = d.contract;
+          let resSalary = null;
+          if (rc && rc.team === owner && rc.role === 'reserve' && n(rc.start_week) + n(rc.length_weeks) > start) {
+            const oldEnd = n(rc.start_week) + n(rc.length_weeks);
+            rc.length_weeks = start - n(rc.start_week);
+            resSalary = n(rc.salary_m);
+            ac.placements[name].reserve_assignment = true;
+            ac.placements[name].salary_m = resSalary;
+            for (const e of raw.contract_registry?.entries?.[name] || [])
+              if (e && e.team === owner && e.role === 'reserve' && e.status === 'active' && Number(e.end) === oldEnd) e.end = start;
+          }
+          d.future_contract = {team: host, length_weeks: 52, salary_m: resSalary ?? 0.0, start_week: start, role: 'main', status: 'equal', priority: 'equal', academy_loan: true, loan_owner: owner, salary_paid_by_owner: true, crb_filed_week: nowW};
+          const reg = raw.contract_registry;
+          if (reg && reg.entries && typeof reg.entries === 'object')
+            (reg.entries[name] ||= []).push({driver: name, team: host, role: 'main', kind: 'contract', start, end: start + 52, lodged_week: nowW, status: 'active', option_years: 0, deadline: null, case_id: null});
+          apFinanceOneOff(owner, 'expense', 'Academy Loan Fee', fee);
+          apFinanceOneOff(host, 'income', 'Academy Loan Fee', fee);
+          return `Loaned ${name} (${teamLabel(owner)} academy) to ${teamLabel(host)} for ${seasonLabel(next)}: race seat, $${fee.toFixed(3)}m paid to ${teamLabel(host)}`;
+        };
+      }
+    });
+    if (cur) {
+      const extra = document.querySelector('#gridEditDialog [data-grid-extra-actions]');
+      if (extra) {
+        extra.innerHTML = '<button type="button" class="project-edit-undo ap-cancel">Cancel placement</button>';
+        extra.querySelector('.ap-cancel').addEventListener('click', () => {
+          const before = MutationGuard.begin();
+          if (!before) return;
+          const summary = apCancelPlacement(owner, name, false);
+          if (MutationGuard.commit(summary, before)) {
+            document.getElementById('gridEditDialog')?.close();
+            ViewRegistry.refresh(false);
+            if (editSummary) editSummary.textContent = summary;
+            statusEl.textContent = summary;
+          }
+        });
+      }
+    }
+  }
+  // This-season junior seat, written as the game's _apply_arranged_seats would (it never does this mid-season).
+  function apSeatJuniorNow(seriesKey, team, name) {
+    const jf = state.raw?.junior_formula;
+    if (!jf?.series) return;
+    for (const sr of Object.values(jf.series)) {
+      if (!sr) continue;
+      for (const [tm, list] of Object.entries(sr.team_drivers || {})) if (Array.isArray(list) && list.includes(name)) sr.team_drivers[tm] = list.filter(x => x !== name);
+      if (sr.assignments && name in sr.assignments) delete sr.assignments[name];
+      if (sr.seat_types && name in sr.seat_types) delete sr.seat_types[name];
+    }
+    const sr = jf.series[seriesKey];
+    (sr.team_drivers ||= {})[team] ||= [];
+    sr.team_drivers[team].push(name);
+    (sr.assignments ||= {})[name] = team;
+    (sr.seat_types ||= {})[name] = 'paid';
+    if (!sr.driver_points || !(name in sr.driver_points)) (sr.driver_points ||= {})[name] = 0;
+    if (!sr.driver_stats || !(name in sr.driver_stats)) (sr.driver_stats ||= {})[name] = {races: 0, wins: 0, podiums: 0, dnfs: 0};
+  }
+  // Removes the placement. An unapplied loan also loses its host contract (registry entry void) and is refunded,
+  // host to parent, as "Academy Loan Refund" (the game refunds failed and recalled loans). Junior seat fees: no refund path in the game.
+  function apCancelPlacement(owner, name, quiet) {
+    const t = state.teams?.[owner],
+      p = t?.academy?.placements?.[name],
+      d = edDriverByName(name);
+    if (!p) return '';
+    let refund = 0;
+    if (p.series_id === 'main' && p.applied_season == null && !p.failed_reason) {
+      if (d?.future_contract?.academy_loan && d.future_contract.loan_owner === owner) {
+        const host = d.future_contract.team,
+          start = Number(d.future_contract.start_week);
+        d.future_contract = null;
+        for (const e of state.raw?.contract_registry?.entries?.[name] || [])
+          if (e && e.team === host && e.role === 'main' && e.status === 'active' && Number(e.start) === start) e.status = 'void';
+      }
+      refund = n(p.cost_m);
+      if (refund > 0 && state.raw?.teams?.[p.team_name]) {
+        apFinanceOneOff(p.team_name, 'expense', 'Academy Loan Refund', refund);
+        apFinanceOneOff(owner, 'income', 'Academy Loan Refund', refund);
+      }
+    }
+    delete t.academy.placements[name];
+    if (quiet) return '';
+    return `Cancelled ${name}'s placement at ${p.team_label || p.team_name} (${p.series_id === 'main' ? 'main series' : p.series_id})${refund > 0 ? `; $${refund.toFixed(3)}m refunded by ${teamLabel(p.team_name)}` : ''}`;
+  }
   async function removeFromAcademy(name, team) {
     const t = state?.teams?.[team];
     if (!t?.academy) return;
@@ -20595,7 +21264,7 @@ ${dealHtml}</div>`;
           .join('');
         body = `<div class="ed-list"><table><thead><tr><th></th><th>Team</th><th>Nationality</th><th>Leave event</th></tr></thead><tbody>${rows}</tbody></table></div>
         <div class="ed-form" style="--cols:4">
-          ${edField('Chance per season change (%)', edStepper('chance', 25, {min: 0, max: 100, step: 5, dp: 0, label: 'Chance'}))}
+          ${edField('Chance per season (%)', edStepper('chance', 25, {min: 0, max: 100, step: 5, dp: 0, label: 'Chance'}))}
           ${evWinHtml(f.win || {...evWinState(null, season), mode: 'from'}, false)}
         </div>`;
       } else if (BUY.includes(f.type)) {
@@ -21124,6 +21793,30 @@ ${dealHtml}</div>`;
         .join('')}</div></div>
       <div class="ed-note ed-note-left" data-ed-tpbgnote>${esc(TP_BG[tpSt.bg]?.description || '')}</div>`
       : '';
+    // Team profile (game 0.99.7): AI priorities stored as teams[x].team_profile; the player's team is always treated as none.
+    const PROF = [
+      ['none', 'None', 'Standard AI priorities.'],
+      ['academy_led', 'Academy led', 'Favours young drivers and its own graduates in close signings. Prioritises academy loans, reserve practice, the driver centre and the wind tunnel.'],
+      ['powerhouse', 'Powerhouse', 'Invests in its engine plant and focuses preseason testing on engine mapping.'],
+      ['technical', 'Technical', 'Invests in the wind tunnel and CFD, runs aero correlation tests and picks aggressive or experimental chassis designs more often.'],
+      ['privateer', 'Privateer', 'More open to customer chassis, customer engines and customer parts.'],
+      ['prestigious', 'Prestigious', 'Gives proven winners and champions an edge in close signings and is less keen on unproven drivers.'],
+      ['meritocratic', 'Meritocratic', 'Prefers equal driver status and never uses team orders.'],
+      ['underdog', 'Underdog', "Favours pay drivers when the shortlist is close, invests in hospitality and takes a sponsor that's ready rather than holding out for bonuses."]
+    ];
+    const profRaw = state.raw?.teams?.[name],
+      hasProf = !!profRaw && Object.prototype.hasOwnProperty.call(profRaw, 'team_profile'),
+      prof0 = hasProf ? String(profRaw.team_profile ?? 'none') : 'none',
+      profSt = {v: prof0},
+      profList = PROF.some(x => x[0] === prof0) ? PROF : [...PROF, [prof0, humanToken(prof0), '']],
+      profIsPlayer = state.raw?.player_team === name,
+      profNote = k => (profList.find(x => x[0] === k)?.[2] || '') + (profIsPlayer && k !== 'none' ? ' Your own team is always treated as None.' : '');
+    const profRow = hasProf
+      ? `<tr><th scope="row">Team profile</th><td colspan="2"><select data-ed-select="team_profile" style="width:100%">${profList
+          .map(([k, l]) => `<option value="${esc(k)}" ${k === prof0 ? 'selected' : ''}>${esc(l.toUpperCase())}</option>`)
+          .join('')}</select></td></tr>
+        <tr><td colspan="3"><div class="ed-note ed-note-left" data-ed-profnote style="margin:0">${esc(profNote(prof0))}</div></td></tr>`
+      : '';
     openFormEditor({
       eyebrow: 'Team',
       title: teamLabel(name),
@@ -21134,6 +21827,7 @@ ${dealHtml}</div>`;
         <tr><th scope="row">Prestige</th><td>${edStepper('prestige', pr0, {min: 0, max: 100, step: 1, dp: 0, label: 'Prestige'})}</td><td></td></tr>
         <tr><th scope="row">Balance ($M)</th><td>${edStepper('balance', bal0, {step: 1, dp: 0, label: 'Balance'})}</td><td></td></tr>
         ${hasPz ? `<tr><th scope="row">Prize money ($M)</th><td>${edStepper('prize', pz0, {min: 0, max: 9999, step: 1, dp: 0, label: 'Prize money'})}</td><td class="ed-maxcol">/ season</td></tr>` : ''}
+        ${profRow}
         ${rgbRow('main', 'Primary colour', t.color_rgb)}${rgbRow('second', 'Secondary colour', t.secondary_color_rgb)}${rgbRow('text', 'Text colour', t.text_color_rgb)}
       </tbody></table>
       ${entHtml}
@@ -21143,6 +21837,11 @@ ${dealHtml}</div>`;
       <div class="ed-note">${minDc ? `The driver centre can't go below ${minDc} while ${edAcademyUsed(t)} academy driver${edAcademyUsed(t) === 1 ? '' : 's'} use its slots (slots = level − 1).` : ''}${build ? ' The facility under construction is locked.' : ''}</div>`,
       wire: body => {
         edWireSteppers(body);
+        body.querySelector('[data-ed-select="team_profile"]')?.addEventListener('change', e => {
+          profSt.v = e.target.value;
+          const nt = body.querySelector('[data-ed-profnote]');
+          if (nt) nt.textContent = profNote(profSt.v);
+        });
         body.querySelectorAll('[data-ed-tpbg]').forEach(b =>
           b.addEventListener('click', () => {
             tpSt.bg = b.dataset.edTpbg;
@@ -21264,6 +21963,7 @@ ${dealHtml}</div>`;
           if (tpSt.bg !== String(tpRec.background || '')) tpCh.background = tpSt.bg;
         }
         const tpC = Object.keys(tpCh).length > 0;
+        const profC = hasProf && profSt.v !== prof0;
         const applyPick = () => {
           if (!useChanged) return;
           if (usePick) TEAM_COLOUR_PICK[name] = usePick;
@@ -21272,7 +21972,7 @@ ${dealHtml}</div>`;
             localStorage.setItem('tpTeamColourPick', JSON.stringify(TEAM_COLOUR_PICK));
           } catch (e) {}
         };
-        if (!prC && !balC && !nameC && !Object.keys(newCols).length && !hq.length && !entNowC && !entNextC && !tfC && !pzC && !tpC) {
+        if (!prC && !balC && !nameC && !Object.keys(newCols).length && !hq.length && !entNowC && !entNextC && !tfC && !pzC && !tpC && !profC) {
           if (useChanged) {
             applyPick();
             ViewRegistry.refresh(true);
@@ -21284,6 +21984,10 @@ ${dealHtml}</div>`;
           applyPick();
           const tr = state.raw.teams[name],
             parts = [];
+          if (profC) {
+            parts.push(`team profile ${humanToken(prof0)} → ${humanToken(profSt.v)}`);
+            tr.team_profile = profSt.v;
+          }
           if (nameC) {
             parts.push(`name ${t.name || name} → ${nm}`);
             tr.name = nm;
@@ -21647,7 +22351,7 @@ ${dealHtml}</div>`;
           ${edField('New team name', `<input type="text" data-ed-bname maxlength="40" autocomplete="off" value="${esc(ev.new_name || '')}">`)}
           ${edField('Type', `<div class="ed-chips" data-bo-types>${TYPES.map(([k, l]) => `<button type="button" class="ed-chip ${k === st.type ? 'on' : ''}" data-bo-type="${k}">${esc(l)}</button>`).join('')}</div>`)}
           ${edField('First season', `<div class="ed-bo-inline">${edStepper('bseason', Math.round(n(ev.first_season, 1)), {min: 1, max: 99, label: 'First season'})}<span class="ed-bo-year" data-bo-year>${esc(ttSeason(ev.first_season))}</span></div>`)}
-          ${edField('Chance per season change (%)', edStepper('chance', Math.round(n(ev.chance) * 100), {min: 0, max: 100, step: 5, label: 'Chance'}))}
+          ${edField('Chance per season (%)', edStepper('chance', Math.round(n(ev.chance) * 100), {min: 0, max: 100, step: 5, label: 'Chance'}))}
           <div data-bo-for="rebrand factory">${edField('Stake (%)', edStepper('bpct', Math.round(n(ev.percent, 51)), {min: 1, max: 99, label: 'Stake'}))}</div>
           ${edField(
             'New nationality',
@@ -21858,7 +22562,7 @@ ${dealHtml}</div>`;
       h += edField('Supplier', lab(ev.supplier)) + evWinHtml(evWinState(ev, Number(raw.season_no) || 1), false, 'ed-spw4');
     if (t === 'team_join')
       h +=
-        evWinHtml(evWinState(ev, Number(raw.season_no) || 1), false, 'ed-spw4') +
+        evWinHtml(evWinState(ev, Number(raw.season_no) || 1), false, 'ed-spw6') +
         edField(
           'Announced seasons ahead',
           edStepper('wann', Math.round(n(ev.announce_seasons, 0)), {min: 0, max: 10, step: 1, dp: 0, label: 'Announced seasons ahead'})
@@ -21975,7 +22679,7 @@ ${dealHtml}</div>`;
       ${edField('Drastic up to roll', '<span class="eng-fixed">100</span>')}
       ${hasPw ? edField('Guaranteed change at engine power', edStepper('eng_power', Number(ev.guaranteed_power_threshold), {min: 0, max: 100, step: 1, dp: 0, label: 'Guaranteed power threshold'})) : ''}
       <div class="eng-preview" aria-label="Chance of each result"></div></div>`
-          : `<div class="ed-form${EV_WIN.includes(ev.type) ? '' : ' ed-center'}" style="--cols:${EV_WIN.includes(ev.type) ? 6 : 1}">${ev.type === 'nationality_remap' ? '' : edField('Chance per season change (%)', edStepper('chance', Math.round(n(ev.chance, ev.type === 'engine_downgrade' ? 1 : 0) * 100), {min: 0, max: 100, step: 5, dp: 0, label: 'Chance'}))}${kind === 'buyout' ? '' : evExtraFields(ev, raw)}</div>`,
+          : `<div class="ed-form${EV_WIN.includes(ev.type) ? '' : ' ed-center'}${ev.type === 'team_join' ? ' ev-join' : ''}" style="--cols:${EV_WIN.includes(ev.type) ? 6 : 1}">${ev.type === 'nationality_remap' ? '' : edField('Chance per season (%)', edStepper('chance', Math.round(n(ev.chance, ev.type === 'engine_downgrade' ? 1 : 0) * 100), {min: 0, max: 100, step: 5, dp: 0, label: 'Chance'}))}${kind === 'buyout' ? '' : evExtraFields(ev, raw)}</div>`,
       wire: root => {
         if (isEng) {
           // bands are cumulative upper bounds, so they stay in ascending order
@@ -24478,8 +25182,15 @@ ${dealHtml}</div>`;
       if (!stillActive) delete negotiations.candidate_deadlines[candidateKey];
     }
 
+    // Academy loan: cancel the placement too (host contract, registry void, fee refunded), as cancelling the placement does.
+    let loanNote = '';
+    if (kind === 'driver' && future?.academy_loan && future?.loan_owner && state.teams?.[future.loan_owner]?.academy?.placements?.[person.name]) {
+      const fee = n(state.teams[future.loan_owner].academy.placements[person.name].cost_m);
+      apCancelPlacement(future.loan_owner, person.name, true);
+      loanNote = ` and ${teamLabel(future.loan_owner)}'s academy loan${fee > 0 ? ` ($${fee.toFixed(3)}m refunded)` : ''}`;
+    }
     editorSet(person, 'future_contract', null);
-    if (!commitEditorMutation(`Cancelled ${person.name || kind}'s future ${kind} contract`, before))
+    if (!commitEditorMutation(`Cancelled ${person.name || kind}'s future ${kind} contract${loanNote}`, before))
       return {ok: false, removedRecords: 0, team: null};
     return {ok: true, removedRecords, team: future?.team || null};
   }
@@ -24490,9 +25201,13 @@ ${dealHtml}</div>`;
     const currentTeam = person?.contract?.team ? teamLabel(person.contract.team) : 'current team';
     const futureTeam = fc?.team ? teamLabel(fc.team) : 'future team';
     const noun = kind === 'staff' ? 'staff contract' : 'driver contract';
+    const loan =
+      kind === 'driver' && fc.academy_loan && fc.loan_owner
+        ? `\n\nThis is a ${teamLabel(fc.loan_owner)} academy loan. The placement is cancelled too and ${futureTeam} refunds the fee.`
+        : '';
     return askConfirmation({
       title: 'Cancel future contract',
-      message: `Cancel ${person.name}'s future ${noun} with ${futureTeam}?\n\nThe current ${currentTeam} contract will remain unchanged. Resolved negotiation records for this future signing will also be cleared so ${person.name} becomes available for next season.`,
+      message: `Cancel ${person.name}'s future ${noun} with ${futureTeam}?${loan}\n\nThe current ${currentTeam} contract will remain unchanged. Resolved negotiation records for this future signing will also be cleared so ${person.name} becomes available for next season.`,
       confirmText: 'Cancel future contract',
       danger: true
     });
@@ -26034,7 +26749,7 @@ ${dealHtml}</div>`;
         <td>${esc(r.currentTier)}</td>
         <td>${esc(teamLabel(r.currentTeam))}</td>
         <td class="${r.placement ? '' : 'academy-placement-none'}">${esc(r.futurePlacement)}</td>
-        <td><button type="button" class="supplier-edit-btn" data-academy-remove="${esc(r.name)}" data-academy-team="${esc(r.team)}">Remove</button></td>
+        <td class="academy-btns"><button type="button" class="supplier-edit-btn" data-academy-place="${esc(r.name)}" data-academy-team="${esc(r.team)}">${r.placement ? 'Placement' : 'Place'}</button><button type="button" class="supplier-edit-btn" data-academy-remove="${esc(r.name)}" data-academy-team="${esc(r.team)}">Remove</button></td>
       </tr>`;
         })
         .join('');
@@ -26044,6 +26759,9 @@ ${dealHtml}</div>`;
       <tbody>${tableRows || '<tr><td colspan="14" class="empty">No academy contracts found.</td></tr>'}</tbody>
     </table></div>`;
       juniorTeamSeatGrid.querySelector('[data-academy-add]')?.addEventListener('click', openAcademyAdd);
+      juniorTeamSeatGrid
+        .querySelectorAll('[data-academy-place]')
+        .forEach(b => b.addEventListener('click', () => openAcademyPlacement(b.dataset.academyPlace, b.dataset.academyTeam)));
       juniorTeamSeatGrid
         .querySelectorAll('[data-academy-remove]')
         .forEach(b => b.addEventListener('click', () => removeFromAcademy(b.dataset.academyRemove, b.dataset.academyTeam)));
@@ -27141,7 +27859,8 @@ ${dealHtml}</div>`;
       return Number.isFinite(c) ? `Baseline +${(c * 100).toFixed(1)}%` : '';
     }
     if (key === 'engine_plant') {
-      const g = t?.engine_project?.gains || {},
+      // 0.99.7: engine_project is a frozen leftover, so its gains are not shown.
+      const g = {},
         p = hqNumber(g?.power?.plant_multiplier),
         w = hqNumber(g?.weight?.plant_multiplier);
       if (!Number.isFinite(p)) return '';
@@ -27540,8 +28259,10 @@ ${dealHtml}</div>`;
     // Next year's engine project: the supplier's own project (a works team, or an outside supplier), and the
     // new-build design project when the save has one.
     const sup = t.engine_contract?.supplier;
-    const next = state.raw.teams?.[sup]?.engine_project || state.raw.engine_manager?.external?.[sup]?.engine_project || null;
-    const ptProject = Object.values(pt?.projects || {}).find(pr => pr.kind === 'engine' && pr.team === sup) || null;
+    // 0.99.7: only formula_powertrain.projects for next season; old engine_project fields are leftovers.
+    const next = null;
+    const nextSeason = (Number(state.raw.season_no) || 0) + 1;
+    const ptProject = Object.values(pt?.projects || {}).find(pr => pr?.kind === 'engine' && pr.team === sup && Number(pr.target_season) === nextSeason) || null;
     return {
       name,
       t,
@@ -27844,9 +28565,8 @@ ${dealHtml}</div>`;
     // Designs no team or offer uses (older revisions, such as each step of an in-game edit) are rebuilt too but listed as one line.
     const unused = rep.engines.filter(r => !r.users.length).length;
     let rows = rep.engines.filter(r => r.users.length).map(r => specRow(r.name || r.rid.slice(-6), r.users.join(', '), r.before, r.after)).join('');
-    rows += rep.projects.filter(x => x.before && x.after).map(x => specRow(x.name || x.pid, 'Running project', x.before, x.after)).join('');
+    rows += rep.projects.filter(x => x.before && x.after).map(x => specRow(x.name || x.pid, 'Next-season project', x.before, x.after)).join('');
     // Next season only with no next-season design yet: show the change the rating targets follow (this year's published engine as the baseline).
-    if (nextOnly && rep.pub) rows += specRow('Next-year rating baseline', "measured on this year's published engine", rep.pub.before, rep.pub.after);
     const gbs = rep.gearboxes
       .map(
         g => `<tr><td class="rd-name">${esc(g.name || g.gid.slice(-6))}<small>${esc(g.owner || '')}</small></td>${cell(g.before.torque_capacity_nm, g.after.torque_capacity_nm)}${cell(g.before.shift_time_ms, g.after.shift_time_ms, 1, true)}${cell(g.before.mass_kg, g.after.mass_kg, 1, true)}</tr>`
@@ -27872,7 +28592,7 @@ ${dealHtml}</div>`;
     const none = nextOnly && !rep.engines.length && !rep.projects.length ? '<div class="rd-note">No next-season engine design exists yet. The game builds next year\'s engine from these inputs at the season change.</div>' : '';
     return `${warn}${none}${rows ? `<table><thead><tr><th>Engine design</th><th>Peak hp</th><th>Usable hp</th><th>Torque Nm</th><th>Rev limit</th><th>Mass kg</th><th>Reliab.</th><th>Effic.</th><th>Cooling</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
       ${gbs ? `<h5>Gearboxes sized to these engines</h5><table><thead><tr><th>Gearbox</th><th>Capacity Nm</th><th>Shift ms</th><th>Mass kg</th></tr></thead><tbody>${gbs}</tbody></table>` : ''}
-      ${rep.noChange ? '<div class="rd-note">Current values. Pick a new layout, cylinder count, aspiration, size, delivery or priority, or change power, mass, reliability or efficiency (1 power point = 4 hp).</div>' : `<div class="rd-note">${nextOnly ? 'Next-year rating targets' : 'Ratings'}: power ${sg(r.power)} · reliability ${sg(r.reliability)} · efficiency ${sg(r.efficiency)} · mass ${sg(r.mass)} kg${nextOnly ? '' : ` across ${r.records} units and contracts`}${thisOnly ? ". Next year's engine and rating targets are not changed" : ''}${rep.projects.length ? ` · ${rep.projects.length} running project${rep.projects.length > 1 ? 's' : ''} updated` : ''}</div>`}
+      ${rep.noChange ? '<div class="rd-note">Current values. Pick a new layout, cylinder count, aspiration, size, delivery or priority, or change power, mass, reliability or efficiency (1 power point = 4 hp).</div>' : `<div class="rd-note">${nextOnly ? `${rep.projects.length} next-season project${rep.projects.length === 1 ? '' : 's'} updated (the game builds next year's engine from it)` : `Ratings: power ${sg(r.power)} · reliability ${sg(r.reliability)} · efficiency ${sg(r.efficiency)} · mass ${sg(r.mass)} kg across ${r.records} units and contracts${thisOnly ? ". Next year's engine is not changed" : ''}${rep.projects.length ? ` · ${rep.projects.length} next-season project${rep.projects.length > 1 ? 's' : ''} updated` : ''}`}</div>`}
       ${unused && !rep.noChange ? `<div class="rd-note">Also rebuilt: ${unused} unused older design${unused > 1 ? 's' : ''} of this maker (not used by any team).</div>` : ''}
       ${rep.notes.length ? `<div class="rd-note">${rep.notes.map(esc).join('<br>')}</div>` : ''}`;
   }
@@ -27957,14 +28677,13 @@ ${dealHtml}</div>`;
       return tags.join(', ') + ((r.season || 0) > state.raw.season_no ? ' · next season' : '');
     };
     let rows = rep.engines.filter(r => r.users.length).map(r => specRow(r.name || r.rid.slice(-6), whoUses(r), r.before, r.after)).join('');
-    rows += rep.projects.map(x => specRow(x.name || x.pid, 'Running project', x.before, x.after)).join('');
-    if (nextOnly && rep.pub) rows += specRow('Next-year rating baseline', "measured on this year's published engine", rep.pub.before, rep.pub.after);
+    rows += rep.projects.map(x => specRow(x.name || x.pid, 'Next-season project', x.before, x.after)).join('');
     const gbs = rep.gearboxes.map(g => `<tr><td class="rd-name">${esc(g.name || g.gid.slice(-6))}<small>${esc(g.owner || '')}</small></td>${cell(g.before.torque_capacity_nm, g.after.torque_capacity_nm)}${cell(g.before.shift_time_ms, g.after.shift_time_ms, 1, true)}${cell(g.before.mass_kg, g.after.mass_kg, 1, true)}</tr>`).join('');
     const sg = (n, d = 1) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d);
     const tgt = rep.targets ? `<div class="rd-note">Next-year rating targets: power ${f(rep.targets.before.power, 1)} → ${f(rep.targets.after.power, 1)} · mass ${f(rep.targets.before.mass_kg, 1)} → ${f(rep.targets.after.mass_kg, 1)} kg</div>` : '';
     return `${rows ? `<table><thead><tr><th>Engine design</th><th>Peak hp</th><th>Usable hp</th><th>Torque Nm</th><th>Mass kg</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
       ${gbs ? `<h5>Gearboxes sized to these engines</h5><table><thead><tr><th>Gearbox</th><th>Capacity Nm</th><th>Shift ms</th><th>Mass kg</th></tr></thead><tbody>${gbs}</tbody></table>` : ''}
-      ${noChange ? `${nextOnly && rep.targets ? `<div class="rd-note">Next-year rating targets: power ${f(rep.targets.before.power, 1)} · mass ${f(rep.targets.before.mass_kg, 1)} kg</div>` : ''}<div class="rd-note">Current values. 1 power point = 4 hp; layout, size, rpm and curve shape stay the same.</div>` : nextOnly ? tgt : `<div class="rd-note">Ratings: power ${sg(rep.dPower)} · mass ${sg(rep.dMass)} kg across ${rep.units} units and contracts, plus the supplier's current${thisOnly ? " ratings. Next year's engine and rating targets are not changed." : ' and next-year ratings.'}</div>`}
+      ${noChange ? `<div class="rd-note">Current values. 1 power point = 4 hp; layout, size, rpm and curve shape stay the same.</div>` : nextOnly ? tgt : `<div class="rd-note">Ratings: power ${sg(rep.dPower)} · mass ${sg(rep.dMass)} kg across ${rep.units} units and contracts, plus the supplier's current${thisOnly ? " ratings. Next year's engine and rating targets are not changed." : ' and next-year ratings.'}</div>`}
       ${unused ? `<div class="rd-note">Also adjusted: ${unused} unused older design${unused > 1 ? 's' : ''} of this maker (not used by any team).</div>` : ''}`;
   }
   function openEngineAdjust(maker) {
@@ -28019,7 +28738,7 @@ ${dealHtml}</div>`;
           registerEngineTokens(maker, pkgOld);
           const what = [dp ? `power ${dp > 0 ? '+' : '−'}${Math.abs(dp)} (${dp > 0 ? '+' : '−'}${Math.abs(dp * 4)} hp)` : '', dm ? `mass ${dm > 0 ? '+' : '−'}${Math.abs(dm)} kg` : ''].filter(Boolean).join(', ');
           return nextOnly
-            ? `Adjusted ${maker} engines for next season (${what}): ${rep.engines.length} designs, ${rep.projects.length} running projects, next-year rating targets.`
+            ? `Adjusted ${maker} engines for next season (${what}): ${rep.engines.length} designs, ${rep.projects.length} running projects.`
             : `Adjusted ${maker} engines${thisOnly ? ' for this season' : ''} (${what}): ${rep.engines.length} designs, ${rep.gearboxes.length} gearboxes, ${rep.units} units and contracts.`;
         };
       }
@@ -28137,7 +28856,7 @@ ${dealHtml}</div>`;
             de ? `efficiency ${de > 0 ? '+' : '−'}${Math.abs(de)}` : ''
           ].filter(Boolean).join(', ');
           return nextOnly
-            ? `Redesigned ${maker} engines for next season (${what}): ${rep.engines.length} designs, ${rep.projects.length} running projects, next-year rating targets adjusted.`
+            ? `Redesigned ${maker} engines for next season (${what}): ${rep.engines.length} designs, ${rep.projects.length} running projects.`
             : `Redesigned ${maker} engines${thisOnly ? ' for this season' : ''} (${what}): ${rep.engines.length} designs, ${rep.gearboxes.length} gearboxes, ${rep.ratings.records} units and contracts adjusted.`;
         };
       }
@@ -28170,7 +28889,7 @@ ${dealHtml}</div>`;
     meta.textContent = `${names.length} teams · design in use by each team's engine units · click a team for the curve, units and gearbox`;
     const f = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v).toFixed(d) : '—');
     const THIS_KEYS = ['team', 'supplier', 'redesign', 'deal', 'layout', 'delivery', 'usable', 'power', 'torque', 'rpm', 'eff', 'mass', 'rel', 'cool', 'units'];
-    const NEXT_KEYS = ['team', 'supplier', 'redesign', 'deal', 'nexteng', 'nexthp', 'nexttarget', 'nextprog'];
+    const NEXT_KEYS = ['team', 'supplier', 'redesign', 'deal', 'nexteng', 'nexthp', 'nexttarget', 'nextweeks', 'nextprog'];
     const cols = [
       ['team', 'Team', e => teamLabel(e.name)],
       ['supplier', 'Supplier', e => e.contract.supplier || ''],
@@ -28187,12 +28906,13 @@ ${dealHtml}</div>`;
       ['rel', 'Reliab.', e => Number(e.design?.spec?.reliability_rating)],
       ['cool', 'Cooling', e => Number(e.design?.spec?.cooling_rating)],
       ['units', 'Units', e => e.items.length],
-      ['nexteng', 'Next engine', e => e.next?.engine_name_next || ''],
+      ['nexteng', 'Next engine', e => e.ptProject?.name || ''],
       ['nexthp', 'Next power', e => Number(e.ptProject?.derived?.peak_power_hp)],
-      ['nexttarget', 'Target rating', e => Number(e.next?.target_ratings?.power)],
-      ['nextprog', 'Progress', e => Number(e.next?.progress ?? e.ptProject?.progress)]
+      ['nexttarget', 'Focus', e => (e.ptProject?.upgrade ? humanToken(e.ptProject.upgrade) : '')],
+      ['nextweeks', 'Weeks', e => (e.ptProject && Number.isFinite(Number(e.ptProject.duration_weeks)) ? `${f(e.ptProject.elapsed_weeks)}/${f(e.ptProject.duration_weeks)}` : '')],
+      ['nextprog', 'Progress', e => Number(e.ptProject?.progress)]
     ].filter(c => (enginesView === 'next' ? NEXT_KEYS : THIS_KEYS).includes(c[0]));
-    const fmt = {usable: v => `${f(v)} hp`, power: v => `${f(v)} hp`, torque: v => `${f(v)} Nm`, rpm: v => f(v), eff: v => f(v, 1), mass: v => `${f(v, 1)} kg`, rel: v => f(v, 1), cool: v => f(v), units: v => String(v), nexthp: v => `${f(v)} hp`, nexttarget: v => f(v, 1), nextprog: v => `${f(v * 100)}%`};
+    const fmt = {usable: v => `${f(v)} hp`, power: v => `${f(v)} hp`, torque: v => `${f(v)} Nm`, rpm: v => f(v), eff: v => f(v, 1), mass: v => `${f(v, 1)} kg`, rel: v => f(v, 1), cool: v => f(v), units: v => String(v), nexthp: v => `${f(v)} hp`, nextprog: v => `${f(v * 100)}%`};
     let html = `<thead><tr>${cols
       .map(([k, label]) => {
         if (k === 'redesign') return '<th class="engine-redesign-cell"></th>';
@@ -28297,7 +29017,10 @@ ${dealHtml}</div>`;
         : []),
       ...(pp
         ? [
-            ['Design project', `${humanToken(pp.status || '')} · ${f((pp.progress || 0) * 100)}% · ${f(pp.duration_weeks)} weeks`],
+            ['Design project', `${humanToken(pp.status || '')} · ${f((pp.progress || 0) * 100)}% · ${f(pp.elapsed_weeks)}/${f(pp.duration_weeks)} weeks`],
+            ['Focus / scope', `${humanToken(pp.upgrade || '—')} / ${humanToken(pp.scope || '—')}`],
+            ['Funding / cost', `${humanToken(pp.funding || '—')} / ${Number.isFinite(Number(pp.cost_m)) ? '$' + Number(pp.cost_m).toFixed(2) + 'M' : '—'}`],
+            ['Finish', Number.isFinite(Number(pp.approval_week)) ? `W${pp.approval_week}` : '—'],
             ['Layout', engineLayoutLabel(pp.inputs)],
             ['Delivery / priority', `${humanToken(pp.inputs?.delivery || '')} / ${humanToken(pp.inputs?.priority || '')}`],
             ['Peak power', `${f(pp.derived?.peak_power_hp)} hp at ${f(pp.derived?.peak_power_rpm)} rpm`],
@@ -28447,10 +29170,10 @@ ${dealHtml}</div>`;
     const ex = supContractExemplar('engine', supplier);
     if (ex) return {...ex};
     const m = state?.raw?.engine_manager?.external?.[supplier] || {};
-    const pr = m?.engine_project?.projected_ratings || m?.engine_project?.target_ratings || {};
+    const pr = {};
     return {
       supplier,
-      engine: m?.engine_project?.engine_name_next || supplier,
+      engine: supplier,
       base_power_rating: Number.isFinite(finiteNumber(pr.power))
         ? Number(pr.power)
         : Number.isFinite(finiteNumber(m.base_power_rating))
@@ -28498,8 +29221,13 @@ ${dealHtml}</div>`;
       }
       if (sameType?.supplier === supplier) break;
     }
-    const pen = finiteNumber(sameType?.customer_penalty);
-    if (Number.isFinite(pen)) c.customer_penalty = pen;
+    // Bruno 2026-12-29: like the game's EngineManager.sign_contract, a new deal's penalty is set by contract type
+    // (ENGINE_CUSTOMER_PENALTY_HP 6, ENGINE_PARTNER_PENALTY_HP 2, works 0), never copied from another deal.
+    const PEN_HP = {customer: 6, partner: 2, works: 0};
+    if (type in PEN_HP) {
+      c.customer_penalty = PEN_HP[type] / 40;
+      c.customer_penalty_hp = PEN_HP[type];
+    }
     c.discount_pct = 0;
     if (type === 'partner') c.partner_bonus_level = 0;
     return c;
@@ -28708,7 +29436,99 @@ ${dealHtml}</div>`;
       if (Number.isFinite(ms)) u.mass_kg = ms;
       cnt++;
     }
+    moveEnginesToMakerDesign(t, supplier, c, items.filter(u => u.powertrain_revision_id));
     return cnt;
+  }
+  // Game 0.99.7: an engine unit must be built from its supplier's own design ("Powertrain record references the
+  // wrong engine revision" otherwise). Point the units and their engine:<team>:<id> bindings at the new maker's
+  // published design, take its ratings and name, and add the engine/gearbox pairings the game checks.
+  function moveEnginesToMakerDesign(t, supplier, c, items) {
+    const pt = state?.raw?.formula_powertrain,
+      D = pt?.designs;
+    if (!D || !items.length) return;
+    const team = Object.keys(state.raw.teams || {}).find(n => state.raw.teams[n] === t);
+    const pubId = pt.bindings?.[`published:engine:${supplier}`];
+    const pd = pubId && D[pubId];
+    if (!pd || pd.kind !== 'engine') return;
+    const ED = EngineDesigner;
+    // Penalty from the team's own contract: customer_penalty_hp (even 0), else legacy customer_penalty x 40,
+    // else by contract type: customer 6 / partner 2 / works 0 hp.
+    const penHp = (() => {
+      const h = finiteNumber(c?.customer_penalty_hp);
+      if (Number.isFinite(h)) return h;
+      const q = finiteNumber(c?.customer_penalty);
+      if (Number.isFinite(q)) return Math.round(q * 40 * 1000) / 1000;
+      // Neither field: same table as new deals (game sign_contract), never another team's value.
+      return {customer: 6, partner: 2, works: 0}[c?.type] ?? 0;
+    })();
+    // As the game's _bind_engine: a contract with a penalty gets a child revision of the published design with peak
+    // power lowered by the penalty and the torque curve scaled to match; no penalty = the published design itself.
+    let pub = pubId,
+      d = pd;
+    if (penHp > 0 && Number(pd.spec?.peak_power_hp) > penHp) {
+      const f = (pd.spec.peak_power_hp - penHp) / pd.spec.peak_power_hp;
+      const spec = JSON.parse(JSON.stringify(pd.spec));
+      spec.peak_power_hp = pd.spec.peak_power_hp - penHp;
+      if (Number.isFinite(Number(spec.peak_torque_nm))) spec.peak_torque_nm = pd.spec.peak_torque_nm * f;
+      if (Array.isArray(spec.torque_curve)) spec.torque_curve = pd.spec.torque_curve.map(([r, tq]) => [r, tq * f]);
+      const near = (a, b) => JSON.stringify(a, (k, v) => (typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v)) === JSON.stringify(b, (k, v) => (typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v));
+      const same = Object.entries(D).find(([, x]) => x?.kind === 'engine' && x.owner_id === supplier && x.parent_revision_id === pubId && near(x.spec, spec) && near(x.inputs, pd.inputs));
+      if (same) {
+        pub = same[0];
+        d = same[1];
+      } else {
+        const fpTmp = ED.contentFingerprint({kind: 'engine', owner_id: supplier, parent_revision_id: pubId, spec, inputs: pd.inputs, team});
+        pub = `engine:${String(ED.sha256(`${pubId}|${team}|${penHp}|${fpTmp}`)).slice(0, 24)}`;
+        const rec = ED.makeRevision('engine', pub, supplier, pd.inputs, spec, pubId, pd.season ?? null, pd.rules && Object.keys(pd.rules).length ? pd.rules : null, pd.quality && Object.keys(pd.quality).length ? pd.quality : null);
+        rec.name = pd.name;
+        D[pub] = rec;
+        d = rec;
+        const set = (h, k, t) => {
+          let m = SaveFormat.numSrc.get(h);
+          if (!m) SaveFormat.numSrc.set(h, (m = new Map()));
+          m.set(String(k), t);
+        };
+        ED.floatTokens(rec, set);
+      }
+    }
+    const sp = d.spec || {};
+    // A unit of the same maker elsewhere shows how the game labels it (engine field).
+    let ref = null;
+    for (const tm of Object.values(state.raw.teams || {}))
+      for (const u of Object.values(tm?.engine_parts?.items || {})) if (!items.includes(u) && u?.supplier === supplier && u.powertrain_revision_id) ref = ref || u;
+    const bp = finiteNumber(c?.base_power_rating),
+      hpRaw = finiteNumber(c?.customer_penalty_hp),
+      penRaw = finiteNumber(c?.customer_penalty),
+      // customer_penalty 0.15 / 0.05 / 0 = 6 / 2 / 0 hp (the game's customer_penalty_hp).
+      hp = Number.isFinite(hpRaw) ? hpRaw : Number.isFinite(penRaw) ? Math.round(penRaw * 40 * 1000) / 1000 : 0;
+    for (const u of items) {
+      const old = u.powertrain_revision_id;
+      u.powertrain_revision_id = pub;
+      u.name = d.name || u.name;
+      if ('engine' in u) u.engine = ref && 'engine' in ref ? ref.engine : d.name || supplier;
+      if (Number.isFinite(finiteNumber(sp.reliability_rating))) u.reliability_rating = sp.reliability_rating;
+      if (Number.isFinite(finiteNumber(sp.fuel_efficiency))) {
+        u.fuel_efficiency = sp.fuel_efficiency;
+        u.efficiency_rating = Math.round(sp.fuel_efficiency);
+      }
+      if (Number.isFinite(finiteNumber(sp.cooling_rating))) u.cooling_rating = sp.cooling_rating;
+      if (Number.isFinite(finiteNumber(sp.mass_kg))) u.mass_kg = sp.mass_kg;
+      // 0.99.7 units: power = contract base minus the customer penalty (hp / 4 rating points).
+      if (u.power_precision_version === 2 && Number.isFinite(bp)) u.power_rating = bp - penHp / 4;
+      const bk = `engine:${team}:${u.id}`;
+      if (pt.bindings && team && pt.bindings[bk] === old) pt.bindings[bk] = pub;
+    }
+    pt.integration_packages = pt.integration_packages || {};
+    const gbs = [...new Set(Object.values(t.supplier_parts?.items || {}).filter(i => i?.category === 'gearbox' && i.powertrain_revision_id && D[i.powertrain_revision_id]).map(i => i.powertrain_revision_id))];
+    for (const gid of gbs) {
+      const key = `${pub}|${gid}`;
+      if (pt.integration_packages[key]) continue;
+      const pk = ED.toPrimitive(ED.integrationForRecords(d, D[gid], D));
+      pt.integration_packages[key] = pk;
+      let m = SaveFormat.numSrc.get(pk);
+      if (!m) SaveFormat.numSrc.set(pk, (m = new Map()));
+      for (const f of ['added_shift_ms', 'efficiency_loss_frac', 'torque_limit_nm']) if (typeof pk[f] === 'number') m.set(f, ED.pyFloat(pk[f]));
+    }
   }
   function relabelHeldToSupplier(t, k, supplier, c) {
     return k === 'engine' ? relabelEnginesToSupplier(t, supplier, c) : relabelPartsToSupplier(t, k, supplier);
@@ -28864,6 +29684,451 @@ ${dealHtml}</div>`;
     statusEl.textContent = `Draft: ${teamLabel(team)}'s ${seasonLabel((Number(state?.seasonNo) || 0) + 1)} ${label} contract with ${cand.name}. Review the terms on the right, then create it.`;
     renderSupplierContracts();
   }
+  /* Chassis supply (game 0.99.7): selling_chassis switch and chassis_supply_contracts per season (read-only, Release for
+     reservations). Deals are computed quotes signed in the game's Chassis Market; Save Lab never creates them. */
+  function chassisSupplyEnabled() {
+    return !!(state?.raw?.regulations?.chassis_supply || state?.raw?.formula_regulation_governance?.definition_snapshot?.chassis_supply);
+  }
+  function chassisSupplySeason() {
+    return (Number(state?.seasonNo) || 1) + (supplierContractsMode === 'next' ? 1 : 0);
+  }
+  function chassisRuleFor(season) {
+    const rg = state?.raw?.regulations?.chassis_supply || {},
+      cur = Number(state?.seasonNo) || 1,
+      key = season > cur && rg.upcoming ? rg.upcoming : rg.current || state?.raw?.formula_regulation_governance?.definition_snapshot?.chassis_supply?.default || 'own_design';
+    const o = (state?.raw?.formula_regulation_governance?.definition_snapshot?.chassis_supply?.options || []).find(x => x.key === key);
+    return {key, name: o?.name || humanToken(key)};
+  }
+  function chassisDeal(team, season) {
+    const t = supTeamObj(team),
+      d = t?.chassis_supply_contracts?.[String(season)];
+    return d && typeof d === 'object' ? d : null;
+  }
+  const CHASSIS_STATUS = {reserved: 'Reserved', secured: 'Secured', delivered: 'Delivered', cancelled: 'Cancelled'};
+  function chassisSlotCard(team) {
+    const t = supTeamObj(team),
+      season = chassisSupplySeason(),
+      d = chassisDeal(team, season),
+      sells = !!t?.selling_chassis,
+      selected = selectedSupplierSlot && selectedSupplierSlot.team === team && selectedSupplierSlot.k === 'chassis',
+      muted = supplierPartFilter !== 'all';
+    const live = d && d.status !== 'cancelled';
+    const color = contractTeamColor(live && d.supplier && state?.raw?.teams?.[d.supplier] ? d.supplier : team),
+      fg = contrastTextColor(color);
+    const name = live ? (d.supplier ? teamLabel(d.supplier) : d.name || 'Bought chassis') : 'Own design';
+    const meta = live
+      ? `${d.model === 'previous' ? 'Discounted' : d.model === 'current' ? 'Full grade' : humanToken(d.kind || '')} · ${CHASSIS_STATUS[d.status] || humanToken(d.status || '')}`
+      : sells
+        ? 'Sells chassis'
+        : d
+          ? 'Deal cancelled'
+          : 'Not selling';
+    if (!live) return `<button type="button" class="supplier-slot-card supplier-slot-empty chassis-slot-own ${selected ? 'selected' : ''} ${muted ? 'supplier-filter-muted' : ''}" data-chassis-slot data-supplier-team="${esc(team)}" style="--seat-color:${color};--seat-text:${fg}"><div class="supplier-slot-name">Own design</div>${sells || d ? `<div class="supplier-slot-meta">${[sells ? 'Supplies chassis' : '', d ? 'Deal cancelled' : ''].filter(Boolean).join(' · ')}</div>` : ''}</button>`;
+    return `<button type="button" class="supplier-slot-card filled-seat ${selected ? 'selected' : ''} ${muted ? 'supplier-filter-muted' : ''}" data-chassis-slot data-supplier-team="${esc(team)}" style="--seat-color:${color};--seat-text:${fg}"><div class="supplier-slot-name">${esc(name)}</div><div class="supplier-slot-meta">${esc(meta)}</div></button>`;
+  }
+  function chassisDealExtra(d) {
+    const parts = [];
+    const q = finiteNumber(d.quantity), sp = finiteNumber(d.spare_tubs);
+    if (Number.isFinite(q)) parts.push(`${q} cars${Number.isFinite(sp) && sp > 0 ? ` + ${sp} spare tub${sp === 1 ? '' : 's'}` : ''}`);
+    const l = finiteNumber(d.lap_s), o = finiteNumber(d.own_lap_s);
+    if (Number.isFinite(l) && Number.isFinite(o) && l > 0 && o > 0) {
+      const g = o - l;
+      parts.push(`<span style="color:${g > 0 ? 'var(--good, #2ecc71)' : g < 0 ? 'var(--bad, #ff5a5a)' : 'inherit'}">${g >= 0 ? '+' : '−'}${Math.abs(g).toFixed(3)} s a lap vs own car</span>`);
+    }
+    return parts.length ? `<div class="chassis-deal-m">${parts.join(' · ')}</div>` : '';
+  }
+  function chassisBuyersHtml(team) {
+    const teams = state?.raw?.teams || {};
+    const rows = [];
+    Object.entries(teams).forEach(([bt, T]) => {
+      if (bt === team) return;
+      Object.entries(T?.chassis_supply_contracts || {}).forEach(([sn, d]) => {
+        if (d && typeof d === 'object' && (d.supplier === team || d.manufacturer_id === team)) rows.push([Number(sn), bt, d]);
+      });
+    });
+    if (!rows.length) return '';
+    rows.sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]));
+    return `<div class="chassis-sub">Sold to</div>${rows
+      .map(([sn, bt, d]) => `<div class="chassis-deal${d.status === 'cancelled' ? ' off' : ''}"><div class="chassis-deal-h"><b>${esc(seasonLabel(sn))} · ${esc(teamLabel(bt))}</b><span>${esc(CHASSIS_STATUS[d.status] || humanToken(d.status || '—'))}</span></div><div class="chassis-deal-m">${esc([d.name || '', d.model === 'previous' ? 'Discounted' : d.model === 'current' ? 'Full grade' : d.model || ''].filter(Boolean).join(' · '))}</div></div>`)
+      .join('')}`;
+  }
+  const CHASSIS_LIVE = new Set(['reserved', 'secured', 'delivered']);
+  let chassisBuyDraft = null,
+    chassisBuyOpen = null, // team whose Buy chassis section is expanded
+    chassisBuyEdit = null; // {team, sn} of the next-season deal being edited
+  function chassisLiveDeal(teamName, season) {
+    const d = state?.raw?.teams?.[teamName]?.chassis_supply_contracts?.[String(season)];
+    return d && typeof d === 'object' && CHASSIS_LIVE.has(d.status) ? d : null;
+  }
+  function chassisSoldTo(seller, season) {
+    return Object.entries(state?.raw?.teams || {})
+      .filter(([bt]) => bt !== seller)
+      .map(([bt, T]) => [bt, T?.chassis_supply_contracts?.[String(season)]])
+      .filter(([, d]) => d && typeof d === 'object' && CHASSIS_LIVE.has(d.status) && (d.supplier === seller || d.manufacturer_id === seller));
+  }
+  // Any game-written deal in the save gives the part build costs (same for every seller), markup and spare tubs.
+  function chassisPriceTemplate() {
+    for (const T of Object.values(state?.raw?.teams || {}))
+      for (const d of Object.values(T?.chassis_supply_contracts || {})) {
+        const bc = d?.build_costs, pr = d?.prices;
+        if (!bc || typeof bc !== 'object' || !pr || !Number(bc.chassis) || !Number(pr.chassis)) continue;
+        // Skip deals with parts under 0.001M a car (values typed in the wrong unit), so they don't seed new deals.
+        const sum = o => Object.values(o).reduce((a, b) => a + (Number(b) || 0), 0);
+        if (sum(bc) < 0.001 || sum(pr) < 0.001) continue;
+        const grade = d.model === 'previous' ? 0.5 : 1;
+        return {build_costs: bc, markup: Number(pr.chassis) / Number(bc.chassis) / grade, spare_tubs: Number.isFinite(finiteNumber(d.spare_tubs)) ? Number(d.spare_tubs) : 1, licence_full: Number(d.licence_m) / grade, from: d};
+      }
+    return null;
+  }
+  function chassisSellerDesign(seller, season) {
+    const T = state?.raw?.teams?.[seller],
+      yr = seasonYear(season);
+    const own = (T?.chassis_designs || []).filter(x => x && Number(x.year) === yr && !x.effect?.customer_chassis && !/\(old\)/i.test(String(x.name || '')));
+    const listed = T?.chassis_supply_listings?.[String(season)];
+    const pick = own.find(x => listed && `chassis:${x.year}:${x.index}` === listed) || own.sort((a, b) => Number(b.index) - Number(a.index))[0];
+    const fut = T?.development?.projects?.future;
+    return pick ? {kind: 'design', design: pick} : fut && typeof fut === 'object' ? {kind: 'project', project: fut} : null;
+  }
+  function chassisSellerProblem(buyer, seller, season) {
+    const T = state?.raw?.teams?.[seller];
+    if (!T) return 'Unknown team';
+    if (seller === buyer) return 'Same team';
+    if (T.active === false) return 'Inactive';
+    if (!T.selling_chassis) return 'Not selling';
+    if (chassisSoldTo(seller, season).length) return 'Already has a customer';
+    const src = chassisSellerDesign(seller, season);
+    if (!src) return 'No next-year car';
+    if (src.kind === 'project' && (Number(state?.raw?.week_index) || 0) + 1 >= 40) return 'Car not finished before week 40';
+    return '';
+  }
+  function chassisBuyProblem(buyer, season) {
+    const cur = Number(state?.seasonNo) || 1;
+    if (season !== cur + 1) return 'Purchases are for next season only.';
+    if (chassisLiveDeal(buyer, season)) return 'This team already has a chassis deal.';
+    if (chassisSoldTo(buyer, season).length) return "This team's own chassis is sold, so it must field its own design.";
+    const rule = chassisRuleFor(season).key;
+    if (rule !== 'previous' && rule !== 'open') return `${chassisRuleFor(season).name} allows no team chassis sales.`;
+    return '';
+  }
+  const CHASSIS_PART_KEYS = ['chassis', 'front_wing', 'rear_wing', 'underfloor', 'diffuser', 'sidepods'];
+  // Splits a per-car total over the parts: the chassis gets its own value, the rest follows the template's shares (even without one).
+  function chassisSplit(total, chassisPart, shares) {
+    const out = {chassis: chassisPart},
+      rest = Math.max(0, total - chassisPart),
+      others = CHASSIS_PART_KEYS.filter(k => k !== 'chassis'),
+      sum = others.reduce((a, k) => a + (Number(shares?.[k]) || 0), 0);
+    others.forEach(k => (out[k] = sum > 0 ? (rest * (Number(shares[k]) || 0)) / sum : rest / others.length));
+    return out;
+  }
+  function chassisDraftDefaults(buyer, model) {
+    const tp = chassisPriceTemplate(),
+      grade = model === 'previous' ? 0.5 : 1,
+      qty = Number(state?.raw?.teams?.[buyer]?.entry_count) || 2;
+    if (!tp) return {fromSave: false, perCar: 0, tub: 0, cars: qty, spares: 0, licence: 0, cost: 0, shares: null, costShares: null};
+    const pr = {},
+      bc = tp.build_costs;
+    Object.entries(bc).forEach(([k, v]) => (pr[k] = Number(v) * tp.markup * grade));
+    const sum = o => Object.values(o).reduce((a, b) => a + (Number(b) || 0), 0),
+      f = v => Number(Number(v).toFixed(5));
+    return {fromSave: true, perCar: f(sum(pr)), tub: f(pr.chassis || 0), cars: qty, spares: tp.spare_tubs, licence: f((tp.licence_full || 0) * grade), cost: f(sum(bc)), costChassis: Number(bc.chassis) || 0, shares: pr, costShares: bc};
+  }
+  function chassisQuote(buyer, model, licence) {
+    const d = chassisBuyDraft;
+    if (!d) return null;
+    const r = v => Number(Number(v).toFixed(10));
+    const perCar = Number(d.perCar) || 0,
+      tub = Math.min(Number(d.tub) || 0, perCar),
+      cost = Number(d.cost) || 0;
+    const prices = {},
+      build_costs = {};
+    Object.entries(chassisSplit(perCar, tub, d.shares)).forEach(([k, v]) => (prices[k] = r(v)));
+    const costChassis = perCar > 0 ? (cost * tub) / perCar : 0;
+    Object.entries(chassisSplit(cost, d.costShares && perCar === d.perCar0 && cost === d.cost0 ? Number(d.costShares.chassis) || costChassis : costChassis, d.costShares || d.shares)).forEach(([k, v]) => (build_costs[k] = r(v)));
+    const qty = Math.max(0, Math.round(Number(d.cars) || 0)),
+      spares = Math.max(0, Math.round(Number(d.spares) || 0));
+    const opening = r(perCar * qty + spares * tub);
+    const total = r((Number(licence) || 0) + opening);
+    return {prices, build_costs, quantity: qty, spare_tubs: spares, opening_m: opening, total_m: total, weekly_m: total / 52};
+  }
+  const CHASSIS_MONEY_FIELDS = ['licence', 'perCar', 'tub', 'cost'];
+  function chassisBuyHtml(team, season) {
+    const why = chassisBuyProblem(team, season);
+    if (why) return `<div class="chassis-sub">Buy chassis</div><div class="chassis-hint">${esc(why)}</div>`;
+    if (chassisBuyOpen !== team) return `<button type="button" class="project-edit-apply chassis-buy-open" data-chassis-buy-open>Open chassis purchase</button>`;
+    const rule = chassisRuleFor(season).key,
+      models = rule === 'open' ? [['previous', 'Discounted'], ['current', 'Full grade']] : [['previous', 'Discounted']];
+    const sellers = Object.keys(state?.raw?.teams || {}).filter(x => x !== team && state.raw.teams[x]?.selling_chassis);
+    if (!chassisBuyDraft || chassisBuyDraft.team !== team || chassisBuyDraft.season !== season) {
+      const dd = chassisDraftDefaults(team, 'previous');
+      // Prices start at 0.0 and are typed by the user (Bruno); only the part split comes from an existing deal.
+      chassisBuyDraft = {team, season, seller: sellers.find(x => !chassisSellerProblem(team, x, season)) || '', model: 'previous', ...dd, perCar0: dd.perCar, cost0: dd.cost, licence: 0, perCar: 0, tub: 0, cost: 0, cars: Math.max(1, Math.round(Number(dd.cars) || 1)), spares: Math.max(1, Math.round(Number(dd.spares) || 1))};
+    }
+    if (!models.some(([k]) => k === chassisBuyDraft.model)) chassisBuyDraft.model = 'previous';
+    const D = chassisBuyDraft;
+    const chips = sellers.length
+      ? sellers
+          .map(x => {
+            const pb = chassisSellerProblem(team, x, season);
+            return `<button type="button" class="ed-chip ${D.seller === x ? 'on' : ''}" data-chassis-buy-seller="${esc(x)}" ${pb ? `disabled title="${esc(pb)}"` : ''}>${esc(teamLabel(x))}${pb ? ` · ${esc(pb)}` : ''}</button>`;
+          })
+          .join('')
+      : '<span class="chassis-hint">No team sells its chassis.</span>';
+    const nb = (label, key, steps, dec, labels, scale = 1) => numBarHtml({label, value: Number(((D[key] || 0) * scale).toFixed(dec)).toFixed(dec), steps, typeable: true, stepLabels: labels || null, attrs: `data-chassis-buy-field="${key}" data-chassis-buy-scale="${scale}" data-num-max="10000" data-num-required="true"`});
+    return `<div class="chassis-sub">Buy chassis</div>
+      <div class="chassis-buy" data-num-scope>
+        <div class="chassis-row stack"><span>Supplier</span><div class="ed-chips">${chips}</div></div>
+        <div class="chassis-row"><span>Grade</span><div class="ed-chips">${models.map(([k, l]) => `<button type="button" class="ed-chip ${D.model === k ? 'on' : ''}" data-chassis-buy-model="${k}">${l}</button>`).join('')}</div></div>
+        <div class="chassis-buy-grid">
+          ${nb('Licence fee (M)', 'licence', [0.1, 1], 1, STEP_LABELS_MONEY)}
+          ${nb('Price per car (M)', 'perCar', [0.1, 1], 1, STEP_LABELS_MONEY)}
+          ${nb('Spare tub price (M)', 'tub', [0.1, 1], 1, STEP_LABELS_MONEY)}
+          ${nb('Seller cost per car (M)', 'cost', [0.1, 1], 1, STEP_LABELS_MONEY)}
+          ${nb('Cars', 'cars', [1, 2], 0)}
+          ${nb('Spare tubs', 'spares', [1, 2], 0)}
+        </div>
+        <div class="chassis-quote" data-chassis-buy-quote></div>
+        <button type="button" class="project-edit-apply chassis-buy-go" data-chassis-buy-go data-needs-valid ${D.seller ? '' : 'disabled'}>Confirm contract</button>
+      </div>`;
+  }
+  // Edit window for a reserved/secured next-season deal: supplier and grade stay, money and quantities can change.
+  function chassisEditHtml(team, sn, d) {
+    if (!chassisBuyDraft || chassisBuyDraft.team !== team || chassisBuyDraft.editSn !== sn) {
+      const sum = o => Object.values(o || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+      const pr = d.prices || {}, bc = d.build_costs || {};
+      chassisBuyDraft = {team, season: Number(sn), editSn: sn, seller: d.supplier, model: d.model, fromSave: true,
+        licence: Number(d.licence_m) || 0, perCar: sum(pr), tub: Number(pr.chassis) || 0, cost: sum(bc),
+        cars: Math.max(1, Math.round(Number(d.quantity) || 1)), spares: Math.max(1, Math.round(Number(d.spare_tubs) || 1)),
+        shares: pr, costShares: bc, costChassis: Number(bc.chassis) || 0};
+      chassisBuyDraft.perCar0 = chassisBuyDraft.perCar;
+      chassisBuyDraft.cost0 = chassisBuyDraft.cost;
+    }
+    const D = chassisBuyDraft;
+    const nb = (label, key, steps, dec, labels) => numBarHtml({label, value: Number(D[key] || 0).toFixed(dec), steps, typeable: true, stepLabels: labels || null, attrs: `data-chassis-buy-field="${key}" data-chassis-buy-scale="1"`});
+    return `<div class="chassis-buy chassis-edit" data-num-scope>
+        <div class="chassis-row"><span>Supplier</span><b>${esc(teamLabel(D.seller))}</b></div>
+        <div class="chassis-row"><span>Grade</span><b>${D.model === 'previous' ? 'Discounted' : 'Full grade'}</b></div>
+        <div class="chassis-buy-grid">
+          ${nb('Licence fee (M)', 'licence', [0.1, 1], 1, STEP_LABELS_MONEY)}
+          ${nb('Price per car (M)', 'perCar', [0.1, 1], 1, STEP_LABELS_MONEY)}
+          ${nb('Spare tub price (M)', 'tub', [0.1, 1], 1, STEP_LABELS_MONEY)}
+          ${nb('Seller cost per car (M)', 'cost', [0.1, 1], 1, STEP_LABELS_MONEY)}
+          ${nb('Cars', 'cars', [1, 2], 0)}
+          ${nb('Spare tubs', 'spares', [1, 2], 0)}
+        </div>
+        <div class="chassis-quote" data-chassis-buy-quote></div>
+        <div class="cbar-actions chassis-edit-actions"><button type="button" class="project-edit-undo" data-chassis-release="${esc(sn)}">Cancel purchase</button><button type="button" class="project-edit-apply" data-chassis-edit-save data-needs-valid>Save changes</button></div>
+      </div>`;
+  }
+  // Yes / No toggle in the style of the driver editor's "Retiring?" switch.
+  function chassisSellToggle(sells, locked) {
+    const b = (v, l) => `<button type="button" ${locked ? 'disabled' : `data-chassis-sell="${v}"`} class="${(sells ? '1' : '0') === v ? `sel ${v === '1' ? 'good' : 'bad'}` : ''}">${l}</button>`;
+    return `<div class="ed-field chassis-sell-f${locked ? ' locked' : ''}"><label>Sells chassis?</label><div class="grid-toggle-switch ed-eq" role="group" aria-label="Sells chassis">${b('1', 'Yes')}${b('0', 'No')}</div></div>`;
+  }
+  function chassisWriteEdit(team) {
+    const d0 = chassisBuyDraft,
+      d = state.raw.teams[team]?.chassis_supply_contracts?.[d0.editSn];
+    if (!d) return false;
+    const q = chassisQuote(team, d0.model, Number(d0.licence) || 0);
+    const before = beginEditorMutation();
+    if (!before) return false;
+    editorSet(d, 'licence_m', Number(d0.licence) || 0);
+    for (const k of ['opening_m', 'total_m', 'weekly_m', 'quantity', 'spare_tubs', 'prices', 'build_costs']) editorSet(d, k, q[k]);
+    if (commitEditorMutation(`Edited ${teamLabel(team)}'s ${seasonLabel(Number(d0.editSn))} chassis purchase`, before)) {
+      statusEl.textContent = `Edited ${teamLabel(team)}'s ${seasonLabel(Number(d0.editSn))} chassis purchase from ${teamLabel(d0.seller)}.`;
+      chassisBuyDraft = null;
+      chassisBuyEdit = null;
+      renderSupplierContracts();
+      return true;
+    }
+    return false;
+  }
+  function chassisQuoteText(team) {
+    const q = chassisQuote(team, chassisBuyDraft.model, Number(chassisBuyDraft.licence) || 0);
+    if (!q) return '';
+    return `Parts ${q.opening_m.toFixed(3)}M (${q.quantity} cars + ${q.spare_tubs} spare tub${q.spare_tubs === 1 ? '' : 's'}) · Total ${q.total_m.toFixed(3)}M · Weekly ${q.weekly_m.toFixed(4)}M for 52 weeks`;
+  }
+  function chassisWriteBuy(team) {
+    const d0 = chassisBuyDraft,
+      S = d0.season,
+      B = d0.seller;
+    if (chassisBuyProblem(team, S) || chassisSellerProblem(team, B, S)) return false;
+    const hex = n => Array.from({length: n}, () => Math.floor(Math.random() * 16).toString(16)).join('');
+    const token = `savelab:${hex(16)}`;
+    const src = chassisSellerDesign(B, S);
+    const q = chassisQuote(team, d0.model, Number(d0.licence) || 0);
+    const TB = state.raw.teams[B],
+      TA = state.raw.teams[team];
+    const before = beginEditorMutation();
+    if (!before) return false;
+    if (src.kind === 'design') {
+      if (!src.design.effect || typeof src.design.effect !== 'object') editorSet(src.design, 'effect', {});
+      editorSet(src.design.effect, 'supply_token', token);
+    } else editorSet(src.project, 'supply_token', token);
+    if (!TB.chassis_supply_manufacturer_id) editorSet(TB, 'chassis_supply_manufacturer_id', B);
+    const lic = Number(d0.licence) || 0;
+    const deal = {
+      id: `constructor:${B}:${S}:${d0.model}:${hex(20)}`,
+      supplier: B, supplier_name: B, kind: 'constructor', model: d0.model, tag: '', season: S, source_season: S,
+      status: 'reserved', name: src.kind === 'design' ? src.design.name || '' : '', slots_left: 1, availability_reason: '',
+      licence_m: lic, opening_m: q.opening_m, total_m: q.total_m, weekly_m: q.weekly_m, quantity: q.quantity, spare_tubs: q.spare_tubs,
+      prices: q.prices, build_costs: q.build_costs, ratings: {}, penalties: {},
+      reference_engine_season: d0.model === 'previous' ? S - 1 : S, reference_engine: TB.engine || TB.engine_supplier || '', buyer_engine: TA.engine || TA.engine_supplier || '',
+      lap_s: 0, own_lap_s: 0, confirmation_week: 40, fallback_options: [], manufacturer_id: B, project_token: token,
+      billed_weeks: 0, extra_revenue_m: 0, extra_cost_m: 0, seller_revenue_m: 0
+    };
+    if (!TA.chassis_supply_contracts || typeof TA.chassis_supply_contracts !== 'object') editorSet(TA, 'chassis_supply_contracts', {});
+    editorSet(TA.chassis_supply_contracts, String(S), deal);
+    if (commitEditorMutation(`${teamLabel(team)} buys ${teamLabel(B)}'s ${seasonLabel(S)} chassis`, before)) {
+      statusEl.textContent = `${teamLabel(team)} reserved ${teamLabel(B)}'s ${seasonLabel(S)} chassis. Play one week in the game to confirm it.`;
+      chassisBuyDraft = null;
+      renderSupplierContracts();
+      return true;
+    }
+    return false;
+  }
+  function renderChassisSupplyDetail(team) {
+    const t = supTeamObj(team),
+      color = contractTeamColor(team),
+      season = chassisSupplySeason(),
+      cur = Number(state?.seasonNo) || 1,
+      nextRule = chassisRuleFor(cur + 1),
+      sells = !!t?.selling_chassis,
+      ai = team !== state?.raw?.player_team && team !== state?.playerTeam;
+    const deals = Object.entries(t?.chassis_supply_contracts || {})
+      .filter(([, d]) => d && typeof d === 'object')
+      .sort((a, b) => Number(a[0]) - Number(b[0]));
+    const m = v => (Number.isFinite(finiteNumber(v)) ? `${(+v).toFixed(2)}M` : '—');
+    const dealRows = deals.length
+      ? deals
+          .map(([sn, d]) => {
+            const model = d.model === 'previous' ? 'Discounted' : d.model === 'current' ? 'Full grade' : d.model || '';
+            return `<div class="chassis-deal${Number(sn) === season ? ' on' : ''}${d.status === 'cancelled' ? ' off' : ''}"><div class="chassis-deal-h"><b>${esc(seasonLabel(Number(sn)))} · ${esc(d.supplier ? teamLabel(d.supplier) : '—')}</b><span>${esc(CHASSIS_STATUS[d.status] || humanToken(d.status || '—'))}</span></div><div class="chassis-deal-m">${esc([d.name && d.name !== d.supplier ? d.name : '', humanToken(d.kind || ''), model].filter(Boolean).join(' · '))}</div><div class="chassis-deal-m">Total ${m(d.total_m)} · Weekly ${m(d.weekly_m)}${d.reason ? ` · ${esc(d.reason)}` : ''}</div>${chassisDealExtra(d)}${Number(sn) === cur + 1 && (d.status === 'reserved' || d.status === 'secured') ? (chassisBuyEdit?.team === team && chassisBuyEdit.sn === sn ? chassisEditHtml(team, sn, d) : `<button type="button" class="project-edit-apply chassis-buy-open" data-chassis-edit="${esc(sn)}">Edit / cancel purchase</button>`) : ''}</div>`;
+          })
+          .join('')
+      : '';
+    const sellOk = nextRule.key === 'previous' || nextRule.key === 'open';
+    const buying = !!chassisLiveDeal(team, season);
+    supplierContractDetail.innerHTML = `<div class="supplier-detail-card">
+      <div class="contract-detail-head" style="--detail-team-color:${color}"><div><div class="eyebrow">Chassis supply</div><div class="contract-detail-name">${esc(teamLabel(team))}</div></div><div class="contract-detail-team">${esc(seasonLabel(cur + 1))}: ${esc(nextRule.name)}</div></div>
+      <div class="chassis-panel">
+        ${(() => {
+          const cd = chassisDeal(team, season),
+            live = cd && cd.status !== 'cancelled';
+          return `<div class="chassis-uses ${live ? 'buys' : 'own'}"><span>${esc(seasonLabel(season))} chassis</span><b>${live ? `Buys ${esc(teamLabel(cd.supplier || cd.manufacturer_id || '—'))}'s chassis` : 'Own chassis'}</b>${live ? `<em>${esc([cd.name || '', cd.model === 'previous' ? 'Discounted' : cd.model === 'current' ? 'Full grade' : '', CHASSIS_STATUS[cd.status] || humanToken(cd.status || '')].filter(Boolean).join(' · '))}</em>` : ''}</div>`;
+        })()}
+        ${buying ? `${chassisSellToggle(sells, true)}<div class="chassis-hint">No effect while it buys another team's chassis. Cancelling the purchase makes it apply again.</div>` : `${chassisSellToggle(sells, false)}
+        ${sells && !sellOk ? `<div class="chassis-hint">Not listed next season: ${esc(nextRule.name)} has no team sales.</div>` : ''}`}
+        ${dealRows ? `<div class="chassis-sub">Bought chassis</div>${dealRows}` : ''}
+        ${season === cur + 1 && !chassisLiveDeal(team, season) ? chassisBuyHtml(team, season) : ''}
+        ${chassisBuyersHtml(team)}
+      </div>
+    </div>`;
+    supplierContractDetail.querySelectorAll('[data-chassis-sell]').forEach(b =>
+      b.addEventListener('click', () => {
+        const v = b.dataset.chassisSell === '1';
+        if (!!t.selling_chassis === v) return;
+        const before = beginEditorMutation();
+        if (!before) return;
+        editorSet(t, 'selling_chassis', v);
+        if (commitEditorMutation(`${teamLabel(team)} ${v ? 'sells' : 'no longer sells'} its chassis`, before)) {
+          statusEl.textContent = `${teamLabel(team)} ${v ? 'now sells' : 'no longer sells'} its chassis.`;
+          renderSupplierContracts();
+        }
+      })
+    );
+    const qOut = supplierContractDetail.querySelector('[data-chassis-buy-quote]');
+    if (qOut) qOut.textContent = chassisQuoteText(team);
+    supplierContractDetail.querySelectorAll('[data-chassis-buy-seller]').forEach(b =>
+      b.addEventListener('click', () => {
+        chassisBuyDraft.seller = b.dataset.chassisBuySeller;
+        renderChassisSupplyDetail(team);
+      })
+    );
+    supplierContractDetail.querySelectorAll('[data-chassis-buy-model]').forEach(b =>
+      b.addEventListener('click', () => {
+        if (chassisBuyDraft.model === b.dataset.chassisBuyModel) return;
+        const f = b.dataset.chassisBuyModel === 'previous' ? 0.5 : 2;
+        chassisBuyDraft.model = b.dataset.chassisBuyModel;
+        ['licence', 'perCar', 'tub', 'perCar0'].forEach(k => (chassisBuyDraft[k] = Number(((Number(chassisBuyDraft[k]) || 0) * f).toFixed(5))));
+        if (chassisBuyDraft.shares) chassisBuyDraft.shares = Object.fromEntries(Object.entries(chassisBuyDraft.shares).map(([k, v]) => [k, v * f]));
+        renderChassisSupplyDetail(team);
+      })
+    );
+    supplierContractDetail.querySelectorAll('[data-chassis-buy-field]').forEach(inp =>
+      inp.addEventListener('input', e => {
+        if (!numFieldValid(e.target)) return;
+        const k = e.target.dataset.chassisBuyField;
+        let v = (Number(e.target.value) || 0) / (Number(e.target.dataset.chassisBuyScale) || 1);
+        // Money fields: whole tenths of a million only (0.0, 0.1, 0.2 ...).
+        if (CHASSIS_MONEY_FIELDS.includes(k)) v = Math.max(0, Math.round(v * 10) / 10);
+        // Cars and spare tubs: whole numbers, at least 1.
+        if (k === 'cars' || k === 'spares') {
+          v = Math.max(1, Math.round(v));
+          if (document.activeElement !== e.target) e.target.value = String(v);
+        }
+        chassisBuyDraft[k] = v;
+        if (qOut) qOut.textContent = chassisQuoteText(team);
+      })
+    );
+    supplierContractDetail.querySelectorAll('[data-chassis-buy-field]').forEach(inp =>
+      inp.addEventListener('change', e => {
+        const k = e.target.dataset.chassisBuyField;
+        if (CHASSIS_MONEY_FIELDS.includes(k) && numFieldValid(e.target)) e.target.value = (Number(chassisBuyDraft[k]) || 0).toFixed(1);
+        if ((k === 'cars' || k === 'spares') && numFieldValid(e.target)) e.target.value = String(chassisBuyDraft[k]);
+      })
+    );
+    supplierContractDetail.querySelectorAll('[data-chassis-edit]').forEach(b =>
+      b.addEventListener('click', () => {
+        chassisBuyEdit = {team, sn: b.dataset.chassisEdit};
+        chassisBuyDraft = null;
+        renderChassisSupplyDetail(team);
+        supplierContractDetail.querySelector('.chassis-edit')?.scrollIntoView({block: 'nearest'});
+      })
+    );
+    supplierContractDetail.querySelector('[data-chassis-edit-save]')?.addEventListener('click', () => chassisWriteEdit(team));
+    supplierContractDetail.querySelector('[data-chassis-buy-open]')?.addEventListener('click', () => {
+      chassisBuyOpen = team;
+      renderChassisSupplyDetail(team);
+      supplierContractDetail.querySelector('.chassis-buy')?.scrollIntoView({block: 'nearest'});
+    });
+    supplierContractDetail.querySelector('[data-chassis-buy-go]')?.addEventListener('click', async () => {
+      const d0 = chassisBuyDraft;
+      if (!d0?.seller) return;
+      const q = chassisQuote(team, d0.model, Number(d0.licence) || 0);
+      if (!(await askConfirmation({title: 'Buy chassis', message: `${teamLabel(team)} buys ${teamLabel(d0.seller)}'s ${seasonLabel(d0.season)} chassis (${d0.model === 'previous' ? 'Discounted' : 'Full grade'}).\n\nTotal ${q.total_m.toFixed(3)}M, paid ${q.weekly_m.toFixed(4)}M a week next season.\n\nThe deal is saved as Reserved. Play one week in the game: it should turn Secured, fill in the ratings and close ${teamLabel(team)}'s own next-year project. Open the chassis screens only after that week.`, confirmText: 'Buy chassis'})))
+        return;
+      chassisBuyOpen = null;
+      chassisWriteBuy(team);
+    });
+    supplierContractDetail.querySelectorAll('[data-chassis-release]').forEach(b =>
+      b.addEventListener('click', async () => {
+        const sn = b.dataset.chassisRelease,
+          d = t?.chassis_supply_contracts?.[sn];
+        if (!d || !(d.status === 'reserved' || d.status === 'secured') || Number(sn) !== cur + 1) return;
+        const yr = seasonYear(Number(sn));
+        const ownDone = (t?.chassis_designs || []).some(x => x && Number(x.year) === yr && !x.effect?.customer_chassis && !/\(old\)/i.test(String(x.name || '')));
+        const note =
+          d.status === 'reserved'
+            ? 'The team keeps building its own car.'
+            : ownDone
+              ? `The team races its own finished ${seasonLabel(Number(sn))} design instead.`
+              : "Own next-year project was cancelled at signing. The team will restart from concept.";
+        if (!(await askConfirmation({title: 'Cancel chassis purchase', message: `Cancel ${teamLabel(team)}'s ${seasonLabel(Number(sn))} chassis purchase from ${teamLabel(d.supplier || 'the seller')}?\n\n${note}\nThe AI can still buy another chassis later.`, confirmText: 'Cancel purchase', danger: true})))
+          return;
+        const before = beginEditorMutation();
+        if (!before) return;
+        chassisBuyEdit = null;
+        chassisBuyDraft = null;
+        editorSet(d, 'status', 'cancelled');
+        editorSet(d, 'reason', 'Cancelled in Save Lab');
+        if ('fallback_offer' in d) editorDelete(d, 'fallback_offer');
+        if (commitEditorMutation(`Cancelled ${teamLabel(team)}'s ${seasonLabel(Number(sn))} chassis purchase`, before)) {
+          statusEl.textContent = `Cancelled ${teamLabel(team)}'s ${seasonLabel(Number(sn))} chassis purchase.`;
+          renderSupplierContracts();
+        }
+      })
+    );
+  }
   function supplierSlotCard(team, k) {
     const t = state.teams[team] || state.raw?.inactive_teams?.[team],
       r = supRef(t, k) || {c: null, src: 'unsigned'},
@@ -28887,15 +30152,24 @@ ${dealHtml}</div>`;
   function renderSupplierGrid() {
     if (!supplierContractsGrid) return;
     const teams = contractTeamOrder(supplierContractsMode === 'next'),
-      cats = supplierVisibleCats();
-    const header = `<div class="supplier-grid-header" style="--supplier-col-count:${cats.length}"><div>Team</div>${cats.map(([k, l]) => `<div class="${supplierPartFilter !== 'all' && supplierPartFilter !== k ? 'supplier-filter-muted' : ''}">${esc(l)}</div>`).join('')}</div>`;
+      cats = supplierVisibleCats(),
+      chs = chassisSupplyEnabled(),
+      nCols = cats.length + (chs ? 1 : 0);
+    const header = `<div class="supplier-grid-header" style="--supplier-col-count:${nCols}"><div>Team</div>${cats.map(([k, l]) => `<div class="${supplierPartFilter !== 'all' && supplierPartFilter !== k ? 'supplier-filter-muted' : ''}">${esc(l)}</div>`).join('')}${chs ? `<div class="${supplierPartFilter !== 'all' ? 'supplier-filter-muted' : ''}">Chassis</div>` : ''}</div>`;
     const rows = teams
       .map(
         team =>
-          `<div class="supplier-grid-row" style="--supplier-col-count:${cats.length};--supplier-team-color:${contractTeamColor(team)}"><div class="supplier-grid-team">${esc(teamLabel(team))}${isAnnouncedOnly(team) ? ` <span class="mut">· ${esc(announcedDebutLabel(team))}</span>` : ''}</div>${cats.map(([k]) => supplierSlotCard(team, k)).join('')}</div>`
+          `<div class="supplier-grid-row" style="--supplier-col-count:${nCols};--supplier-team-color:${contractTeamColor(team)}"><div class="supplier-grid-team">${esc(teamLabel(team))}${isAnnouncedOnly(team) ? ` <span class="mut">· ${esc(announcedDebutLabel(team))}</span>` : ''}</div>${cats.map(([k]) => supplierSlotCard(team, k)).join('')}${chs ? chassisSlotCard(team) : ''}</div>`
       )
       .join('');
     supplierContractsGrid.innerHTML = header + rows;
+    supplierContractsGrid.querySelectorAll('[data-chassis-slot]').forEach(card =>
+      card.addEventListener('click', () => {
+        selectedSupplierSlot = {team: card.dataset.supplierTeam, k: 'chassis'};
+        supplierDraft = null;
+        renderSupplierContracts();
+      })
+    );
     supplierContractsGrid.querySelectorAll('[data-supplier-slot]').forEach(card =>
       card.addEventListener('click', () => {
         const team = card.dataset.supplierTeam,
@@ -29041,6 +30315,10 @@ ${dealHtml}</div>`;
         '<div class="supplier-editor-placeholder"><strong>Select a contract</strong><span>Click a team supplier bubble to open its editor.</span></div>';
       return;
     }
+    if (selectedSupplierSlot.k === 'chassis') {
+      renderChassisSupplyDetail(selectedSupplierSlot.team);
+      return;
+    }
     const {team, k} = selectedSupplierSlot,
       t = supTeamObj(team),
       cat = supplierCategoryLabel(k),
@@ -29137,8 +30415,10 @@ ${dealHtml}</div>`;
         ${hasUnits ? '' : dec('Annual cost ($m)', 'cost_m', v.cost_m)}
         ${hasUnits ? `${dec(unitLabel + ' ($m)', 'unit_cost', v.unit_cost)}${int(qtyLabel, 'qty', v.qty)}<div class="cbar num-stepper cbar-calc"><div class="cbar-side"></div><div class="cbar-mid"><span class="cbar-lbl">Annual cost ($m)</span><input class="cbar-val" type="text" readonly tabindex="-1" data-supplier-field="cost_m" data-supplier-calc value="${((Math.round((Number(v.unit_cost) || 0) * 10) / 10) * Math.round(Number(v.qty) || 0)).toFixed(1)}"></div><div class="cbar-side r"></div></div>${k === 'engine' ? '<div class="contract-year-hint cbar-note">Base seasonal allocation in the engine contract. Extra engines bought later are separate.</div>' : ''}` : ''}
       </div>
-      <button class="contract-save-btn" data-supplier-detail-save data-needs-valid type="button">${v.mode === 'currentnew' ? 'Create current contract' : v.mode === 'draft' ? 'Create future contract' : v.mode === 'currentdraft' ? 'Apply current supplier change' : 'Apply changes'}</button>
-      ${v.mode === 'future' ? '<button class="contract-cancel-future-btn" data-supplier-detail-cancel type="button">Cancel future contract</button>' : v.mode === 'current' ? '<button class="contract-cancel-future-btn" data-supplier-detail-terminate type="button">Terminate current contract</button>' : v.mode === 'draft' || v.mode === 'currentdraft' || v.mode === 'currentnew' ? '<button class="contract-cancel-future-btn" data-supplier-detail-clear type="button">Discard change</button>' : ''}
+      ${v.mode === 'draft' || v.mode === 'currentdraft' || v.mode === 'currentnew'
+        ? `<div class="cbar-actions supplier-sign-actions"><button type="button" class="project-edit-undo" data-supplier-detail-clear>Cancel</button><button type="button" class="project-edit-apply" data-supplier-detail-save data-needs-valid>Sign contract</button></div>`
+        : `<button class="contract-save-btn" data-supplier-detail-save data-needs-valid type="button">Apply changes</button>
+      ${v.mode === 'future' ? '<button class="contract-cancel-future-btn" data-supplier-detail-cancel type="button">Cancel future contract</button>' : v.mode === 'current' ? '<button class="contract-cancel-future-btn" data-supplier-detail-terminate type="button">Terminate current contract</button>' : ''}`}
     </div>
   </div>`;
     const card = host.querySelector('[data-supplier-detail]');
@@ -31818,6 +33098,8 @@ ${dealHtml}</div>`;
     });
   }
   document.getElementById('consApply')?.addEventListener('click', applyConsistencyTool);
+  document.getElementById('consRetApply')?.addEventListener('click', applyRetireTool);
+  ['consRetSkipContract', 'consRetSkipAcademy', 'consRetSkipJunior'].forEach(id => document.getElementById(id)?.addEventListener('change', renderRetireList));
   document.getElementById('consHideSame')?.addEventListener('change', renderConsistencyTool);
   document.getElementById('consSearch')?.addEventListener('input', renderConsistencyTool);
   if (driverInfoMinAge16) driverInfoMinAge16.addEventListener('click', setGeneratedDriversMinimumAge);
@@ -32742,9 +34024,10 @@ ${dealHtml}</div>`;
     ['Aero development', ['Aerodynamic Development'], '#3987e5'],
     ['Chassis development', ['Chassis Development'], '#d95926'],
     ['Parts', ['Car Construction'], '#2cc4d9'],
-    ['Engines built', ['Engine Building'], '#b7f05a'],
+    ['Engines built', ['Engine Building', 'Engine Manufacturing'], '#b7f05a'],
+    ['Gearboxes built', ['Gearbox Manufacturing'], '#7fb3a8'],
     ['Engine supply', ['Engine Supply', 'Engine Supplier Support'], '#c98500'],
-    ['Parts supply', ['Parts Supply'], '#e6e04a'],
+    ['Parts supply', ['Parts Supply', 'Gearbox Supply'], '#e6e04a'],
     ['Tyre supply', ['Tyre Supply'], '#6fd0a0'],
     ['Race weekends', ['Race Costs'], '#d55181'],
     ['Testing', ['Car Testing'], '#b5895a'],
@@ -32818,7 +34101,10 @@ ${dealHtml}</div>`;
     const t = state?.raw?.teams?.[name];
     return Object.values(t?.engine_parts?.items || {}).filter(x => x && x.supplier === name && Number(x.season_built) === sn).length;
   }
+  // Newer saves book engine units as their own "Engine Manufacturing" item, so nothing is moved out of Car Construction.
+  const finBooksEngines = ws => ws.some(w => w?.expense_items && 'Engine Manufacturing' in w.expense_items);
   function finEngineSplit(name, ws, sn) {
+    if (finBooksEngines(ws)) return ws;
     const n = finEngineCount(name, sn);
     if (!n) return ws;
     const top = ws
@@ -33282,7 +34568,7 @@ ${dealHtml}</div>`;
         v = it.reduce((a, q) => a + (ex[q] || 0), 0);
       T += v;
       h += row('grp', finSw(g[2]) + g[0], v);
-      if (it.length > 1)
+      if (it.length > 1 && g[0] !== 'Engines built')
         it.forEach(q => {
           if (ex[q]) h += row('it', q, ex[q]);
         });
@@ -34072,7 +35358,7 @@ ${dealHtml}</div>`;
       if (!paid.length) return h + `<div class="fin-tip-n">Nothing spent so far this season.</div>`;
       h += tbl(Object.entries(m).sort((x, y) => y[1] - x[1]));
       if (g[0] === 'Engines built')
-        h += `<div class="fin-tip-n">${finEngineCount(n, finSel())} engine${finEngineCount(n, finSel()) === 1 ? '' : 's'} built by the team's own factory this season. The save books these inside Parts; they are shown here so Parts compares like with like.</div>`;
+        h += `<div class="fin-tip-n">${finEngineCount(n, finSel())} engine${finEngineCount(n, finSel()) === 1 ? '' : 's'} built by the team's own factory this season.${finBooksEngines(W) ? '' : ' The save books these inside Parts; they are shown here so Parts compares like with like.'}</div>`;
       if (gi <= 1)
         h += `<div class="fin-tip-t fin-tip-sub">By week</div>${tbl(paid.slice(0, 26).map(w => ['Week ' + w.week, finGS(w, gi)]))}${paid.length > 26 ? `<div class="fin-tip-n">and ${paid.length - 26} more weeks</div>` : ''}`;
       else
@@ -34225,7 +35511,7 @@ ${dealHtml}</div>`;
         sevs.length && curSev
           ? ` <span class="reg-sev-now" title="${esc(sevInfo(curSev))}">${esc(d.severities?.[curSev]?.name || curSev)} severity</span>`
           : '';
-      return `<div class="reg-rule"><div class="reg-rh"><b>${esc(d.label || r)}</b><span class="reg-rh-r">${appr}${d.severities ? `<button class="reg-add" type="button" data-reg-sevedit="${r}" title="Edit the severities of this rule">Edit settings</button>` : ''}${regFixedRule(r) ? '' : `<button class="reg-add${regEditing.has(r) ? ' on' : ''}" type="button" data-reg-edit-toggle="${r}" title="Edit the options of this rule">${regEditing.has(r) ? 'Done editing' : 'Edit options'}</button>`}${regCanAdd(d, r) ? `<button class="reg-add" type="button" data-reg-add="${r}" title="Add a new option to this rule">+ Add option</button>` : ''}</span></div><div class="reg-rl">Now${nowSev}</div><div class="reg-seg">${now}</div><div class="reg-rl">Next season</div><div class="reg-seg">${nxt}${nx}</div>${sevBox}</div>`;
+      return `<div class="reg-rule"><div class="reg-rh"><b>${esc(d.label || r)}</b><span class="reg-rh-r">${appr}${d.severities ? `<button class="reg-add" type="button" data-reg-sevedit="${r}" title="Edit the severities of this rule">Edit settings</button>` : ''}${regFixedRule(r) ? '' : `<button class="reg-add${regEditing.has(r) ? ' on' : ''}" type="button" data-reg-edit-toggle="${r}" title="Edit the options of this rule">${regEditing.has(r) ? 'Done editing' : 'Edit options'}</button>`}${regCanAdd(d, r) ? `<button class="reg-add" type="button" data-reg-add="${r}" title="Add a new option to this rule">+ Add option</button>` : ''}</span></div><div class="reg-rl">Now${nowSev}</div><div class="reg-seg">${now}</div><div class="reg-rl">Next season</div><div class="reg-seg">${nxt}${nx}</div>${sevBox}${r === 'chassis_supply' ? '<div class="reg-why">Changing Now skips the game\'s notice period (2 seasons for a stricter option, 1 for a looser one).</div>' : ''}</div>`;
     };
     // Rules a newer game build adds appear under "Other rules" even when this list does not know them yet.
     const regKnown = new Set([...REG_GROUPS.flatMap(g2 => g2[1]), 'technical_regulation_era']);
