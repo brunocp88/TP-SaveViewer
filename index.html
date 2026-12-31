@@ -5227,6 +5227,9 @@ input.cbar-val:focus{outline:none;border-color:var(--accent)}
 #gridEditDialog.ed-event-compact .grid-toggle-switch button{white-space:nowrap;font-size:11px;padding:6px 4px;min-height:30px}
 #gridEditDialog.ed-event-compact .ed-list td,#gridEditDialog.ed-event-compact .ed-list th{padding-top:3px;padding-bottom:3px}
 #gridEditDialog.ed-wide-dialog{width:1000px;max-width:calc(100vw - 32px);min-width:0}
+#gridEditDialog.ed-wide-dialog.ed-team-dialog{width:820px}
+#gridEditDialog .ed-pair{display:flex;gap:18px;align-items:flex-start}
+#gridEditDialog.ed-team-dialog [data-ed-tag]{padding:4px 2px;font-size:10px;line-height:1.15;min-width:0}
 .ed-two{display:flex;gap:22px;align-items:flex-start;justify-content:center}
 .ed-col{display:flex;flex-direction:column;gap:9px;width:220px}
 .ed-col-right{width:auto}
@@ -19447,7 +19450,6 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
   function edCreateTeamAvailability() {
     const raw = state?.raw;
     if (!raw) return {ok: false, why: 'No save loaded.'};
-    if (!Object.keys(raw.inactive_teams || {}).length) return {ok: false, why: 'This save has no inactive teams.'};
     return {ok: true, why: ''};
   }
   function edTeamAvailability() {
@@ -19502,7 +19504,6 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
     }
     const raw = state.raw,
       season = Number(raw.season_no) || 1;
-    const templates = Object.keys(raw.inactive_teams || {});
     const minMass = regulationMinimumMass();
     const ncSource = !!edNextYearDesignSource(null);
     const editing = !!editKey && !!raw.inactive_teams?.[editKey];
@@ -19518,12 +19519,13 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       nextChassis: ncSource,
       name: editing ? e0.name || editKey : '',
       nationality: editing ? e0.nationality : null,
-      template: editing ? editKey : templates.includes('Super Aguri') ? 'Super Aguri' : templates[0],
+      template: editing ? editKey : '__blank__',
       color: editing ? edHex(e0.color_rgb) : '#1b8a3c',
       color2: editing ? edHex(e0.secondary_color_rgb) : '#f2c919',
       tag: e0?.entry_performance_tag || '',
       entries: Number(e0?.entry_count) || 2,
-      active: !editing,
+      // New teams always start inactive; the game activates them at the first active season.
+      active: false,
       deal: editing ? !!c0 : false,
       sup: c0?.supplier || engineNames[0] || '',
       type: c0?.type === 'customer' ? 'customer' : 'works',
@@ -19537,8 +19539,9 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       const on = root.querySelector('[data-ed-nc].sel');
       if (on) form.nextChassis = on.dataset.edNc === '1';
     };
+    const blankPreview = editing ? null : edBlankPreview(season);
     const render = () => {
-      const tpl = raw.inactive_teams[form.template] || {},
+      const tpl = (form.template === '__blank__' ? blankPreview : raw.inactive_teams[form.template]) || {},
         hq = tpl.headquarters || {},
         pot = tpl.chassis_starting_potential || tpl.chassis_profile?.potential || {};
       const newBuild = edNewBuildTeam(tpl),
@@ -19639,7 +19642,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
         return `<div class="ed-sec ed-sec-first">Identity</div><div class="ed-form" style="--cols:4">
         ${edField('Team name', `<input type="text" data-ed-name maxlength="40" autocomplete="off" placeholder="New team name" value="${esc(form.name)}">`, 'ed-span2')}
         ${edField('Nationality', edNationalitySelect('nationality', nat))}
-        ${edField(
+        ${!editing ? '<div class="ed-field" aria-hidden="true"></div>' : edField(
           'Active?',
           `<div class="grid-toggle-switch ed-eq" role="group" aria-label="Active">${[
             ['1', 'Yes'],
@@ -19653,8 +19656,8 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
         )}
         ${edField('Main colour (R, G, B)', `<div class="ed-rgb"><input type="text" data-ed-rgb="main" value="${esc(edRgb(form.color).join(', '))}" placeholder="R, G, B" spellcheck="false" autocomplete="off"><input type="color" data-ed-color="main" value="${esc(form.color)}" title="Pick a colour"></div>`)}
         ${edField('Second colour (R, G, B)', `<div class="ed-rgb"><input type="text" data-ed-rgb="second" value="${esc(edRgb(form.color2).join(', '))}" placeholder="R, G, B" spellcheck="false" autocomplete="off"><input type="color" data-ed-color="second" value="${esc(form.color2)}" title="Pick a colour"></div>`)}
-        ${edField('Prestige', edStepper('prestige', n(tpl.prestige, n(tpl.prestige_base)), {min: 0, max: 100, step: 1, dp: 2, label: 'Prestige'}))}
-        ${edField('Entries', edStepper('entries', form.entries, {min: 1, max: formulaEntryCap(), step: 1, dp: 0, label: 'Entries'}))}
+        <div class="ed-pair ed-span2">${edField('Prestige', edStepper('prestige', n(tpl.prestige, n(tpl.prestige_base)), {min: 0, max: 100, step: 1, dp: 2, label: 'Prestige'}))}
+        ${edField('Entries', edStepper('entries', form.entries, {min: 1, max: formulaEntryCap(), step: 1, dp: 0, label: 'Entries'}))}</div>
       </div>
       <div class="ed-sec">Starting performance</div>
       <div class="ed-form" style="--cols:1"><div class="grid-toggle-switch ed-eq" role="group" aria-label="Starting performance" style="display:grid;grid-template-columns:repeat(${tags.length},minmax(0,1fr));height:auto;gap:4px;width:100%">${tagBtns}</div></div>
@@ -19669,7 +19672,7 @@ if (typeof module !== 'undefined') module.exports = EngineDesigner;
       return `<div class="ed-sec ed-sec-first">Identity</div><div class="ed-form" style="--cols:4">
         ${edField('Team name', `<input type="text" data-ed-name maxlength="40" autocomplete="off" placeholder="New team name" value="${esc(form.name)}">`, 'ed-span2')}
         ${edField('Nationality', edNationalitySelect('nationality', nat))}
-        ${editing ? edField('Hidden settings', `<input readonly value="Kept as stored">`) : edField('Template team', `<select data-ed-template>${templates.map(k => `<option value="${esc(k)}" ${k === form.template ? 'selected' : ''}>${esc(raw.inactive_teams[k]?.name || k)}</option>`).join('')}</select>`)}
+        ${edField('Hidden settings', `<input readonly value="Kept as stored">`)}
         ${edField(
           'Active?',
           `<div class="grid-toggle-switch ed-eq" role="group" aria-label="Active">${[
@@ -19757,7 +19760,7 @@ ${dealHtml}</div>`;
           nt.textContent = form.active
             ? `The team is active immediately. Sign its engine and tyre deals in the Suppliers tab. Download is blocked until it has both for ${seasonLabel(edSeasonRacesOver(raw) ? season + 1 : season)}.`
             : 'The team stays inactive. Give it a join event in Create event (or Edit in the join chance column) to let it join later' +
-              (edNewBuildTeam(raw.inactive_teams[form.template]) ? '.' : ', or switch Active? to Yes here.');
+              (!editing || edNewBuildTeam(raw.inactive_teams[form.template]) ? '.' : ', or switch Active? to Yes here.');
       };
       const pick = (attr, val, on) =>
         root.querySelectorAll(`[${attr}]`).forEach(b => {
@@ -19811,12 +19814,6 @@ ${dealHtml}</div>`;
       );
       root.addEventListener('click', () => setTimeout(() => root._dealRefresh?.(), 0));
       refresh();
-      root.querySelector('[data-ed-template]')?.addEventListener('change', e => {
-        read(root);
-        form.template = e.target.value;
-        root.innerHTML = render();
-        wire(root);
-      });
       root.querySelectorAll('[data-ed-tag]').forEach(b =>
         b.addEventListener('click', () => {
           form.tag = b.dataset.edTag;
@@ -19856,11 +19853,11 @@ ${dealHtml}</div>`;
     openFormEditor({
       eyebrow: editing ? 'Inactive team' : 'Create team',
       title: editing ? e0.name || editKey : 'New team',
-      sub: editing ? 'Edit everything stored for this team' : 'Hidden settings copied from the template team',
-      cls: 'ed-wide-dialog',
+      sub: editing ? 'Edit everything stored for this team' : 'Starts inactive, from the game’s blank team record',
+      cls: 'ed-wide-dialog ed-team-dialog',
       applyText: editing ? 'Apply' : 'Create team',
       rebuildSelectors: true,
-      note: 'Template team: the new team copies the rest of its record from this inactive team (about 70 fields you don’t see here, such as how the AI develops the car and plans upgrades). History, money and designs are reset to fresh-team values. Tested in game: tests E, F and G.',
+      note: editing ? 'Template team: the new team copies the rest of its record from this inactive team (about 70 fields you don’t see here, such as how the AI develops the car and plans upgrades). History, money and designs are reset to fresh-team values. Tested in game: tests E, F and G.' : 'The new team starts from the game’s blank inactive team record (the same neutral values the game gives every team it makes), owns itself, and joins at its first active season through a join event.',
       render,
       wire,
       onApply: async root => {
@@ -19887,12 +19884,12 @@ ${dealHtml}</div>`;
           return false;
         }
         const tplKey = editing ? editKey : form.template;
-        if (!raw.inactive_teams?.[tplKey]) {
+        if (tplKey !== '__blank__' && !raw.inactive_teams?.[tplKey]) {
           await showEditBlocked('Template missing', 'Pick an inactive team to copy from.');
           return false;
         }
         const val = k => edStepValue(root, k);
-        const nb = edNewBuildTeam(raw.inactive_teams[tplKey]);
+        const nb = tplKey === '__blank__' || edNewBuildTeam(raw.inactive_teams[tplKey]);
         if (nb && form.active) form.draw = edDrawCar(form.tag);
         const dd = nb ? form.draw : null;
         const vals = {
@@ -19936,7 +19933,7 @@ ${dealHtml}</div>`;
         return () =>
           editing
             ? edEditInactiveTeam(editKey, ident, vals, form.active, season)
-            : edCreateTeam(tplKey, ident, vals, season, {active: form.active});
+            : edCreateTeam(ident, vals, season);
       }
     });
   }
@@ -20054,69 +20051,83 @@ ${dealHtml}</div>`;
     }
     if (vals.newBuild && vals.car) edBuildBaselineCar(t, vals);
   }
-  function edCreateTeam(tplKey, ident, vals, season, opts) {
-    opts = opts || {};
-    const active = opts.active !== false;
+  // ---- New teams start from the game's blank inactive record (Bruno 2026-12-30, game build 14): the game never copies a team;
+  // every inactive team it makes has these 76 keys with these neutral values (checked against 11 game-made inactive teams).
+  // Placeholders ("<...>") are filled by edBlankTeam and edApplyTeamVals; the game activates the team at its debut.
+  const ED_BLANK_TEAM = {"name":"<name>","active":false,"first_active_season":"<debut season (int)>","nationality":"<nationality>","color_rgb":"<[r,g,b]>","secondary_color_rgb":"<[r,g,b]>","heritage_prestige":"<number>","form_prestige":"<number>","history":{"seasons":0,"championships":0,"wins":0,"podiums":0,"poles":0,"starts":0,"points":0},"budget_m":"<number>","starting_balance_m":"<number>","entry_count":"<1 or 2>","entry_performance_tag":"<hopeless|backmarker|lower_midfield|midfield|upper_midfield|front_runner|title_contender|world_beater>","headquarters":{"factory":"<level>","wind_tunnel":"<level>","cfd_center":"<level>","engine_plant":"<level>","test_track":"<level>","driver_centre":"<level>","hospitality_pr_center":"<level>","recon_centre":"<level>"},"engine":"<engine name or null>","engine_supplier":"<supplier or null>","engine_contract_type":"<customer|partner|works or null>","engine_contract_seasons":"<int or null>","engine_units_per_season":"<int or null>","engine_contract":"<engine contract dict (as Save Lab edApplyEngineDeal writes) or null>","tyre_contract":{"supplier":"<tyre supplier>","type":"customer"},"driver_focus":{"cornering":20,"braking":20,"consistency":20,"smoothness":20,"control":20},"team_profile":"none","entry_performance":{"initialized":false,"seed":"<32 random hex chars>"},"_prestige_seed":{"heritage_prestige":"<same as heritage_prestige>","form_prestige":"<same as form_prestige>"},"ownership":{"state":"private","shares_total":null,"share_price":null,"shareholders":{"<name>":100},"public_float":0.0,"type":"private","valuation_components":{"hq_value_m":0.0,"prestige_value_m":0.0,"projected_net_income_m":0.0,"current_balance_m":0.0,"holdings_value_m":0.0,"total_value_m":0.0,"equity_offset_m":0.0,"outside_pct":0.0,"outside_value_m":0.0,"player_value_m":0.0},"equity_offset_m":0,"ipo_completed":false,"institutional_sale_season":null,"institutional_sale_pct":0.0,"last_valuation_season":null,"valuation_history":[]},"development":{"chassis_car_concept":"balanced"},"factory_state":{"queue":[],"next_id":1},"ai_development":{"pool_budgets":{"current":0,"future":0,"aero":0,"hq":0},"pool_commitments":{"current":0,"future":0,"aero":0,"hq":0},"pool_slack":{"current":0,"future":0,"aero":0,"hq":0},"reserve_target":0,"available_after_reserve":0,"cash_after_reserve":0,"available_for_projects":0,"discretionary":0,"hq_savings":0,"hq_target_total":0,"hq_season_target":0,"season":1,"weights":{"current":0,"future":0,"aero":0,"hq":0},"variant_key":null,"bracket":"midfield"},"deal_negotiations":{},"sponsors":{},"pending_sponsors":{},"private_testing_laps_used":0,"part_understanding_laps":{},"ai_private_testing_log":[],"preseason_testing_programs":{},"preseason_testing_effects":{},"balance_m":"<same as starting_balance_m>","last_inflow_m":0,"last_outflow_m":0,"loans":[],"last_inflow_items":{},"last_outflow_items":{},"finance_history":[],"income_breakdown":{},"board":{"seats_total":10,"confidence":50,"goal_season":null,"target_constructor_position":null,"last_evaluated_season":null,"valuation_goal_season":null,"valuation_baseline_m":null,"valuation_required_pct":null,"valuation_target_m":null,"confidence_scale":"0-100","active":false,"public":false,"player_pct":0.0,"outside_pct":1.0},"hq_upkeep_pct":{"wind_tunnel":1.0,"cfd_center":1.0,"engine_plant":1.0},"hq_degradation_pct":{"wind_tunnel":0.0,"cfd_center":0.0,"engine_plant":0.0},"engine_project":null,"engine_dev":0,"engine_reliability_dev":0,"engine_efficiency_dev":0,"engine_history":[],"engine_upgrades":{"power":0,"reliability":0},"engine_upgrade_baseline":{"power":0,"reliability":0},"parts_contracts":{},"future_parts_contracts":{},"neg_balance_streak":0,"retired":false,"displayed_prestige":"<0.35*heritage + 0.65*form>","prestige":"<0.35*heritage + 0.65*form>","recent_perf_history":["<same as form_prestige>"],"formula_entry_plans":{},"formula_entry_slots":[{"id":"<\"formula:\" + 32 random hex chars, unique per slot>","number":"<1..entry_count>","driver_name":null}],"recon":{"assignments":{},"progress":{},"reports_sent":{},"counter_staff":0,"operations":{},"ai_counter_ratio":"<0.2, 0.4 or 0.6>"},"driver_aids":{"active_suspension":{"level":0,"progress":0.0,"staff":0},"active_aero":{"level":0,"progress":0.0,"staff":0},"traction_control":{"level":0,"progress":0.0,"staff":0},"abs":{"level":0,"progress":0.0,"staff":0},"advanced_tpms":{"level":0,"progress":0.0,"staff":0},"clutch_anti_stall":{"level":0,"progress":0.0,"staff":0},"survival_cell":{"level":0,"progress":0.0,"staff":0},"cooling_architecture":{"level":0,"progress":0.0,"staff":0},"qualifying_engine_mapping":{"level":0,"progress":0.0,"staff":0},"drs_development":{"level":0,"progress":0.0,"staff":0}},"technology_research_schema":2,"_driver_focus_floats":{"cornering":20.0,"braking":20.0,"consistency":20.0,"smoothness":20.0,"control":20.0},"driver_aid_parts":{"next_id":1,"items":{},"installed":{},"inventory":[]},"academy":{"drivers":[],"contracts":{},"placements":{},"ai_last_sign_season":null,"ai_last_placement_season":null,"ai_last_promotion_check":null,"ai_last_main_loan_season":null,"ai_last_buyout_season":null,"ai_last_force_youth_season":null},"starting_technology_fit_pending":[],"tyre_project":null,"tyre_dev":{"pace":0,"durability":0},"tyre_upgrades":{"soft_pace":0,"soft_durability":0,"medium_pace":0,"medium_durability":0,"hard_pace":0,"hard_durability":0,"intermediate_pace":0,"intermediate_durability":0,"wet_pace":0,"wet_durability":0},"identity_history":[{"season":"<current season>","name":"<name>","color_rgb":"<[r,g,b]>","secondary_color_rgb":"<[r,g,b]>","text_color_rgb":null}],"engine_parts":{"version":2,"next_id":1,"items":{},"inventory":[],"installed":{},"last_allocated_season":0,"usage_counter":0}};
+  function edBlankTeam(name, season) {
+    const t = JSON.parse(JSON.stringify(ED_BLANK_TEAM));
+    const raw = state.raw,
+      ins = Object.values(raw.inactive_teams || {});
+    // Tyre supplier: the one most inactive teams carry (the game re-signs tyres at debut anyway).
+    const tyreCount = {};
+    for (const x of ins) if (x?.tyre_contract?.supplier) tyreCount[x.tyre_contract.supplier] = (tyreCount[x.tyre_contract.supplier] || 0) + 1;
+    const tyre = Object.keys(tyreCount).sort((a, b) => tyreCount[b] - tyreCount[a])[0] || SaveAccess.allSupplierNames?.('tyre')?.[0] || null;
+    Object.assign(t, {
+      name,
+      first_active_season: season + 1,
+      nationality: null,
+      color_rgb: [128, 128, 128],
+      secondary_color_rgb: [255, 255, 255],
+      heritage_prestige: 35,
+      form_prestige: 35,
+      prestige: 35,
+      displayed_prestige: 35,
+      recent_perf_history: [35],
+      _prestige_seed: {heritage_prestige: 35, form_prestige: 35},
+      budget_m: 0,
+      starting_balance_m: 0,
+      balance_m: 0,
+      entry_count: 2,
+      entry_performance_tag: 'backmarker',
+      entry_performance: {initialized: false, seed: edHexId()},
+      formula_entry_slots: [],
+      headquarters: Object.fromEntries(Object.keys(t.headquarters).map(k => [k, 0])),
+      engine: null,
+      engine_supplier: null,
+      engine_contract_type: null,
+      engine_contract_seasons: null,
+      engine_units_per_season: null,
+      engine_contract: null,
+      tyre_contract: {supplier: tyre, type: 'customer'},
+      identity_history: [{season, name, color_rgb: [128, 128, 128], secondary_color_rgb: [255, 255, 255], text_color_rgb: null}]
+    });
+    t.ownership.shareholders = {[name]: 100};
+    // Values seen in game-made teams: 0.2, 0.4 or 0.6.
+    t.recon.ai_counter_ratio = 0.4;
+    edSetEntries(t, 2);
+    return t;
+  }
+  // Starting values shown in the Create team window: the middle of this save's inactive teams.
+  function edBlankPreview(season) {
+    const t = edBlankTeam('', season),
+      ins = Object.values(state.raw.inactive_teams || {});
+    const mid = k => {
+      const v = ins.map(x => Number(x?.[k])).filter(Number.isFinite).sort((a, b) => a - b);
+      return v.length ? v[Math.floor(v.length / 2)] : 0;
+    };
+    t.prestige = Math.round(mid('prestige'));
+    t.balance_m = mid('balance_m');
+    t.budget_m = mid('budget_m');
+    return t;
+  }
+  // Create team: always the game's blank inactive record, always inactive (Bruno 2026-12-30). No team is copied,
+  // so nothing (ownership, valuation history, hidden settings) carries over from another team.
+  function edCreateTeam(ident, vals, season) {
     const raw = state.raw,
       key = ident.name;
-    const t = SaveSnapshot.clone(raw.inactive_teams[tplKey]);
-    if (vals.newBuild) {
-      t.entry_performance = {initialized: false, seed: edHexId()};
-      t.formula_entry_slots = [];
-      t.formula_entry_plans = {};
-    }
+    const t = edBlankTeam(key, season);
     t.name = ident.name;
     t.nationality = ident.nationality;
     t.color_rgb = ident.color;
     t.secondary_color_rgb = ident.color2;
-    if (active) {
-      t.identity_history = [
-        {
-          season,
-          name: ident.name,
-          color_rgb: ident.color.slice(),
-          secondary_color_rgb: ident.color2.slice(),
-          text_color_rgb: t.text_color_rgb ?? null
-        }
-      ];
-      Object.assign(t, {
-        active: true,
-        first_active_season: season,
-        entry_season: season,
-        negotiation_strategy: {name: 'engine_focus', weights: {engine: 0.5, tyre: 0.25, sponsor: 0.25}, season},
-        dev_strategy: 'balanced',
-        engine_supply_income_m: 0.0,
-        difficulty: null,
-        previous_constructor_position: null,
-        attention_tracking: null,
-        engine_reliability: null,
-        inactive_entry_budget_m: vals.budget,
-        inactive_entry_budget_season: season
-      });
-      t.engine_contract = null;
-      t.tyre_contract = null;
-      for (const k of ['future_engine_contract', 'future_tyre_contract']) delete t[k];
-      t.parts_contracts = {};
-      t.future_parts_contracts = {};
-    } else {
-      delete t.identity_history;
-      Object.assign(t, {active: false, first_active_season: vals.first});
-      t.engine_contract = null;
-    }
-    if (t.history && typeof t.history === 'object')
-      for (const k of Object.keys(t.history)) if (typeof t.history[k] === 'number') t.history[k] = 0;
-    edApplyTeamVals(t, vals);
-    if (!active) {
-      edApplyEngineDeal(t, vals.deal, season, true);
-      raw.inactive_teams[key] = t;
-      return `Created inactive team ${key} (template ${raw.inactive_teams[tplKey]?.name || tplKey}), first active season ${vals.first}`;
-    }
-    raw.teams[key] = t;
-    if (vals.nextChassis && !edWriteNextYearDesign(t, key)) throw new Error('no finished next-year chassis design to copy');
-    if (raw.constructors_points && typeof raw.constructors_points === 'object') raw.constructors_points[key] = 0;
-    if (raw.team_history && typeof raw.team_history === 'object')
-      raw.team_history[key] = {seasons: 0, championships: 0, wins: 0, podiums: 0, poles: 0, nationality: ident.nationality};
-    return `Created team ${key} (template ${raw.inactive_teams[tplKey]?.name || tplKey}): active from ${seasonLabel(season)}, ${vals.nextChassis ? `finished ${edNextYear()} chassis design` : 'no next-year chassis design'}, no contracts or drivers`;
+    // Game-made inactive teams carry one identity_history entry.
+    t.identity_history = [{season, name: ident.name, color_rgb: ident.color.slice(), secondary_color_rgb: ident.color2.slice(), text_color_rgb: null}];
+    Object.assign(t, {active: false, first_active_season: vals.first});
+    edApplyTeamVals(t, {...vals, newBuild: true, car: false});
+    edApplyEngineDeal(t, vals.deal, season, true);
+    raw.inactive_teams[key] = t;
+    return `Created inactive team ${key} from the game's blank team record, first active season ${vals.first}`;
   }
   function edEditInactiveTeam(key, ident, vals, activate, season) {
     const raw = state.raw,
@@ -29851,6 +29862,17 @@ ${dealHtml}</div>`;
     return {prices, build_costs, quantity: qty, spare_tubs: spares, opening_m: opening, total_m: total, weekly_m: total / 52};
   }
   const CHASSIS_MONEY_FIELDS = ['licence', 'perCar', 'tub', 'cost'];
+  // Confirmation week: the game reads the deal's own copy every week and cancels a reserved deal whose design isn't
+  // finished by then. The pack value (chassis.json confirmation_week) isn't in the save, so it's typed and remembered.
+  const CHASSIS_CONFIRM_KEY = 'tpSaveLab.chassisConfirmWeek';
+  const chassisConfirmDefault = () => {
+    let v = NaN;
+    try {
+      v = Number(localStorage.getItem(CHASSIS_CONFIRM_KEY));
+    } catch (e) {}
+    return Number.isInteger(v) && v >= 1 && v <= 52 ? v : 46;
+  };
+  const chassisConfirmWeek = v => Math.min(52, Math.max(1, Math.round(Number(v) || 0) || 40));
   function chassisBuyHtml(team, season) {
     const why = chassisBuyProblem(team, season);
     if (why) return `<div class="chassis-sub">Buy chassis</div><div class="chassis-hint">${esc(why)}</div>`;
@@ -29861,7 +29883,7 @@ ${dealHtml}</div>`;
     if (!chassisBuyDraft || chassisBuyDraft.team !== team || chassisBuyDraft.season !== season) {
       const dd = chassisDraftDefaults(team, 'previous');
       // Prices start at 0.0 and are typed by the user (Bruno); only the part split comes from an existing deal.
-      chassisBuyDraft = {team, season, seller: sellers.find(x => !chassisSellerProblem(team, x, season)) || '', model: 'previous', ...dd, perCar0: dd.perCar, cost0: dd.cost, licence: 0, perCar: 0, tub: 0, cost: 0, cars: Math.max(1, Math.round(Number(dd.cars) || 1)), spares: Math.max(1, Math.round(Number(dd.spares) || 1))};
+      chassisBuyDraft = {team, season, seller: sellers.find(x => !chassisSellerProblem(team, x, season)) || '', model: 'previous', ...dd, perCar0: dd.perCar, cost0: dd.cost, licence: 0, perCar: 0, tub: 0, cost: 0, cars: Math.max(1, Math.round(Number(dd.cars) || 1)), spares: Math.max(1, Math.round(Number(dd.spares) || 1)), confWeek: chassisConfirmDefault()};
     }
     if (!models.some(([k]) => k === chassisBuyDraft.model)) chassisBuyDraft.model = 'previous';
     const D = chassisBuyDraft;
@@ -29885,6 +29907,7 @@ ${dealHtml}</div>`;
           ${nb('Seller cost per car (M)', 'cost', [0.1, 1], 1, STEP_LABELS_MONEY)}
           ${nb('Cars', 'cars', [1, 2], 0)}
           ${nb('Spare tubs', 'spares', [1, 2], 0)}
+          ${nb('Confirmation week', 'confWeek', [1, 5], 0)}
         </div>
         <div class="chassis-quote" data-chassis-buy-quote></div>
         <button type="button" class="project-edit-apply chassis-buy-go" data-chassis-buy-go data-needs-valid ${D.seller ? '' : 'disabled'}>Confirm contract</button>
@@ -29898,6 +29921,7 @@ ${dealHtml}</div>`;
       chassisBuyDraft = {team, season: Number(sn), editSn: sn, seller: d.supplier, model: d.model, fromSave: true,
         licence: Number(d.licence_m) || 0, perCar: sum(pr), tub: Number(pr.chassis) || 0, cost: sum(bc),
         cars: Math.max(1, Math.round(Number(d.quantity) || 1)), spares: Math.max(1, Math.round(Number(d.spare_tubs) || 1)),
+        confWeek: chassisConfirmWeek(d.confirmation_week),
         shares: pr, costShares: bc, costChassis: Number(bc.chassis) || 0};
       chassisBuyDraft.perCar0 = chassisBuyDraft.perCar;
       chassisBuyDraft.cost0 = chassisBuyDraft.cost;
@@ -29914,6 +29938,7 @@ ${dealHtml}</div>`;
           ${nb('Seller cost per car (M)', 'cost', [0.1, 1], 1, STEP_LABELS_MONEY)}
           ${nb('Cars', 'cars', [1, 2], 0)}
           ${nb('Spare tubs', 'spares', [1, 2], 0)}
+          ${nb('Confirmation week', 'confWeek', [1, 5], 0)}
         </div>
         <div class="chassis-quote" data-chassis-buy-quote></div>
         <div class="cbar-actions chassis-edit-actions"><button type="button" class="project-edit-undo" data-chassis-release="${esc(sn)}">Cancel purchase</button><button type="button" class="project-edit-apply" data-chassis-edit-save data-needs-valid>Save changes</button></div>
@@ -29933,6 +29958,10 @@ ${dealHtml}</div>`;
     if (!before) return false;
     editorSet(d, 'licence_m', Number(d0.licence) || 0);
     for (const k of ['opening_m', 'total_m', 'weekly_m', 'quantity', 'spare_tubs', 'prices', 'build_costs']) editorSet(d, k, q[k]);
+    editorSet(d, 'confirmation_week', chassisConfirmWeek(d0.confWeek));
+    try {
+      localStorage.setItem(CHASSIS_CONFIRM_KEY, String(chassisConfirmWeek(d0.confWeek)));
+    } catch (e) {}
     if (commitEditorMutation(`Edited ${teamLabel(team)}'s ${seasonLabel(Number(d0.editSn))} chassis purchase`, before)) {
       statusEl.textContent = `Edited ${teamLabel(team)}'s ${seasonLabel(Number(d0.editSn))} chassis purchase from ${teamLabel(d0.seller)}.`;
       chassisBuyDraft = null;
@@ -29973,11 +30002,14 @@ ${dealHtml}</div>`;
       licence_m: lic, opening_m: q.opening_m, total_m: q.total_m, weekly_m: q.weekly_m, quantity: q.quantity, spare_tubs: q.spare_tubs,
       prices: q.prices, build_costs: q.build_costs, ratings: {}, penalties: {},
       reference_engine_season: d0.model === 'previous' ? S - 1 : S, reference_engine: TB.engine || TB.engine_supplier || '', buyer_engine: TA.engine || TA.engine_supplier || '',
-      lap_s: 0, own_lap_s: 0, confirmation_week: 40, fallback_options: [], manufacturer_id: B, project_token: token,
+      lap_s: 0, own_lap_s: 0, confirmation_week: chassisConfirmWeek(d0.confWeek), fallback_options: [], manufacturer_id: B, project_token: token,
       billed_weeks: 0, extra_revenue_m: 0, extra_cost_m: 0, seller_revenue_m: 0
     };
     if (!TA.chassis_supply_contracts || typeof TA.chassis_supply_contracts !== 'object') editorSet(TA, 'chassis_supply_contracts', {});
     editorSet(TA.chassis_supply_contracts, String(S), deal);
+    try {
+      localStorage.setItem(CHASSIS_CONFIRM_KEY, String(chassisConfirmWeek(d0.confWeek)));
+    } catch (e) {}
     if (commitEditorMutation(`${teamLabel(team)} buys ${teamLabel(B)}'s ${seasonLabel(S)} chassis`, before)) {
       statusEl.textContent = `${teamLabel(team)} reserved ${teamLabel(B)}'s ${seasonLabel(S)} chassis. Play one week in the game to confirm it.`;
       chassisBuyDraft = null;
@@ -30066,6 +30098,11 @@ ${dealHtml}</div>`;
           v = Math.max(1, Math.round(v));
           if (document.activeElement !== e.target) e.target.value = String(v);
         }
+        // Confirmation week: a whole week, 1 to 52 (the pack's range).
+        if (k === 'confWeek') {
+          v = Math.min(52, Math.max(1, Math.round(v)));
+          if (document.activeElement !== e.target) e.target.value = String(v);
+        }
         chassisBuyDraft[k] = v;
         if (qOut) qOut.textContent = chassisQuoteText(team);
       })
@@ -30074,7 +30111,7 @@ ${dealHtml}</div>`;
       inp.addEventListener('change', e => {
         const k = e.target.dataset.chassisBuyField;
         if (CHASSIS_MONEY_FIELDS.includes(k) && numFieldValid(e.target)) e.target.value = (Number(chassisBuyDraft[k]) || 0).toFixed(1);
-        if ((k === 'cars' || k === 'spares') && numFieldValid(e.target)) e.target.value = String(chassisBuyDraft[k]);
+        if ((k === 'cars' || k === 'spares' || k === 'confWeek') && numFieldValid(e.target)) e.target.value = String(chassisBuyDraft[k]);
       })
     );
     supplierContractDetail.querySelectorAll('[data-chassis-edit]').forEach(b =>
